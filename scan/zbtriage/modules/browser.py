@@ -904,6 +904,19 @@ def _fmt_time(conv, raw):
         return ""
 
 
+# Chromium download chains with what the downloads table says about each
+# download. One row per download id, then joined: repeated ids in a crafted
+# database cannot multiply the join into millions of rows and use up the
+# chain row limit, and unlike a per-step subquery it does not rescan an
+# unindexed downloads table for every chain step. Any record of the download
+# that completed (state 1) or received bytes counts.
+_DOWNLOAD_CHAIN_SQL = ("SELECT c.id,c.chain_index,c.url,d.done,d.got "
+                       "FROM downloads_url_chains c LEFT JOIN "
+                       "(SELECT id,max(state=1) AS done,"
+                       "max(CASE WHEN typeof(received_bytes)='integer' THEN received_bytes END) AS got "
+                       "FROM downloads GROUP BY id) d ON c.id=d.id "
+                       "ORDER BY c.id,c.chain_index")
+
 # A browser database is read as found, and one can be planted in a profile or
 # handed over to be scanned. A view lets a 4 KiB file run forever (a recursive
 # query) or return billions of rows. No browser writes views or recursive
@@ -2043,16 +2056,7 @@ def run(ctx) -> ModuleResult:
                 try:
                     download_cols = {c[1] for c in con.execute("PRAGMA table_info(downloads)")}
                     if {"id", "state", "received_bytes"} <= download_cols:
-                        # Subqueries, not a join: repeated ids in a crafted
-                        # database would multiply a join into millions of rows
-                        # and use up the row limit below. Any record of the
-                        # download that completed or received bytes counts,
-                        # as it did with the join.
-                        chain_query = ("SELECT c.id,c.chain_index,c.url,"
-                                       "EXISTS(SELECT 1 FROM downloads d WHERE d.id=c.id AND d.state=1),"
-                                       "(SELECT max(d.received_bytes) FROM downloads d WHERE d.id=c.id "
-                                       "AND typeof(d.received_bytes)='integer') "
-                                       "FROM downloads_url_chains c ORDER BY c.id,c.chain_index")
+                        chain_query = _DOWNLOAD_CHAIN_SQL
                     else:
                         chain_query = "SELECT id,chain_index,url,NULL,NULL FROM downloads_url_chains ORDER BY id,chain_index"
                     chains = con.execute(chain_query)
