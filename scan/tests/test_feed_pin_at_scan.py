@@ -47,3 +47,11 @@ def test_the_pinned_copy_loads_by_content(tmp_path, monkeypatch):
     sets, status = feeds.cached_sets(str(tmp_path))
     downloaded = [e for e in status["loaded"] if not e.get("built_in")]
     assert len(downloaded) == 1 and downloaded[0]["pinned_for_this_release"] is True
+
+
+def test_every_source_carries_a_release_pin():
+    # A source with no hash in the release would be checked only against the
+    # cache's own manifest, which whoever edits the cache can rewrite.
+    ids = {s["id"] for s in feeds.all_sources()}
+    assert ids and ids == set(feeds.FEED_FILE_SHA256)
+
