@@ -14,6 +14,26 @@ import sys
 import time
 
 
+def windows_system32():
+    """Windows' system folder, as Windows itself reports it.
+
+    Not built from %SystemRoot%: the account being checked can set its own
+    value for that variable (HKCU\\Environment), so malware could point it at a
+    folder it controls and have the tool start a program from there. The
+    variable remains only the fallback for when the system call is unavailable
+    (and on other systems, where nothing is started from it)."""
+    if sys.platform == "win32":
+        try:
+            import ctypes
+            buf = ctypes.create_unicode_buffer(260)
+            length = ctypes.windll.kernel32.GetSystemDirectoryW(buf, len(buf))
+            if 0 < length < len(buf) and os.path.isabs(buf.value):
+                return buf.value
+        except (ImportError, AttributeError, OSError, ValueError):
+            pass
+    return os.path.join(os.environ.get("SystemRoot") or r"C:\Windows", "System32")
+
+
 def local_temp_dir():
     """Select a local temp directory without tempfile's write-probing fallback."""
     candidates = [os.environ.get(key, "") for key in ("TMPDIR", "TEMP", "TMP")]

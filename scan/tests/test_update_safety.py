@@ -54,7 +54,8 @@ def test_every_list_format_drops_shared_services(tmp_path):
 @pytest.mark.skipif(sys.platform != "win32", reason="PowerShell module path is Windows-only")
 def test_powershell_loads_only_windows_modules():
     env = host.powershell_env()
-    assert env["PSModulePath"].endswith(os.path.join("System32", "WindowsPowerShell", "v1.0", "Modules"))
+    # Windows reports its system folder in its own case (often "system32").
+    assert env["PSModulePath"].lower().endswith(os.path.join("system32", "windowspowershell", "v1.0", "modules"))
     assert os.pathsep not in env["PSModulePath"]
 
 

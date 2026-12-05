@@ -53,8 +53,8 @@ from urllib.parse import urlsplit
 
 from ..heuristics import CRADLE_GET, CRADLE_RUN, REMOTE, RUNNER
 from ..iocs import TYPE_SHA1, TYPE_SHA256
-from ..localpaths import (path_problem, walk_local, WALK_LINK_REFUSED, WALK_SPECIAL_REFUSED,
-                          WALK_CLOUD_SKIPPED)
+from ..localpaths import (path_problem, walk_local, windows_system32, WALK_LINK_REFUSED,
+                          WALK_SPECIAL_REFUSED, WALK_CLOUD_SKIPPED)
 from ..result import (EV_ATTEMPTED, EV_COMMAND, EV_CONTACTED, EV_ON_DISK, Hit, Lead,
                       ModuleResult)
 
@@ -63,10 +63,11 @@ NAME = "traces"
 # PowerShell by its ABSOLUTE path, from a working folder the tool does not
 # control - never the bare name, which Windows would first look up in the
 # tool's own folder and the current folder (e.g. Downloads), so a planted
-# powershell.exe there would run instead. The same fix as host.py.
-_TR_PS_EXE = os.path.join(os.environ.get("SystemRoot") or r"C:\Windows",
-                          "System32", "WindowsPowerShell", "v1.0", "powershell.exe")
-_TR_PS_CWD = os.environ.get("SystemRoot") or r"C:\Windows"
+# powershell.exe there would run instead. The same fix as host.py, which also
+# takes the system folder from Windows rather than from %SystemRoot%.
+_TR_SYSTEM32 = windows_system32()
+_TR_PS_EXE = os.path.join(_TR_SYSTEM32, "WindowsPowerShell", "v1.0", "powershell.exe")
+_TR_PS_CWD = os.path.dirname(_TR_SYSTEM32)
 _TR_PS = [_TR_PS_EXE, "-NoProfile", "-NonInteractive", "-ExecutionPolicy",
           "Bypass", "-Command"]
 _TR_MAX_FILES = 300000          # Mark-of-the-Web: files examined before stopping

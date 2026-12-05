@@ -113,3 +113,35 @@ class TestRunHistoryTime(unittest.TestCase):
         with patch.dict(sys.modules, {"winreg": _fake_winreg({"MRUList": ""}, ft)}):
             _values, newest, _err = traces._tr_read_runmru()
         self.assertTrue(newest.startswith("202"), newest)
+
+
+class TestSystemFolder(unittest.TestCase):
+    """PowerShell is started from the folder Windows reports, never from a
+    folder named by %SystemRoot%, which the account can set for itself."""
+
+    @unittest.skipUnless(sys.platform == "win32", "Windows system call")
+    def test_a_redirected_variable_is_not_followed(self):
+        from zbtriage import localpaths
+        real = localpaths.windows_system32()
+        with patch.dict(os.environ, {"SystemRoot": r"C:\Users\Public\fake-windows"}):
+            self.assertEqual(localpaths.windows_system32(), real)
+        self.assertNotIn("fake-windows", real.lower())
+        self.assertTrue(os.path.isfile(os.path.join(real, "kernel32.dll")))
+
+    @unittest.skipUnless(sys.platform == "win32", "Windows system call")
+    def test_the_variable_is_only_a_fallback_when_the_call_fails(self):
+        import ctypes
+        from zbtriage import localpaths
+        with patch.object(ctypes.windll.kernel32, "GetSystemDirectoryW", lambda buf, size: 0), \
+                patch.dict(os.environ, {"SystemRoot": r"C:\Fallback"}):
+            self.assertEqual(localpaths.windows_system32(), os.path.join(r"C:\Fallback", "System32"))
+
+    def test_both_launchers_use_it(self):
+        from zbtriage import localpaths
+        from zbtriage.modules import host
+        system32 = localpaths.windows_system32()
+        for exe, cwd in ((host._PS_EXE, host._PS_CWD), (traces._TR_PS_EXE, traces._TR_PS_CWD)):
+            self.assertEqual(exe, os.path.join(system32, "WindowsPowerShell", "v1.0", "powershell.exe"))
+            self.assertEqual(cwd, os.path.dirname(system32))
+        self.assertEqual(host.powershell_env()["PSModulePath"],
+                         os.path.join(system32, "WindowsPowerShell", "v1.0", "Modules"))

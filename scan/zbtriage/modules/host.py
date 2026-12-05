@@ -43,7 +43,7 @@ import io
 import ipaddress
 import json
 import os
-from ..localpaths import path_problem
+from ..localpaths import path_problem, windows_system32
 import platform
 import sys
 import re
@@ -68,18 +68,19 @@ except ImportError:  # pragma: no cover - non-Windows
 # path is never resolved through that search, so only the real interpreter at
 # the System32 location can run; if it is not there, the call fails to a gap
 # rather than ever executing a same-named file from elsewhere.
-_PS_EXE = os.path.join(os.environ.get("SystemRoot") or r"C:\Windows",
-                       "System32", "WindowsPowerShell", "v1.0", "powershell.exe")
+# The system folder comes from Windows itself, not from %SystemRoot%, which
+# the account being checked can redirect (see localpaths.windows_system32).
+_PS_SYSTEM32 = windows_system32()
+_PS_EXE = os.path.join(_PS_SYSTEM32, "WindowsPowerShell", "v1.0", "powershell.exe")
 # A directory the scanner does not control, used as the child's working
 # directory so it cannot inherit a hostile CWD either.
-_PS_CWD = os.environ.get("SystemRoot") or r"C:\Windows"
+_PS_CWD = os.path.dirname(_PS_SYSTEM32)
 def powershell_env():
     """Environment for PowerShell: modules load only from Windows' own folder, so
     a module installed in the user's profile cannot stand in for a built-in
     command and forge results."""
     env = dict(os.environ)
-    env["PSModulePath"] = os.path.join(os.environ.get("SystemRoot") or r"C:\Windows",
-                                       "System32", "WindowsPowerShell", "v1.0", "Modules")
+    env["PSModulePath"] = os.path.join(_PS_SYSTEM32, "WindowsPowerShell", "v1.0", "Modules")
     return env
 
 
