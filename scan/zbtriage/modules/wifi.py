@@ -32,7 +32,7 @@ import sys
 import tempfile
 import xml.etree.ElementTree as ET
 
-from ..localpaths import local_temp_dir
+from ..localpaths import local_temp_dir, windows_program
 from ..result import Lead, ModuleResult
 
 NAME = "wifi-settings"
@@ -95,7 +95,7 @@ def wifi_windows_profile(xml_text):
 def _wifi_windows(r):
     folder = tempfile.mkdtemp(prefix="zbt_wifi_", dir=local_temp_dir())
     try:
-        rc, out, err = _wifi_run(["netsh", "wlan", "export", "profile", "folder=" + folder])
+        rc, out, err = _wifi_run([windows_program("netsh.exe"), "wlan", "export", "profile", "folder=" + folder])
         names = [n for n in os.listdir(folder) if n.lower().endswith(".xml")]
         if rc != 0 and not names:
             text = (out + " " + err).lower()

@@ -36,6 +36,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 
 from .contract import sanitize_untrusted
+from .localpaths import windows_program
 
 
 def _hn_text(value, limit=120):
@@ -149,7 +150,7 @@ def hn_neighbours():
     """{ip: mac} from this computer's own neighbour (ARP) table."""
     out = {}
     if sys.platform == "win32":
-        rc, text = hn_run(["powershell", "-NoProfile", "-NonInteractive", "-Command",
+        rc, text = hn_run([windows_program("powershell"), "-NoProfile", "-NonInteractive", "-Command",
                            "Get-NetNeighbor -AddressFamily IPv4 | Where-Object { $_.State -ne 'Unreachable' -and "
                            "$_.LinkLayerAddress } | ForEach-Object { $_.IPAddress + ' ' + $_.LinkLayerAddress }"])
         lines = text.splitlines()
@@ -204,7 +205,7 @@ def hn_gateway():
     try:
         if sys.platform == "win32":
             # Get-NetAdapter -Physical leaves out VPN, Hyper-V/WSL and other virtual adapters.
-            rc, text = hn_run(["powershell", "-NoProfile", "-NonInteractive", "-Command",
+            rc, text = hn_run([windows_program("powershell"), "-NoProfile", "-NonInteractive", "-Command",
                                "$p = @(Get-NetAdapter -Physical | Where-Object Status -eq 'Up' | "
                                "ForEach-Object ifIndex); Get-NetRoute -AddressFamily IPv4 -DestinationPrefix "
                                "0.0.0.0/0 -ErrorAction SilentlyContinue | Where-Object { $p -contains $_.ifIndex } | "

@@ -22,6 +22,7 @@ import subprocess
 import sys
 
 from .i18n import T
+from .localpaths import windows_program
 from .safetext import safe_render, st_line, st_wrap_lines
 
 _WN_MAC = re.compile(r"(?i)\b([0-9a-f]{2}(?:[:-][0-9a-f]{2}){5})\b")
@@ -163,7 +164,7 @@ def wn_scan():
     result = {"networks": [], "connected": "", "problem": "", "limited": ""}
     try:
         if sys.platform == "win32":
-            rc, out, err = _wn_run(["netsh", "wlan", "show", "networks", "mode=bssid"])
+            rc, out, err = _wn_run([windows_program("netsh.exe"), "wlan", "show", "networks", "mode=bssid"])
             text = out + err
             if rc != 0 or re.search(r"(?i)location", text) and not _WN_MAC.search(text):
                 result["problem"] = ("Windows did not show the networks nearby. On Windows 11 this needs location "
@@ -171,7 +172,8 @@ def wn_scan():
                                      "and \"Let desktop apps access your location\", then try again.")
                 return result
             result["networks"] = wn_parse_netsh(out)
-            result["connected"] = wn_connected_netsh(_wn_run(["netsh", "wlan", "show", "interfaces"])[1])
+            result["connected"] = wn_connected_netsh(_wn_run([windows_program("netsh.exe"), "wlan", "show",
+                                                              "interfaces"])[1])
         elif sys.platform.startswith("linux"):
             if not shutil.which("nmcli"):
                 result["problem"] = "NetworkManager (nmcli) is not available, so nearby networks could not be listed."

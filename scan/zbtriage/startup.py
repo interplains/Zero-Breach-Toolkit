@@ -30,6 +30,8 @@ import sys
 import tempfile
 from typing import Dict, List, Tuple
 
+from .localpaths import windows_program
+
 SU_KNOWN, SU_LOOK, SU_NOTHING = "known-threat", "worth-a-look", "nothing-known"
 SU_HASH_LIMIT = 200 * 1024 * 1024
 SU_TASK_LIMIT = 4000
@@ -385,9 +387,8 @@ def su_tasks_from_xml(blob: str) -> List[Tuple[str, str, bool]]:
 
 def _su_tasks(gaps):
     flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
-    system32 = os.path.join(os.environ.get("SystemRoot", r"C:\Windows"), "System32")
     try:
-        done = subprocess.run([os.path.join(system32, "schtasks.exe"), "/query", "/xml", "ONE"], capture_output=True,
+        done = subprocess.run([windows_program("schtasks.exe"), "/query", "/xml", "ONE"], capture_output=True,
                               timeout=120, creationflags=flags, stdin=subprocess.DEVNULL)
         blob = done.stdout.decode("utf-16") if done.stdout[:2] in (b"\xff\xfe", b"\xfe\xff") else \
             done.stdout.decode("utf-8", "replace")

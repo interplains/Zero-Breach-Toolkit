@@ -15,6 +15,8 @@ import subprocess
 import sys
 import time
 
+from .localpaths import windows_program
+
 IB_STABLE_SECONDS = 10          # a backup counts as finished only when Status.plist has stopped changing
 IB_STATUS_LIMIT = 1024 * 1024
 
@@ -133,7 +135,7 @@ def _ib_run(argv, timeout=30):
 def ib_windows_app():
     """(name, AppID) of Apple Devices or iTunes from Windows' own list of installed apps, or None."""
     try:
-        done = _ib_run(["powershell", "-NoProfile", "-NonInteractive", "-Command",
+        done = _ib_run([windows_program("powershell"), "-NoProfile", "-NonInteractive", "-Command",
                         "Get-StartApps | Where-Object { $_.Name -in @('Apple Devices','iTunes') } | "
                         "ForEach-Object { $_.Name + '|' + $_.AppID }"])
     except (OSError, subprocess.SubprocessError):
@@ -151,7 +153,7 @@ def ib_open_backup_app():
         if sys.platform == "win32":
             app = ib_windows_app()
             if app:
-                _ib_run(["explorer.exe", "shell:AppsFolder\\" + app[1]])
+                _ib_run([windows_program("explorer.exe"), "shell:AppsFolder\\" + app[1]])
                 return "Opened {}.".format(app[0])
             os.startfile("ms-windows-store://search/?query=Apple%20Devices")   # type: ignore[attr-defined]
             return ("Apple Devices is not installed. The Microsoft Store was opened at Apple Devices: install it "

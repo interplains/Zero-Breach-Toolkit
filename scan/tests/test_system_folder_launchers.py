@@ -169,3 +169,96 @@ def test_no_launcher_builds_a_path_from_system_root():
         assert 'environ.get("SystemRoot"' not in source, module.__name__
         assert "environ['SystemRoot']" not in source and 'environ["SystemRoot"]' not in source
         assert 'else "powershell.exe"' not in source, module.__name__
+
+
+# --- every other Windows program the toolkit starts ------------------------------------------------------------
+
+@pytest.fixture
+def reported(tmp_path, monkeypatch):
+    real = str(tmp_path / "reported" / "System32")
+    monkeypatch.setattr(localpaths, "windows_system32", lambda: real)
+    monkeypatch.setenv("SystemRoot", str(tmp_path / "planted"))
+    return real
+
+
+def test_windows_program_names_full_paths(reported):
+    assert localpaths.windows_program("powershell") == os.path.join(reported, *PS_TAIL)
+    assert localpaths.windows_program("netsh.exe") == os.path.join(reported, "netsh.exe")
+    assert localpaths.windows_program("explorer.exe") == os.path.join(os.path.dirname(reported), "explorer.exe")
+
+
+def _first_argv(monkeypatch, module, name, answer):
+    calls = []
+
+    def run(argv, *a, **k):
+        calls.append(list(argv))
+        return answer
+    monkeypatch.setattr(module, name, run)
+    return calls
+
+
+def test_doors_start_powershell_and_powercfg_by_full_path(reported, monkeypatch):
+    from zbtriage.modules import doors
+    calls = _first_argv(monkeypatch, doors, "_dr_run", (1, ""))
+    doors._dr_ps("Get-Date")
+    assert calls[0][0] == os.path.join(reported, *PS_TAIL)
+    source = open(doors.__file__, encoding="utf-8").read()
+    assert '_dr_run(["powercfg"' not in source and 'windows_program("powercfg.exe")' in source
+
+
+def test_home_network_starts_powershell_by_full_path(reported, monkeypatch):
+    from zbtriage import homenet
+    calls = _first_argv(monkeypatch, homenet, "hn_run", (1, ""))
+    monkeypatch.setattr(homenet.sys, "platform", "win32")
+    homenet.hn_neighbours()
+    homenet.hn_gateway()
+    assert calls and all(c[0] == os.path.join(reported, *PS_TAIL) for c in calls)
+
+
+def test_wifi_nearby_starts_netsh_by_full_path(reported, monkeypatch):
+    from zbtriage import wifinearby
+    calls = _first_argv(monkeypatch, wifinearby, "_wn_run", (0, "", ""))
+    monkeypatch.setattr(wifinearby.sys, "platform", "win32")
+    wifinearby.wn_scan()
+    assert calls and all(c[0] == os.path.join(reported, "netsh.exe") for c in calls)
+
+
+def test_iphone_backup_app_lookup_starts_powershell_by_full_path(reported, monkeypatch):
+    from zbtriage import iphonebackup
+    calls = _first_argv(monkeypatch, iphonebackup, "_ib_run", types.SimpleNamespace(stdout="", returncode=0))
+    assert iphonebackup.ib_windows_app() is None
+    assert calls[0][0] == os.path.join(reported, *PS_TAIL)
+    source = open(iphonebackup.__file__, encoding="utf-8").read()
+    assert '_ib_run(["explorer.exe"' not in source
+
+
+def test_scheduled_tasks_are_listed_with_the_reported_schtasks(reported, monkeypatch):
+    from zbtriage import startup
+    calls = []
+
+    def run(argv, **kw):
+        calls.append(list(argv))
+        raise OSError("fixture: not started")
+    monkeypatch.setattr(startup.subprocess, "run", run)
+    gaps = []
+    startup._su_tasks(gaps)
+    assert calls[0][0] == os.path.join(reported, "schtasks.exe")
+    assert gaps and "could not be listed" in gaps[0]
+
+
+def test_no_windows_program_is_started_by_a_bare_name():
+    import re
+    import zbtriage
+    package = os.path.dirname(zbtriage.__file__)
+    bare = re.compile(r'\[\s*"(powershell|pwsh|netsh|powercfg|explorer\.exe|schtasks|cmd|reg|wevtutil|'
+                      r'dsregcmd|ipconfig|tasklist)(\.exe)?"\s*,')
+    found = []
+    for folder, _dirs, files in os.walk(package):
+        for name in files:
+            if name.endswith(".py"):
+                path = os.path.join(folder, name)
+                with open(path, encoding="utf-8") as fh:
+                    for n, line in enumerate(fh, 1):
+                        if bare.search(line):
+                            found.append("{}:{}: {}".format(os.path.relpath(path, package), n, line.strip()))
+    assert not found, found

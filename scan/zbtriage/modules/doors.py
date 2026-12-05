@@ -23,7 +23,7 @@ import sys
 from ..accessdata import ACCESS_FILES, ACCESS_PROGRAMS
 from ..driverdata import DRIVER_SHA1, DRIVER_SHA256
 from ..contract import sanitize_untrusted
-from ..localpaths import path_problem
+from ..localpaths import path_problem, windows_program
 from ..result import DOOR_CLOSED, DOOR_OPEN, DOOR_UNKNOWN, Door, Lead, ModuleResult
 
 NAME = "doors"
@@ -39,7 +39,7 @@ def _dr_run(argv, timeout=_DR_TIMEOUT):
 
 
 def _dr_ps(script):
-    return _dr_run(["powershell", "-NoProfile", "-NonInteractive", "-Command", script])
+    return _dr_run([windows_program("powershell"), "-NoProfile", "-NonInteractive", "-Command", script])
 
 
 def _reg(root, path, value):
@@ -725,7 +725,7 @@ def _check_windows(r):
     # Sign-in required after sleep (power setting CONSOLELOCK); 1 = required
     # /qh includes hidden settings; the two 0x........ values are the AC and DC indexes (labels are translated
     # on non-English Windows, the hex values are not)
-    rc, text = _dr_run(["powercfg", "/qh", "SCHEME_CURRENT", "SUB_NONE", "CONSOLELOCK"])
+    rc, text = _dr_run([windows_program("powercfg.exe"), "/qh", "SCHEME_CURRENT", "SUB_NONE", "CONSOLELOCK"])
     values = re.findall(r":\s*0x([0-9a-f]{8})\b", text, re.I)[-2:]
     if rc == 0 and values:
         if any(int(v, 16) == 0 for v in values):

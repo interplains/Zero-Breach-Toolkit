@@ -34,6 +34,21 @@ def windows_system32():
     return os.path.join(os.environ.get("SystemRoot") or r"C:\Windows", "System32")
 
 
+def windows_program(name):
+    """Full path of a program that comes with Windows, in the system folder
+    Windows reports. A bare name such as "powershell" is looked up in the
+    program's own folder and the current folder before System32, so a planted
+    file of that name in Downloads would run instead; a full path is not
+    searched. "powershell" is Windows PowerShell; "explorer.exe" lives in the
+    Windows folder itself."""
+    system32 = windows_system32()
+    if name == "powershell":
+        return os.path.join(system32, "WindowsPowerShell", "v1.0", "powershell.exe")
+    if name == "explorer.exe":
+        return os.path.join(os.path.dirname(system32), name)
+    return os.path.join(system32, name)
+
+
 def local_temp_dir():
     """Select a local temp directory without tempfile's write-probing fallback."""
     candidates = [os.environ.get(key, "") for key in ("TMPDIR", "TEMP", "TMP")]

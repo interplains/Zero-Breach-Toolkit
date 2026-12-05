@@ -33,7 +33,8 @@ def ctx():
 def windows_export(files, rc=0, out="", err=""):
     """A stand-in for `netsh wlan export profile folder=...` writing XML files."""
     def fake(argv, timeout=60):
-        assert argv[:4] == ["netsh", "wlan", "export", "profile"]
+        assert argv[0] != "netsh" and os.path.basename(argv[0]) == "netsh.exe"
+        assert argv[1:4] == ["wlan", "export", "profile"]
         assert not any("key=" in a.lower() for a in argv), "keys must never be requested"
         folder = argv[4].split("=", 1)[1]
         for n, text in enumerate(files):
