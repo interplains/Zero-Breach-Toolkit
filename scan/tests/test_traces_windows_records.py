@@ -245,3 +245,54 @@ class TestRecordedShellFolders(unittest.TestCase):
         # %NAME% is expanded where Windows paths are (the check runs on Windows only).
         expected_docs = "D:\\Home\\Docs" if os.name == "nt" else "%ZBT_FIXTURE_HOME%\\Docs"
         self.assertEqual(found, [expected_docs, "E:\\Downloads"])
+
+
+class TestHonestGaps(unittest.TestCase):
+    """Input that was there but could not be used is reported as not checked."""
+
+    @staticmethod
+    def gaps(r):
+        return {c.name: c.reason for c in r.checks if not c.ran}
+
+    def test_a_script_missing_some_of_its_parts_is_a_gap(self):
+        r = run(events={PSL: [_part(3, 3, "c"), _part(1, 3, "a")]})
+        self.assertIn("powershell-history: partial scripts", self.gaps(r))
+        self.assertEqual(r.submetrics["powershell_script_blocks_partial"], 1)
+
+    def test_a_script_with_every_part_is_not_a_gap(self):
+        r = run(events={PSL: [_part(2, 2, "b"), _part(1, 2, "a")]})
+        self.assertNotIn("powershell-history: partial scripts", self.gaps(r))
+        self.assertIn("powershell-history", [c.name for c in r.checks if c.ran])
+
+    def test_a_win_r_entry_that_is_not_text_is_a_gap(self):
+        r = run(runmru=({"a": b"\x00binary", "b": "notepad\\1", "MRUList": "ab"}, "", ""))
+        self.assertIn("run-history: unreadable entries", self.gaps(r))
+        self.assertEqual(r.submetrics["run_history_entries"], 1)
+
+    def test_text_win_r_entries_are_not_a_gap(self):
+        r = run(runmru=({"a": "notepad\\1", "MRUList": "a"}, "", ""))
+        self.assertNotIn("run-history: unreadable entries", self.gaps(r))
+
+    def test_a_download_record_with_an_unreadable_address_is_a_gap(self):
+        import shutil
+        import tempfile
+        from zbtriage.result import ModuleResult
+        folder = tempfile.mkdtemp(prefix="zbt-motw-")
+        try:
+            with open(os.path.join(folder, "file.bin"), "w") as fh:
+                fh.write("x")
+            r = ModuleResult("traces")
+            with patch.object(traces, "_tr_motw_roots", lambda: [folder]), \
+                    patch.object(traces, "_tr_read_zone", lambda path: {"hosturl": "http://[::1"}):
+                traces._tr_check_motw(r, None)
+            self.assertIn("mark-of-the-web: unusable origin", self.gaps(r))
+            self.assertIn("mark-of-the-web", [c.name for c in r.checks if c.ran])
+        finally:
+            shutil.rmtree(folder, ignore_errors=True)
+
+    def test_every_new_gap_is_described(self):
+        from zbtriage.contract import CHECK_CATALOGUE
+        text = repr(CHECK_CATALOGUE)
+        for name in ("mark-of-the-web: unusable origin", "powershell-history: partial scripts",
+                     "run-history: unreadable entries"):
+            self.assertIn(name, text)

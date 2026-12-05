@@ -276,7 +276,7 @@ def _tr_check_motw(r, ctx):
         r.could_not_run("mark-of-the-web", "no Downloads, Desktop or Documents folder found")
         return
     examined, stamped, stopped, oversize = 0, 0, False, 0
-    unreadable = {"files": 0, "folders": 0, "deep": 0, "cloud": 0}
+    unreadable = {"files": 0, "folders": 0, "deep": 0, "cloud": 0, "malformed": 0}
 
     def onerror(exc):
         if getattr(exc, "strerror", None) in (WALK_LINK_REFUSED, WALK_SPECIAL_REFUSED):
@@ -336,6 +336,7 @@ def _tr_check_motw(r, ctx):
                         # URL, so no host is guessed from it; it is counted.
                         host = ""
                         r.skipped += 1
+                        unreadable["malformed"] += 1
                     if host:
                         _tr_hit(r, ctx, host, path,
                                 "this file was {} {{ioc}} (Mark of the Web: {})".format(
@@ -358,6 +359,10 @@ def _tr_check_motw(r, ctx):
     if unreadable["deep"]:
         r.could_not_run("mark-of-the-web: deep folders", "{} folder(s) more than {} levels down were not "
                         "examined".format(unreadable["deep"], _TR_MAX_DEPTH))
+    if unreadable["malformed"]:
+        r.could_not_run("mark-of-the-web: unusable origin",
+                        "{} download record(s) hold a web address that cannot be read, so where "
+                        "those files came from was not checked".format(unreadable["malformed"]))
     r.checked += examined
     r.submetrics["motw_files_examined"] = examined
     r.submetrics["motw_files_with_origin"] = stamped
@@ -412,8 +417,14 @@ def _tr_check_runbox(r, ctx, leads):
         r.could_not_run("run-history", err)
         return
     order = str(values.get("MRUList", ""))
-    entries = [(n, str(v)) for n, v in values.items()
-               if len(n) == 1 and n.isalpha() and isinstance(v, str)]
+    entries, unusable = [], 0
+    for name, value in values.items():
+        if len(name) != 1 or not name.isalpha():
+            continue                      # MRUList and other bookkeeping values
+        if isinstance(value, str):
+            entries.append((name, value))
+        else:
+            unusable += 1                 # an entry that is not text is unread, not absent
     for name, command in entries:
         command = command[:-2] if command.endswith("\\1") else command
         observed = newest if order[:1] == name else ""
@@ -428,6 +439,10 @@ def _tr_check_runbox(r, ctx, leads):
                                           _TR_WHY_RUNBOX, observed))
     r.checked += len(entries)
     r.submetrics["run_history_entries"] = len(entries)
+    if unusable:
+        r.could_not_run("run-history: unreadable entries",
+                        "{} Win+R history entry(ies) are not stored as text and were not "
+                        "read".format(unusable))
     r.ran("run-history")
 
 
@@ -627,11 +642,15 @@ def _tr_check_powershell(r, ctx, leads):
         data = ev.get("Data") or {}
         block_id = str(data.get("p3") or "")
         when = str(ev.get("Time") or "")
-        entry = blocks.setdefault(block_id or id(ev), {"parts": [], "when": when,
+        entry = blocks.setdefault(block_id or id(ev), {"parts": [], "when": when, "total": 0,
                                                          "path": str(data.get("p4") or "")})
         entry["parts"].append((part_number(data.get("p0")), str(data.get("p2") or "")))
+        entry["total"] = max(entry["total"], part_number(data.get("p1")))
+    partial = 0
     for entry in blocks.values():
         parts = entry["parts"]
+        if entry["total"] > len({number for number, _piece in parts}):
+            partial += 1
         if any(number for number, _piece in parts):
             # Put back together on the part number Windows records, not on the
             # order the log returns them. Windows splits a long script by
@@ -653,6 +672,11 @@ def _tr_check_powershell(r, ctx, leads):
                 re.sub(r"\s+", " ", text)[:240], _TR_WHY_CRADLE, entry["when"]))
     r.checked += len(blocks)
     r.submetrics["powershell_script_blocks_read"] = len(blocks)
+    r.submetrics["powershell_script_blocks_partial"] = partial
+    if partial:
+        r.could_not_run("powershell-history: partial scripts",
+                        "{} script(s) were logged in numbered parts and not all of those parts "
+                        "are still in the log, so those scripts were checked incomplete".format(partial))
     if len(rows) >= _TR_PS_EVENTS:
         r.could_not_run("powershell-history", "only the newest {:,} log records were read; older records were not checked".format(
             _TR_PS_EVENTS))
