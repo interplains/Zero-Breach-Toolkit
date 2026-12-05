@@ -24,7 +24,7 @@ def _bash():
     git = shutil.which("git")
     if os.name == "nt" and git:
         # git.exe sits in cmd\, bin\ or mingw64\bin\ of the Git folder.
-        for top in Path(git).resolve().parents[:3]:
+        for top in list(Path(git).resolve().parents)[:3]:
             candidates += [top / "bin" / "bash.exe", top / "usr" / "bin" / "bash.exe"]
     if os.name != "nt" and shutil.which("bash"):
         candidates.append(Path(shutil.which("bash")))
