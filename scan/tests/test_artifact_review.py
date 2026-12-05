@@ -38,7 +38,7 @@ def test_malformed_motw_url_no_longer_ends_the_traces_module(tmp_path, monkeypat
     (tmp_path / "real.bin").write_bytes(b"x")
     zones = {"planted.bin": {"hosturl": "http://[::1"},
              "real.bin": {"hosturl": "https://" + BAD + "/payload"}}
-    monkeypatch.setattr(traces, "_tr_motw_roots", lambda: [str(tmp_path)])
+    monkeypatch.setattr(traces, "_tr_motw_roots", lambda *_a: [str(tmp_path)])
     monkeypatch.setattr(traces, "_tr_read_zone", lambda p: zones.get(os.path.basename(p)))
     r = ModuleResult("traces")
     traces._tr_check_motw(r, context())        # raised ValueError before the fix

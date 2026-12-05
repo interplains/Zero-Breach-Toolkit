@@ -166,7 +166,7 @@ def test_a_safari_visit_synced_from_another_device_is_not_contact(tmp_path, orig
 def test_an_oversized_download_record_is_a_gap(tmp_path, monkeypatch):
     from zbtriage.modules import traces
     (tmp_path / "file.bin").write_bytes(b"x")
-    monkeypatch.setattr(traces, "_tr_motw_roots", lambda: [str(tmp_path)])
+    monkeypatch.setattr(traces, "_tr_motw_roots", lambda *_a: [str(tmp_path)])
     monkeypatch.setattr(traces, "_tr_read_zone", lambda p: {"_oversize": "1"})
     r = ModuleResult("traces")
     traces._tr_check_motw(r, context())

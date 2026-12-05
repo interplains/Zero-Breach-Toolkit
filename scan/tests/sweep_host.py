@@ -266,7 +266,7 @@ def _run(function, *args, **kw):
 
 def _motw(walk=None, roots=lambda tmp: [str(tmp)]):
     def build(tmp):
-        with patch.object(traces, "_tr_motw_roots", lambda: roots(tmp)):
+        with patch.object(traces, "_tr_motw_roots", lambda *_a: roots(tmp)):
             if walk:
                 with patch.object(traces, "walk_local", walk):
                     return _run(traces._tr_check_motw, _ctx())

@@ -163,9 +163,12 @@ class TestDownloadOriginFolders(unittest.TestCase):
         self.env.stop()
         shutil.rmtree(self.tmp, ignore_errors=True)
 
-    def roots(self, recorded):
-        with patch.object(traces, "_tr_shell_folders", lambda: list(recorded)):
-            return traces._tr_motw_roots()
+    def roots(self, recorded, refused=None):
+        """recorded: folders Explorer records, as paths (recorded as Documents)
+        or (value name, path) pairs."""
+        pairs = [r if isinstance(r, tuple) else ("Personal", r) for r in recorded]
+        with patch.object(traces, "_tr_shell_folders", lambda: pairs):
+            return traces._tr_motw_roots(refused)
 
     def default(self, sub):
         return os.path.join(self.profile, sub)
@@ -206,10 +209,77 @@ class TestDownloadOriginFolders(unittest.TestCase):
                  self.profile]   # Documents recorded as the whole profile
         from zbtriage.result import ModuleResult
         r = ModuleResult("traces")
-        with patch.object(traces, "_tr_motw_roots", lambda: roots), \
+        with patch.object(traces, "_tr_motw_roots", lambda *_a: roots), \
                 patch.object(traces, "_tr_read_zone", lambda path: None):
             traces._tr_check_motw(r, None)
         self.assertEqual(r.submetrics["motw_files_examined"], 4)
+
+
+    def test_a_moved_downloads_folder_is_walked_before_desktop_and_documents(self):
+        moved = os.path.join(self.tmp, "second-drive", "Downloads")
+        desk = os.path.join(self.tmp, "second-drive", "Desktop")
+        os.makedirs(moved)
+        os.makedirs(desk)
+        found = self.roots([("Desktop", desk), (traces._TR_SHELL_DOWNLOADS, moved)])
+        self.assertEqual(found, [self.default("Downloads"), moved, self.default("Desktop"),
+                                 self.default("Documents"), desk])
+
+    def test_downloads_is_reached_before_the_file_cap(self):
+        moved = os.path.join(self.tmp, "second-drive", "Downloads")
+        os.makedirs(moved)
+        for i in range(5):
+            with open(os.path.join(self.default("Documents"), "doc{}.txt".format(i)), "w") as fh:
+                fh.write("x")
+        with open(os.path.join(moved, "setup.exe"), "w") as fh:
+            fh.write("x")
+        seen = []
+
+        def zone(path):
+            seen.append(os.path.basename(path))
+            return None
+        from zbtriage.result import ModuleResult
+        r = ModuleResult("traces")
+        with patch.object(traces, "_tr_shell_folders", lambda: [(traces._TR_SHELL_DOWNLOADS, moved)]), \
+                patch.object(traces, "_TR_MAX_FILES", 3), patch.object(traces, "_tr_read_zone", zone):
+            traces._tr_check_motw(r, None)
+        self.assertIn("setup.exe", seen)
+        self.assertIn("mark-of-the-web: remaining files", {c.name for c in r.checks if not c.ran})
+
+    @unittest.skipUnless(os.name == "nt", "Windows paths")
+    def test_a_recorded_network_folder_is_a_gap_not_silence(self):
+        refused = []
+        share = "\\\\fileserver\\home\\me\\Documents"
+        downloads = "\\\\fileserver\\home\\me\\Downloads"
+        found = self.roots([("Personal", share), (traces._TR_SHELL_DOWNLOADS, downloads)], refused)
+        self.assertEqual(found, [self.default(s) for s in ("Downloads", "Desktop", "Documents")])
+        self.assertEqual([(label, path) for label, path, _why in refused],
+                         [("Downloads", downloads), ("Documents", share)])
+        from zbtriage.result import ModuleResult
+        r = ModuleResult("traces")
+        with patch.object(traces, "_tr_shell_folders", lambda: [("Personal", share)]), \
+                patch.object(traces, "_tr_read_zone", lambda path: None):
+            traces._tr_check_motw(r, None)
+        gaps = {c.name: c.reason for c in r.checks if not c.ran}
+        self.assertIn("mark-of-the-web: not local", gaps)
+        self.assertIn("Documents is kept at " + share, gaps["mark-of-the-web: not local"])
+        self.assertIn("mark-of-the-web", {c.name for c in r.checks if c.ran})
+
+    def test_a_refused_recorded_folder_is_reported_once(self):
+        refused = []
+        mapped = os.path.join(self.tmp, "Z-drive", "Docs")
+        with patch.object(traces, "path_problem",
+                          lambda p: "drive is remote or its locality is unknown" if "Z-drive" in p else ""):
+            found = self.roots([mapped, mapped + os.sep], refused)
+        self.assertEqual(found, [self.default(s) for s in ("Downloads", "Desktop", "Documents")])
+        self.assertEqual(refused, [("Documents", mapped, "drive is remote or its locality is unknown")])
+
+    def test_a_refused_default_folder_alone_adds_no_gap(self):
+        refused = []
+        with patch.object(traces, "path_problem",
+                          lambda p: "symlink or reparse point was not followed" if p.endswith("Desktop") else ""):
+            found = self.roots([], refused)
+        self.assertEqual(found, [self.default("Downloads"), self.default("Documents")])
+        self.assertEqual(refused, [])
 
 
 class TestRecordedShellFolders(unittest.TestCase):
@@ -244,7 +314,8 @@ class TestRecordedShellFolders(unittest.TestCase):
             found = traces._tr_shell_folders()
         # %NAME% is expanded where Windows paths are (the check runs on Windows only).
         expected_docs = "D:\\Home\\Docs" if os.name == "nt" else "%ZBT_FIXTURE_HOME%\\Docs"
-        self.assertEqual(found, [expected_docs, "E:\\Downloads"])
+        self.assertEqual(found, [("Personal", expected_docs),
+                                 (traces._TR_SHELL_DOWNLOADS, "E:\\Downloads")])
 
 
 class TestHonestGaps(unittest.TestCase):
@@ -282,7 +353,7 @@ class TestHonestGaps(unittest.TestCase):
             with open(os.path.join(folder, "file.bin"), "w") as fh:
                 fh.write("x")
             r = ModuleResult("traces")
-            with patch.object(traces, "_tr_motw_roots", lambda: [folder]), \
+            with patch.object(traces, "_tr_motw_roots", lambda *_a: [folder]), \
                     patch.object(traces, "_tr_read_zone", lambda path: {"hosturl": "http://[::1"}):
                 traces._tr_check_motw(r, None)
             self.assertIn("mark-of-the-web: unusable origin", self.gaps(r))

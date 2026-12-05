@@ -123,6 +123,7 @@ READER_SPECS = (
             "mark-of-the-web: deep folders": "folders below the depth limit",
             "mark-of-the-web: not downloaded": "files stored only in iCloud or OneDrive, not downloaded",
             "mark-of-the-web: unusable origin": "download records whose web address could not be read",
+            "mark-of-the-web: not local": "Desktop, Documents or Downloads kept on a network location or behind a link",
             "run-history": "commands typed into Win+R (where fake 'verify you are "
                            "human' pages tell people to paste)",
             "antivirus-status": "current registered antivirus product and update status reported by Windows Security Center; not an independent protection test",

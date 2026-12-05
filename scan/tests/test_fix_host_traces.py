@@ -153,7 +153,7 @@ def _walk_that_fails(root, onerror=None):
 
 def test_mark_of_the_web_with_every_folder_unreadable_is_not_a_clean_read(tmp_path):
     r = ModuleResult("traces")
-    with patch.object(traces, "_tr_motw_roots", lambda: [str(tmp_path)]), \
+    with patch.object(traces, "_tr_motw_roots", lambda *_a: [str(tmp_path)]), \
             patch.object(traces, "walk_local", _walk_that_fails):
         traces._tr_check_motw(r, _ctx())
     assert not _ran(r, "mark-of-the-web")
@@ -162,7 +162,7 @@ def test_mark_of_the_web_with_every_folder_unreadable_is_not_a_clean_read(tmp_pa
 
 def test_mark_of_the_web_on_a_readable_empty_folder_is_a_clean_read(tmp_path):
     r = ModuleResult("traces")
-    with patch.object(traces, "_tr_motw_roots", lambda: [str(tmp_path)]):
+    with patch.object(traces, "_tr_motw_roots", lambda *_a: [str(tmp_path)]):
         traces._tr_check_motw(r, _ctx())
     assert _ran(r, "mark-of-the-web")
 

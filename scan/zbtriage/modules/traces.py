@@ -180,13 +180,15 @@ class _TrLeads:
 
 # Explorer's own record of where Desktop, Documents and Downloads really are.
 # Documents is stored under its old name, Downloads under its folder id.
-_TR_SHELL_NAMES = ("Desktop", "Personal", "{374DE290-123F-4565-9164-39C4925E467B}")
+_TR_SHELL_DOWNLOADS = "{374DE290-123F-4565-9164-39C4925E467B}"
+_TR_SHELL_NAMES = (_TR_SHELL_DOWNLOADS, "Desktop", "Personal")
+_TR_SHELL_LABELS = {_TR_SHELL_DOWNLOADS: "Downloads", "Desktop": "Desktop", "Personal": "Documents"}
 _TR_SHELL_KEYS = (r"Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders",
                   r"Software\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders")
 
 
 def _tr_shell_folders():
-    """Where those three folders are, as Explorer records them.
+    """[(value name, folder)] for those three folders, as Explorer records them.
 
     People and group policy move them (a second drive, Documents redirected
     elsewhere). The default names under the profile then hold nothing, so the
@@ -205,7 +207,7 @@ def _tr_shell_folders():
                     except OSError:
                         continue          # this folder is not recorded here
                     if kind in (winreg.REG_SZ, winreg.REG_EXPAND_SZ) and isinstance(value, str) and value:
-                        out.append(os.path.expandvars(value))
+                        out.append((name, os.path.expandvars(value)))
         except OSError:
             continue                      # the key is absent or unreadable
     return out
@@ -215,19 +217,27 @@ def _tr_inside(key, parent):
     return key.startswith(parent.rstrip("\\/") + os.sep)
 
 
-def _tr_motw_roots():
-    """The default Downloads, Desktop and Documents first, in the usual order,
-    then the locations Explorer records for them. A recorded folder already
-    covered by an earlier one is dropped; a recorded value that is not a full
-    path is ignored, rather than read against the current folder."""
-    roots, seen = [], []
+def _tr_motw_roots(refused=None):
+    """The folders to walk, Downloads first: the default Downloads folders,
+    then where Explorer records Downloads, then the default Desktop and
+    Documents and their recorded locations. Downloads is where downloaded
+    files land, so the file cap can never be used up before it is reached.
+
+    A recorded folder already covered by an earlier one is dropped; a recorded
+    value that is not a full path is ignored, rather than read against the
+    current folder. A recorded folder that is refused (a network share, a
+    mapped network drive, a link) is not read; when `refused` is a list,
+    (folder name, path, reason) is added to it so the check can say so."""
+    roots, seen, refused_keys = [], [], set()
     bases = [os.environ.get("USERPROFILE", "")]
     for var in ("OneDrive", "OneDriveConsumer", "OneDriveCommercial"):
         bases.append(os.environ.get(var, ""))
-    candidates = [os.path.join(base, sub) for base in bases if base
-                  for sub in ("Downloads", "Desktop", "Documents")]
-    candidates += _tr_shell_folders()
-    for p in candidates:
+    recorded = _tr_shell_folders()
+    candidates = [(os.path.join(base, "Downloads"), "") for base in bases if base]
+    candidates += [(p, "Downloads") for name, p in recorded if name == _TR_SHELL_DOWNLOADS]
+    candidates += [(os.path.join(base, sub), "") for base in bases if base for sub in ("Desktop", "Documents")]
+    candidates += [(p, _TR_SHELL_LABELS.get(name, name)) for name, p in recorded if name != _TR_SHELL_DOWNLOADS]
+    for p, label in candidates:
         if not os.path.isabs(p):
             continue
         p = os.path.normpath(p)
@@ -236,7 +246,13 @@ def _tr_motw_roots():
             continue
         # path_problem first: a recorded folder can be a network location,
         # which is refused rather than reached out to.
-        if not path_problem(p) and os.path.isdir(p):
+        problem = path_problem(p)
+        if problem:
+            if label and refused is not None and key not in refused_keys:
+                refused_keys.add(key)
+                refused.append((label, p, problem))
+            continue
+        if os.path.isdir(p):
             seen.append(key)
             roots.append(p)
     return roots
@@ -271,7 +287,12 @@ def _tr_read_zone(path):
 
 
 def _tr_check_motw(r, ctx):
-    roots = _tr_motw_roots()
+    refused = []
+    roots = _tr_motw_roots(refused)
+    if refused:
+        r.could_not_run("mark-of-the-web: not local", "; ".join(
+            "{} is kept at {}, which was not read ({})".format(label, path, problem)
+            for label, path, problem in refused) + ", so where files there came from was not checked")
     if not roots:
         r.could_not_run("mark-of-the-web", "no Downloads, Desktop or Documents folder found")
         return

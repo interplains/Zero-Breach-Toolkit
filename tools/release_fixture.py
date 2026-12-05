@@ -333,7 +333,7 @@ def main():
                 (host, "_dt_class_server", lambda hive, clsid: None),
                 (host, "_network_drive_letters", lambda: (set(), True)),
                 (host, "_user_writable_dirs", lambda: [str(inputs)]),
-                (traces, "_tr_motw_roots", lambda: [str(files)]),
+                (traces, "_tr_motw_roots", lambda *_a: [str(files)]),
                 (traces, "_tr_read_runmru", lambda: ({}, "", "")),
                 (traces, "_tr_ran_programs", lambda: ([("C:\\Windows\\fixture-program.exe", "", "shim cache")], {})),
                 (traces, "_tr_events", lambda *a, **k: ([], "")),

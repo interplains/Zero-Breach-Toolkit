@@ -208,7 +208,7 @@ def test_a_new_report_in_a_hashed_folder_is_allowed(tmp_path, monkeypatch):
 def _motw(tmp_path, read_zone):
     ctx = ScanContext(IocSet([Indicator(BAD, "cc", "primary", "domain", "t")], "t", None), emit=lambda _: None)
     r = ModuleResult("traces")
-    with patch.object(traces, "_tr_motw_roots", lambda: [str(tmp_path)]), \
+    with patch.object(traces, "_tr_motw_roots", lambda *_a: [str(tmp_path)]), \
             patch.object(traces, "_tr_read_zone", read_zone):
         traces._tr_check_motw(r, ctx)
     return r

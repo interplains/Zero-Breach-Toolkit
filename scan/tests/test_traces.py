@@ -55,7 +55,7 @@ def run(motw_roots=None, runmru=({}, "", ""), events=None, programs=_LISTED):
         return [e for e in rows if e["Id"] in ids], ""
 
     roots = list(motw_roots) if motw_roots else [tempfile.mkdtemp(prefix="empty_")]
-    with patch.object(traces, "_tr_motw_roots", lambda: roots), \
+    with patch.object(traces, "_tr_motw_roots", lambda *_a: roots), \
             patch.object(traces, "_tr_read_runmru", lambda: runmru), \
             patch.object(traces, "_tr_ran_programs", lambda: programs), \
             patch.object(traces, "_tr_events", fake_events), \
