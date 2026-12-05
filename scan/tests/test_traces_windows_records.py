@@ -76,3 +76,40 @@ class TestPowerShellParts(unittest.TestCase):
         r = run(events={PSL: rows})
         self.assertEqual(len(r.leads), 1)
         self.assertIn("downloaded and ran", r.leads[0].what)
+
+
+def _fake_winreg(values, last_write):
+    """A stand-in for the registry module holding one Win+R history key."""
+    class Key:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            return False
+
+    items = list(values.items())
+
+    def enum_value(_key, i):
+        if i >= len(items):
+            raise OSError("no more data")
+        return items[i][0], items[i][1], 1
+
+    return types.SimpleNamespace(HKEY_CURRENT_USER=1, OpenKey=lambda *a: Key(),
+                                 EnumValue=enum_value,
+                                 QueryInfoKey=lambda _key: (0, len(items), last_write))
+
+
+class TestRunHistoryTime(unittest.TestCase):
+    def test_a_damaged_key_time_keeps_the_history(self):
+        history = {"a": "cmd\1", "MRUList": "a"}
+        for last_write in (2 ** 63 - 1, 1):    # past the year 9999; before 1970
+            with patch.dict(sys.modules, {"winreg": _fake_winreg(history, last_write)}):
+                values, newest, err = traces._tr_read_runmru()
+            self.assertEqual((values, err), (history, ""), last_write)
+            self.assertIsInstance(newest, str)
+
+    def test_an_ordinary_key_time_is_read(self):
+        ft = (13_400_000_000 * 10_000_000)       # a FILETIME in 2025
+        with patch.dict(sys.modules, {"winreg": _fake_winreg({"MRUList": ""}, ft)}):
+            _values, newest, _err = traces._tr_read_runmru()
+        self.assertTrue(newest.startswith("202"), newest)

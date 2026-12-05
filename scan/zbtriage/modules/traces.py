@@ -349,13 +349,9 @@ def _tr_read_runmru():
             values[name] = data
             i += 1
         last_write = winreg.QueryInfoKey(key)[2]
-    newest = ""
-    if last_write:
-        newest = (datetime.datetime(1601, 1, 1) + datetime.timedelta(
-            microseconds=last_write // 10)).replace(tzinfo=datetime.timezone.utc
-                                                    ).astimezone().replace(
-            tzinfo=None).isoformat(timespec="seconds")
-    return values, newest, ""
+    # The shared guarded converter: a damaged key time used to raise here and
+    # lose the whole Win+R check.
+    return values, _tr_filetime_local(last_write), ""
 
 
 def _tr_check_runbox(r, ctx, leads):
@@ -628,10 +624,11 @@ def _tr_filetime_local(ft):
         return ""
     try:
         when = datetime.datetime(1601, 1, 1) + datetime.timedelta(microseconds=ft // 10)
-    except OverflowError:
+        # Local time can fail too: Windows refuses dates before 1970.
+        return when.replace(tzinfo=datetime.timezone.utc).astimezone().replace(
+            tzinfo=None).isoformat(timespec="seconds")
+    except (OverflowError, OSError, ValueError):
         return ""
-    return when.replace(tzinfo=datetime.timezone.utc).astimezone().replace(
-        tzinfo=None).isoformat(timespec="seconds")
 
 
 def _tr_parse_shimcache(blob):
