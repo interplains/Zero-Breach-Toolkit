@@ -1,5 +1,26 @@
 # Changelog
 
+## 3.0.4
+
+- Windows (thanks to malnwaihi): one Defender detection is no longer counted twice; long PowerShell scripts that
+  Windows logs in parts are put back together in order, so an address or a download-and-run command split across
+  parts is found; Desktop, Documents and Downloads are also checked where Windows records them when they have been
+  moved to another drive; PowerShell is started from the system folder Windows reports; a damaged Win+R history time
+  no longer loses the whole Win+R check; three kinds of unreadable records are reported as not checked.
+- Android (thanks to crypteor): Samsung's built-in list of exempt apps no longer gives a false stalkerware hit;
+  `--collect-android` checks a collection AndroidQF saved as plain files.
+- Wi-Fi: WPA networks are no longer called WEP on newer NetworkManager versions (#54).
+- QR check: palette PNG pictures below 8 bits, such as qrencode's default output, are read correctly (#55).
+- Windows: every program the toolkit starts (PowerShell, netsh, schtasks, powercfg, dsregcmd, Explorer) is now started
+  by its full path in the system folder Windows reports, never by bare name or from a changeable setting. This
+  includes the PowerShell that "Fix it for me" starts with administrator rights.
+- Windows: Downloads (also where Windows records it after a move) is checked first, and a recorded folder on a network
+  share is reported as not checked instead of being skipped silently.
+- Browser: download histories with repeated ids are read quickly (a crafted file could slow the check down), and the
+  release check verifies only the real release tag; indicator lists are pinned to known fingerprints in the tests.
+- Phone check page: if the checker is slow to start, the page keeps loading and says it is taking longer than usual
+  instead of waiting silently; if it stops after starting, it suggests trying again rather than blaming the browser.
+
 ## 3.0.3
 
 - New: `--export-blocklist` writes the website names a check matched as a block list for a DNS filter (hosts or
