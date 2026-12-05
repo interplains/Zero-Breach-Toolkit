@@ -55,3 +55,21 @@ def test_verify_workflow_checks_the_download_and_signatures():
     assert "sha256sum published/zero-breach-toolkit.py" in run
     assert run.count("VALIDSIG $RELEASE_KEY") == 1 and "for file in SHA256SUMS.txt zero-breach-toolkit.py" in run
     assert 'test "$download" = "$rebuilt"' in run
+
+
+def test_repeated_download_ids_do_not_multiply(tmp_path, bundle):
+    with contextlib.closing(sqlite3.connect(tmp_path / "History")) as db:
+        db.executescript("CREATE TABLE urls(url TEXT,title TEXT,last_visit_time INTEGER);"
+                         "CREATE TABLE downloads(id INTEGER,state INTEGER,received_bytes INTEGER);"
+                         "CREATE TABLE downloads_url_chains(id INTEGER,chain_index INTEGER,url TEXT)")
+        db.executemany("INSERT INTO downloads VALUES(1,0,0)", [()] * 1000)
+        db.execute("INSERT INTO downloads VALUES(1,1,10)")
+        db.executemany("INSERT INTO downloads_url_chains VALUES(1,0,?)",
+                       [("https://" + BAD + "/file",)] * 1000)  # a join: 1,001,000 rows
+        db.commit()
+    for reader in (browser.run, bundle.run_browser):
+        ctx = context(targets=(str(tmp_path),))
+        ctx.iocs = _dt_iocs()
+        r = reader(ctx)
+        assert {(h.indicator, h.evidence) for h in r.hits} == {(BAD, "contacted")}
+        assert not [c for c in r.checks if not c.ran and "download-chains" in c.name]

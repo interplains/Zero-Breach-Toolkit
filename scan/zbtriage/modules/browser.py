@@ -2043,9 +2043,16 @@ def run(ctx) -> ModuleResult:
                 try:
                     download_cols = {c[1] for c in con.execute("PRAGMA table_info(downloads)")}
                     if {"id", "state", "received_bytes"} <= download_cols:
-                        chain_query = ("SELECT c.id,c.chain_index,c.url,d.state,d.received_bytes "
-                                       "FROM downloads_url_chains c LEFT JOIN downloads d ON c.id=d.id "
-                                       "ORDER BY c.id,c.chain_index")
+                        # Subqueries, not a join: repeated ids in a crafted
+                        # database would multiply a join into millions of rows
+                        # and use up the row limit below. Any record of the
+                        # download that completed or received bytes counts,
+                        # as it did with the join.
+                        chain_query = ("SELECT c.id,c.chain_index,c.url,"
+                                       "EXISTS(SELECT 1 FROM downloads d WHERE d.id=c.id AND d.state=1),"
+                                       "(SELECT max(d.received_bytes) FROM downloads d WHERE d.id=c.id "
+                                       "AND typeof(d.received_bytes)='integer') "
+                                       "FROM downloads_url_chains c ORDER BY c.id,c.chain_index")
                     else:
                         chain_query = "SELECT id,chain_index,url,NULL,NULL FROM downloads_url_chains ORDER BY id,chain_index"
                     chains = con.execute(chain_query)
