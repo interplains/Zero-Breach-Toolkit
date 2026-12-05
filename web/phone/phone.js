@@ -10,7 +10,8 @@
 
   var $ = function (id) { return document.getElementById(id); };
   var state = { device: "iphone", worker: null, runtime: null, ready: false, inputs: [],
-                entries: null, result: null, info: null, running: false, timer: null };
+                entries: null, result: null, info: null, running: false, timer: null,
+                watchdog: null, stalled: false };
 
   // Headline colours used by the desktop window (gui.py), mapped to page styles.
   var COLOUR_KIND = { "#c4161c": "found", "#1e7e34": "none", "#3c4858": "none_with_gaps", "#9a6700": "warn" };
@@ -96,23 +97,67 @@
     });
   }
 
+  // ---- a checker that never starts -------------------------------------------
+  // Some older browsers accept the checker but never run it, or stall while it
+  // starts, and the page used to wait forever. The worker reports each step of
+  // its start; every report restarts the clock. If the first word does not come
+  // within START_SECONDS, or the next step within STEP_SECONDS, the page says
+  // so plainly. A late "ready" still clears the message and the page carries on.
+  var START_SECONDS = 30, STEP_SECONDS = 120;
+  var UPDATE_BROWSER = "The checker did not start in this browser. This usually means the browser is out " +
+    "of date: update it, or use the newest Chrome, Edge, Firefox or Safari, then open this page again. " +
+    "Nothing was checked and none of your files were read.";
+
+  function watchStart(seconds) {
+    clearTimeout(state.watchdog);
+    state.watchdog = setTimeout(function () {
+      state.stalled = true;
+      show("loader", false);
+      setText("seal-text", "The checker did not start.");
+      fail(UPDATE_BROWSER);
+    }, seconds * 1000);
+  }
+
+  function stopWatching() {
+    clearTimeout(state.watchdog);
+    state.watchdog = null;
+  }
+
   function startWorker() {
-    var worker = new Worker("worker.js?v=1", { type: "module" });
-    state.worker = worker;
+    var worker;
     state.ready = false;
+    try {
+      worker = new Worker("worker.js?v=1", { type: "module" });
+    } catch (e) {
+      show("loader", false);
+      fail(UPDATE_BROWSER);
+      return;
+    }
+    state.worker = worker;
     worker.onmessage = onWorker;
-    worker.onerror = function (e) { fail("The checker stopped: " + (e.message || "worker error")); };
+    worker.onerror = function (e) {
+      stopWatching();
+      fail("The checker stopped: " + (e.message || "worker error") + ". If this happens again, update " +
+           "your browser to the newest version.");
+    };
     // Copies, so a restart (Stop) can start a fresh worker without downloading again.
     var copy = {};
     Object.keys(state.runtime).forEach(function (k) { copy[k] = state.runtime[k].slice(0); });
     worker.postMessage({ type: "init", files: copy }, Object.keys(copy).map(function (k) { return copy[k]; }));
+    watchStart(START_SECONDS);
   }
 
   function onWorker(event) {
     var msg = event.data || {};
     if (msg.type === "status") {
       setText("loader-text", msg.text + "…");
+      if (!state.ready) watchStart(STEP_SECONDS);
     } else if (msg.type === "ready") {
+      stopWatching();
+      if (state.stalled) {
+        state.stalled = false;
+        show("error", false);
+      }
       state.ready = true;
       state.info = msg.info;
       show("loader", false);
@@ -132,7 +177,15 @@
     } else if (msg.type === "result") {
       onResult(msg.result);
     } else if (msg.type === "error") {
-      fail(msg.text);
+      if (state.ready) {
+        fail(msg.text);
+      } else {
+        stopWatching();
+        show("loader", false);
+        setText("seal-text", "The checker did not start.");
+        fail("The checker could not start: " + msg.text + ". If this happens again, update your browser " +
+             "to the newest version.");
+      }
     }
   }
 
