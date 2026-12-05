@@ -560,7 +560,7 @@ _TR_PS_LOG = "Microsoft-Windows-PowerShell/Operational"
 def _tr_check_powershell(r, ctx, leads):
     # Properties of 4104: 0 MessageNumber, 1 MessageTotal, 2 ScriptBlockText,
     # 3 ScriptBlockId, 4 Path.
-    rows, err = _tr_events(_TR_PS_LOG, (4104,), _TR_PS_EVENTS, [2, 3, 4])
+    rows, err = _tr_events(_TR_PS_LOG, (4104,), _TR_PS_EVENTS, [0, 1, 2, 3, 4])
     if err:
         r.could_not_run("powershell-history", "PowerShell log not readable: {}".format(err))
         return
@@ -568,16 +568,31 @@ def _tr_check_powershell(r, ctx, leads):
         r.note("powershell-history: no script blocks are logged. PowerShell records "
                "them only when script-block logging is on (it is off by default, "
                "apart from scripts Windows itself considers suspicious).")
+    def part_number(value):
+        try:
+            return max(0, int(str(value or "0")))
+        except ValueError:
+            return 0
+
     blocks = {}
     for ev in rows:
         data = ev.get("Data") or {}
         block_id = str(data.get("p3") or "")
         when = str(ev.get("Time") or "")
-        entry = blocks.setdefault(block_id or id(ev), {"text": [], "when": when,
+        entry = blocks.setdefault(block_id or id(ev), {"parts": [], "when": when,
                                                          "path": str(data.get("p4") or "")})
-        entry["text"].append(str(data.get("p2") or ""))
+        entry["parts"].append((part_number(data.get("p0")), str(data.get("p2") or "")))
     for entry in blocks.values():
-        text = "\n".join(reversed(entry["text"]))     # events arrive newest first
+        parts = entry["parts"]
+        if any(number for number, _piece in parts):
+            # Put back together on the part number Windows records, not on the
+            # order the log returns them. Windows splits a long script by
+            # length, so the parts join with nothing between them: a command
+            # cut across two parts is whole again.
+            text = "".join(piece for _n, piece in sorted(parts, key=lambda part: part[0]))
+        else:
+            # No part numbers: events arrive newest first.
+            text = "\n".join(piece for _n, piece in reversed(parts))
         where = entry["path"] or "interactive or generated script"
         location = "PowerShell log (script: {})".format(where[:300])
         _tr_hit(r, ctx, text, location,
