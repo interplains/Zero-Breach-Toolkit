@@ -126,13 +126,25 @@ def _wifi_windows(r):
         shutil.rmtree(folder, ignore_errors=True)
 
 
+def _wifi_nm_wep_type_set(wep_type):
+    """Whether NetworkManager's wep-key-type names a WEP key. Newer versions
+    print 'unknown' (0) for every profile that has no WEP key, WPA ones too."""
+    value = (wep_type or "").strip().lower()
+    return not (value in ("", "0", "unknown") or value.startswith("0 ") or "unknown" in value)
+
+
 def wifi_nm_security(key_mgmt, wep_type, has_security):
     key = (key_mgmt or "").strip().lower()
+    wep = _wifi_nm_wep_type_set(wep_type)
     if not has_security or key == "":
-        return _WIFI_OPEN if not (wep_type or "").strip() else _WIFI_WEP
-    if key == "none" or (wep_type or "").strip():
-        return _WIFI_WEP
-    if key in ("wpa-eap", "ieee8021x", "wpa-eap-suite-b-192"):
+        return _WIFI_WEP if wep else _WIFI_OPEN
+    # key-mgmt decides first: a WPA or WPA3 profile is never WEP, whatever
+    # wep-key-type says.
+    if key == "none":
+        return _WIFI_WEP           # static WEP
+    if key == "ieee8021x":
+        return _WIFI_WEP if wep else _WIFI_ENTERPRISE   # with WEP keys: dynamic WEP
+    if key in ("wpa-eap", "wpa-eap-suite-b-192"):
         return _WIFI_ENTERPRISE
     if key == "owe":
         return _WIFI_OK
@@ -164,7 +176,8 @@ def _wifi_linux(r):
         ssid = re.sub(r"\\(.)", r"\1", ssid)
         profiles.append({"ssid": ssid[:64] or "?", "auto": auto.lower() == "yes",
                          "hidden": hidden.lower() == "yes",
-                         "security": wifi_nm_security(key_mgmt, wep, bool(key_mgmt or wep)),
+                         "security": wifi_nm_security(key_mgmt, wep,
+                                                      bool(key_mgmt or _wifi_nm_wep_type_set(wep))),
                          "detail": key_mgmt or "none"})
     if uuids and not profiles:
         r.could_not_run(NAME, "{} saved Wi-Fi connection(s) are listed but none could be read".format(len(uuids)))

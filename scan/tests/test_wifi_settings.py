@@ -219,3 +219,36 @@ def test_redacted_names_never_match():
     saved = [{"ssid": "<redacted>", "security": wifi._WIFI_OK}, {"ssid": "", "security": wifi._WIFI_OK}]
     visible = [("<redacted>", wifi._WIFI_OPEN), ("", wifi._WIFI_OPEN)]
     assert wifi.wifi_lookalikes(saved, visible) == []
+
+
+@pytest.mark.parametrize("key_mgmt,wep_type,kind", [
+    ("wpa-psk", "unknown", "protected"),        # NetworkManager 1.54 prints 'unknown' for WPA profiles
+    ("sae", "unknown", "protected"),
+    ("owe", "unknown", "protected"),
+    ("wpa-eap", "unknown", "enterprise"),
+    ("wpa-eap-suite-b-192", "0 (unknown)", "enterprise"),
+    ("ieee8021x", "unknown", "enterprise"),
+    ("ieee8021x", "key", "wep"),                 # 802.1X with WEP keys is dynamic WEP
+    ("none", "unknown", "wep"),                  # static WEP is decided by key-mgmt
+    ("none", "passphrase", "wep"),
+    ("", "unknown", "open"),
+    ("", "", "open"),
+    ("", "key", "wep"),
+])
+def test_nm_saved_security_decides_by_key_management(key_mgmt, wep_type, kind):
+    has_security = bool(key_mgmt or wifi._wifi_nm_wep_type_set(wep_type))
+    assert wifi.wifi_nm_security(key_mgmt, wep_type, has_security) == kind
+
+
+def test_linux_wpa_profiles_on_newer_networkmanager_are_not_wep():
+    def fake(argv, timeout=60):
+        if argv[:3] == ["nmcli", "-t", "-f"]:
+            return 0, "u1:802-11-wireless\nu2:802-11-wireless\nu3:802-11-wireless\n", ""
+        values = {"u1": "Home\nyes\nno\nwpa-psk\nunknown\n", "u2": "eduroam\nyes\nno\nwpa-eap\nunknown\n",
+                  "u3": "Cafe\nyes\nno\n\nunknown\n"}
+        return 0, values[argv[-1]], ""
+    with patch.object(wifi.sys, "platform", "linux"), patch.object(wifi.shutil, "which", return_value="/usr/bin/nmcli"), \
+            patch.object(wifi, "_wifi_run", fake):
+        r = wifi.run(ctx())
+    assert [l.location for l in r.leads] == ['Wi-Fi network "Cafe"']
+    assert not any("WEP" in l.what for l in r.leads)
