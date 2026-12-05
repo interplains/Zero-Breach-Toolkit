@@ -582,9 +582,11 @@ def _tr_check_defender(r, ctx, leads, protection=None):
     # items goes unread. Each
     # item keeps the time of its newest record (records arrive newest first).
     def detections_of(entry):
-        # Detections, not log records: a threat seen only in an action record
-        # (its detection record already rotated out) still counts.
-        return entry["detected"] or entry["actioned"]
+        # Detections, not log records: each find writes a detection and an
+        # action record. The larger of the two counts, so finds whose detection
+        # records have already rotated out (or fell past the read limit) while
+        # their action records remain are still counted.
+        return max(entry["detected"], entry["actioned"])
 
     def listing(items, limit=12):
         more = len(items) - limit

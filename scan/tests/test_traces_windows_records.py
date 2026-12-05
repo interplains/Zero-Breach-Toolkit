@@ -36,6 +36,16 @@ class TestDefenderCounts(unittest.TestCase):
         lead = [l.what for l in r.leads if "different threat" in l.what][0]
         self.assertIn("'Trojan:Win32/Fixture' x1", lead)
 
+    def test_finds_whose_detection_records_rotated_out_still_count(self):
+        # Three finds of A; the detection records of two have rotated out of
+        # the log and only their action records remain.
+        rows = [{"Id": 1117, "Time": "2026-10-18T01:0{}:01".format(n), "Data": {"Threat Name": "A"}}
+                for n in range(3)]
+        rows.append({"Id": 1116, "Time": "2026-10-18T01:02:00", "Data": {"Threat Name": "A"}})
+        r = run(events={DEF: rows})
+        lead = [l.what for l in r.leads if "different threat" in l.what][0]
+        self.assertIn("'A' x3", lead)
+
     def test_ranking_follows_detections_not_records(self):
         rows = []
         for n in range(2):          # two detections of A, each with its action record
