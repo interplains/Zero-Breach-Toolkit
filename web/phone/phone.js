@@ -11,7 +11,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var state = { device: "iphone", worker: null, runtime: null, ready: false, inputs: [],
                 entries: null, result: null, info: null, running: false, timer: null,
-                watchdog: null, stalled: false };
+                watchdog: null };
 
   // Headline colours used by the desktop window (gui.py), mapped to page styles.
   var COLOUR_KIND = { "#c4161c": "found", "#1e7e34": "none", "#3c4858": "none_with_gaps", "#9a6700": "warn" };
@@ -97,13 +97,15 @@
     });
   }
 
-  // ---- a checker that never starts -------------------------------------------
+  // ---- a checker that is slow to start ---------------------------------------
   // Some older browsers accept the checker but never run it, or stall while it
-  // starts, and the page used to wait forever. The worker reports each step of
-  // its start; every report restarts the clock. If the first word does not come
-  // within START_SECONDS, or the next step within STEP_SECONDS, the page says
-  // so plainly. A late "ready" still clears the message and the page carries on.
-  var START_SECONDS = 30, STEP_SECONDS = 120;
+  // starts. A slow phone on a slow connection can also take minutes for one
+  // step (the worker loads and compiles about 10 MB of WebAssembly and starts
+  // Python). The worker reports each step of its start; every report restarts
+  // the clock. If the first word does not come within START_SECONDS, or the
+  // next step within STEP_SECONDS, the page keeps waiting but adds a note that
+  // the browser may be out of date. The next step report hides the note again.
+  var START_SECONDS = 30, STEP_SECONDS = 300;
   var UPDATE_BROWSER = "The checker did not start in this browser. This usually means the browser is out " +
     "of date: update it, or use the newest Chrome, Edge, Firefox or Safari, then open this page again. " +
     "Nothing was checked and none of your files were read.";
@@ -111,16 +113,21 @@
   function watchStart(seconds) {
     clearTimeout(state.watchdog);
     state.watchdog = setTimeout(function () {
-      state.stalled = true;
-      show("loader", false);
-      setText("seal-text", "The checker did not start.");
-      fail(UPDATE_BROWSER);
+      show("loader-slow", true);
     }, seconds * 1000);
   }
 
   function stopWatching() {
     clearTimeout(state.watchdog);
     state.watchdog = null;
+    show("loader-slow", false);
+  }
+
+  function didNotStart(text) {
+    stopWatching();
+    show("loader", false);
+    setText("seal-text", "The checker did not start.");
+    fail(text);
   }
 
   function startWorker() {
@@ -129,16 +136,25 @@
     try {
       worker = new Worker("worker.js?v=1", { type: "module" });
     } catch (e) {
-      show("loader", false);
-      fail(UPDATE_BROWSER);
+      didNotStart(UPDATE_BROWSER);
       return;
     }
     state.worker = worker;
     worker.onmessage = onWorker;
     worker.onerror = function (e) {
-      stopWatching();
-      fail("The checker stopped: " + (e.message || "worker error") + ". If this happens again, update " +
-           "your browser to the newest version.");
+      var why = (e && e.message) || "worker error";
+      if (!state.ready) {
+        didNotStart("The checker could not start: " + why + ". If this happens again, update your browser " +
+                    "to the newest version.");
+        return;
+      }
+      // It had started, so the browser is not the likely cause: usually the
+      // backup was too big for the memory this browser gives a page.
+      clearInterval(state.timer);
+      state.ready = false;
+      refreshStart();
+      fail("The checker stopped while it was working (" + why + "). Nothing was kept. Reload the page and try " +
+           "again. If it stops again, use the Zero Breach program on a computer, or try a smaller backup.");
     };
     // Copies, so a restart (Stop) can start a fresh worker without downloading again.
     var copy = {};
@@ -151,13 +167,12 @@
     var msg = event.data || {};
     if (msg.type === "status") {
       setText("loader-text", msg.text + "…");
-      if (!state.ready) watchStart(STEP_SECONDS);
+      if (!state.ready) {
+        show("loader-slow", false);
+        watchStart(STEP_SECONDS);
+      }
     } else if (msg.type === "ready") {
       stopWatching();
-      if (state.stalled) {
-        state.stalled = false;
-        show("error", false);
-      }
       state.ready = true;
       state.info = msg.info;
       show("loader", false);
@@ -180,11 +195,8 @@
       if (state.ready) {
         fail(msg.text);
       } else {
-        stopWatching();
-        show("loader", false);
-        setText("seal-text", "The checker did not start.");
-        fail("The checker could not start: " + msg.text + ". If this happens again, update your browser " +
-             "to the newest version.");
+        didNotStart("The checker could not start: " + msg.text + ". If this happens again, update your browser " +
+                    "to the newest version.");
       }
     }
   }
