@@ -21,7 +21,7 @@ import base64
 import zlib
 
 from .feeds import _certificate_help, _certificate_problem
-from .localpaths import path_problem, local_temp_dir, walk_local, tls_context
+from .localpaths import path_problem, local_temp_dir, walk_local, tls_context, windows_system32
 from .contract import sanitize_untrusted
 
 _PHONE_RELEASE = "https://github.com/mvt-project/androidqf/releases/download/v1.8.3/"
@@ -324,8 +324,9 @@ def collect_android(destination, recipient_file=None):
             for name in list(environment):
                 if name.startswith(("ADB_", "ANDROID_ADB_", "LD_", "DYLD_")):
                     environment.pop(name, None)
-            environment["PATH"] = (work + os.pathsep +
-                                   os.path.join(os.environ.get("SystemRoot", r"C:\Windows"), "System32")
+            # The system folder as Windows reports it, not %SystemRoot%, which the
+            # account can point at a folder of its own (localpaths.windows_system32).
+            environment["PATH"] = (work + os.pathsep + windows_system32()
                                    if sys.platform == "win32" else os.defpath)
             collecting = True
             try:

@@ -19,7 +19,7 @@ import sys
 from typing import Dict, List, Tuple
 
 from .huntrules import HR_CHANNELS, HR_IDS_BY_CHANNEL, HR_INFO, HR_KNOWN, HR_LOOK, hr_rules_for
-from .localpaths import path_problem
+from .localpaths import path_problem, windows_system32
 from .i18n import T
 from .linkcheck import lc_para, lc_say, lc_shown
 
@@ -152,13 +152,21 @@ def hw_check(events, channel, iocs=None) -> List[dict]:
 
 # --- collecting from this computer ----------------------------------------------------------------------------
 
-_HW_PS = ("powershell.exe", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-Command")
+_HW_PS_ARGS = ("-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-Command")
+
+
+def hw_powershell_exe() -> str:
+    """Windows PowerShell in the system folder Windows reports. Never the bare
+    name (searched in the current folder first) and never a path built from
+    %SystemRoot% (the account can set it): either could run a planted copy."""
+    return os.path.join(windows_system32(), "WindowsPowerShell", "v1.0", "powershell.exe")
 
 
 def hw_powershell(script: str, timeout: int = HW_TIMEOUT) -> Tuple[int, str]:
-    exe = os.path.join(os.environ.get("SystemRoot", r"C:\Windows"), "System32", "WindowsPowerShell", "v1.0",
-                       "powershell.exe")
-    argv = [exe if os.path.isfile(exe) else "powershell.exe"] + list(_HW_PS[1:]) + [script]
+    exe = hw_powershell_exe()
+    if not os.path.isfile(exe):
+        return 1, "Windows PowerShell was not found in the Windows system folder ({})".format(windows_system32())
+    argv = [exe] + list(_HW_PS_ARGS) + [script]
     flags = getattr(subprocess, "CREATE_NO_WINDOW", 0) if sys.platform == "win32" else 0
     try:
         done = subprocess.run(argv, capture_output=True, text=True, encoding="utf-8", errors="replace",

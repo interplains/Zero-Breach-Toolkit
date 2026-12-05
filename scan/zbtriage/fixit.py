@@ -24,6 +24,8 @@ import subprocess
 import sys
 from typing import Callable, Dict, List, Optional, Tuple
 
+from .localpaths import windows_system32
+
 FX_READY, FX_GUIDANCE, FX_NOT_OPEN, FX_MANAGED = "ready", "guidance", "not-open", "managed"
 FX_TIMEOUT = 180
 
@@ -44,15 +46,27 @@ def fx_run(argv, timeout=FX_TIMEOUT) -> Tuple[int, str]:
         return 1, "{}: {}".format(exc.__class__.__name__, str(exc)[:200])
 
 
-def _fx_ps_exe():
-    exe = os.path.join(os.environ.get("SystemRoot", r"C:\Windows"), "System32", "WindowsPowerShell", "v1.0",
-                       "powershell.exe")
-    return exe if os.path.isfile(exe) else "powershell.exe"
+def _fx_ps_exe() -> Optional[str]:
+    """Windows PowerShell in the system folder Windows reports, or None.
+
+    Never the bare name (Windows would search the current folder first) and
+    never a path built from %SystemRoot%, which the account can set for
+    itself: either would let a planted powershell.exe run, here even with
+    administrator rights (fx_elevated)."""
+    exe = os.path.join(windows_system32(), "WindowsPowerShell", "v1.0", "powershell.exe")
+    return exe if os.path.isfile(exe) else None
+
+
+def _fx_no_ps() -> Tuple[int, str]:
+    return 1, ("Windows PowerShell was not found in the Windows system folder ({}); nothing was run or "
+               "changed".format(windows_system32()))
 
 
 def fx_powershell(script: str, timeout=FX_TIMEOUT) -> Tuple[int, str]:
-    return fx_run([_fx_ps_exe(), "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-Command", script],
-                  timeout)
+    exe = _fx_ps_exe()
+    if not exe:
+        return _fx_no_ps()
+    return fx_run([exe, "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-Command", script], timeout)
 
 
 def fx_is_admin() -> bool:
@@ -71,6 +85,9 @@ def fx_elevated(script: str, timeout=FX_TIMEOUT) -> Tuple[int, str]:
         raise FxError("elevation is only done on Windows")
     if fx_is_admin():
         return fx_powershell(script, timeout)
+    exe = _fx_ps_exe()
+    if not exe:
+        return _fx_no_ps()
     import tempfile
     handle, out_path = tempfile.mkstemp(prefix="zb-fix-", suffix=".txt")
     os.close(handle)
@@ -81,7 +98,7 @@ def fx_elevated(script: str, timeout=FX_TIMEOUT) -> Tuple[int, str]:
         encoded = __import__("base64").b64encode(inner.encode("utf-16-le")).decode("ascii")
         launcher = ("$p = Start-Process -FilePath '{exe}' -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass',"
                     "'-EncodedCommand','{enc}' -Verb RunAs -Wait -WindowStyle Hidden -PassThru; "
-                    "exit $p.ExitCode").format(exe=_fx_ps_exe(), enc=encoded)
+                    "exit $p.ExitCode").format(exe=exe.replace("'", "''"), enc=encoded)
         code, text = fx_powershell(launcher, timeout)
         try:
             with open(out_path, encoding="utf-8-sig", errors="replace") as fh:
@@ -103,8 +120,7 @@ def fx_elevated(script: str, timeout=FX_TIMEOUT) -> Tuple[int, str]:
 def fx_managed() -> Tuple[bool, str]:
     """(managed, who) - a work or school computer, where these settings belong to whoever runs it."""
     if sys.platform == "win32":
-        code, text = fx_run([os.path.join(os.environ.get("SystemRoot", r"C:\Windows"), "System32",
-                                          "dsregcmd.exe"), "/status"])
+        code, text = fx_run([os.path.join(windows_system32(), "dsregcmd.exe"), "/status"])
         if code == 0 and text:
             joined = {}
             for line in text.splitlines():
