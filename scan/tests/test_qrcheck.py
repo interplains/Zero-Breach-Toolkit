@@ -270,3 +270,62 @@ def test_a_missing_picture_is_refused():
     from zbtriage import cli
     with pytest.raises(SystemExit):
         cli._parse(["--check-qr", "no-such-picture.png"])
+
+
+# --- palette pictures below 8 bits (issue #55) ----------------------------------------------------------------
+
+def png_palette(indexes, depth, palette, transparency=b""):
+    """A palette PNG at 1, 2, 4 or 8 bits from rows of palette indexes."""
+    height, width = len(indexes), len(indexes[0])
+    per_byte = 8 // depth
+    raw = b""
+    for row in indexes:
+        packed = bytearray((width * depth + 7) // 8)
+        for x, index in enumerate(row):
+            packed[x // per_byte] |= index << (8 - depth * (x % per_byte + 1))
+        raw += b"\x00" + bytes(packed)
+
+    def chunk(kind, body):
+        return struct.pack(">I", len(body)) + kind + body + struct.pack(">I", zlib.crc32(kind + body))
+    return (b"\x89PNG\r\n\x1a\n"
+            + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, depth, 3, 0, 0, 0))
+            + chunk(b"PLTE", b"".join(bytes(colour) for colour in palette))
+            + (chunk(b"tRNS", transparency) if transparency else b"")
+            + chunk(b"IDAT", zlib.compress(raw))
+            + chunk(b"IEND", b""))
+
+
+@pytest.mark.parametrize("depth", [1, 2, 4, 8])
+def test_palette_pictures_keep_their_colours_at_every_depth(depth):
+    # index 0 black, index 1 white, as qrencode writes them; both entries opaque.
+    rows = [[0, 1, 1, 0], [1, 0, 0, 1]]
+    data = png_palette(rows, depth, [(0, 0, 0), (255, 255, 255)], transparency=b"\xff\xff")
+    width, height, got = qc.qr_load_image(data)
+    assert (width, height) == (4, 2)
+    assert got == [[0, 255, 255, 0], [255, 0, 0, 255]]
+
+
+def test_a_transparent_palette_entry_reads_as_white_below_8_bits():
+    rows = [[0, 1, 2, 3]]
+    palette = [(0, 0, 0), (0, 0, 0), (255, 255, 255), (0, 0, 0)]
+    data = png_palette(rows, 2, palette, transparency=b"\xff\x00\xff\xff")
+    assert qc.qr_load_image(data)[2] == [[0, 255, 255, 0]]
+
+
+@pytest.mark.parametrize("depth", [1, 2, 4])
+def test_a_code_saved_as_a_small_palette_picture_is_read(depth):
+    Image = pytest.importorskip("PIL.Image")
+    text = "https://example.org/a"
+    image = Image.open(io.BytesIO(make_png(text, "M"))).convert("L")
+    width, height = image.size
+    pixels = image.load()
+    rows = [[0 if pixels[x, y] < 128 else 1 for x in range(width)] for y in range(height)]
+    data = png_palette(rows, depth, [(0, 0, 0), (255, 255, 255)], transparency=b"\xff\xff")
+    assert qc.qr_read(data)["text"] == text
+
+
+def test_plain_text_pnm_says_to_save_as_png():
+    for head in (b"P1\n2 2\n0 1\n1 0\n", b"P2\n2 2\n255\n0 255\n255 0\n", b"P3\n1 1\n255\n0 0 0\n"):
+        with pytest.raises(qc.QrError) as caught:
+            qc.qr_load_image(head)
+        assert "save it as PNG" in str(caught.value)

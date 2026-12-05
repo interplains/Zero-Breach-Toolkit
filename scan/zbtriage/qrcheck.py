@@ -57,6 +57,9 @@ def _qr_load_image(data: bytes) -> Tuple[int, int, List[List[int]]]:
         return _qr_bmp(data)
     if data[:2] in (b"P5", b"P6", b"P4"):
         return _qr_pnm(data)
+    if data[:2] in (b"P1", b"P2", b"P3") and data[2:3].isspace():
+        raise QrError(T("that picture is saved as plain-text PBM, PGM or PPM, which the check cannot read. "
+                        "Open it in any picture viewer and save it as PNG, then check that"))
     if data[:3] == b"\xff\xd8\xff":
         raise QrError(T("that is a JPEG photo. Open it in any picture viewer and save it as PNG, then check that"))
     if data[4:12] in (b"ftypheic", b"ftypheix", b"ftypmif1"):
@@ -105,7 +108,8 @@ def _qr_png(data: bytes):
     channels = {0: 1, 2: 3, 3: 1, 4: 2, 6: 4}.get(colour)
     if channels is None or depth not in (1, 2, 4, 8, 16):
         raise QrError(T("the picture uses a colour format the check cannot read"))
-    rows = _qr_unfilter(raw, width, height, channels, depth)
+    # Palette pictures hold colour numbers, not brightness: kept as they are.
+    rows = _qr_unfilter(raw, width, height, channels, depth, scale=colour != 3)
     out = []
     for row in rows:
         line = []
@@ -133,8 +137,9 @@ def _qr_png(data: bytes):
     return width, height, out
 
 
-def _qr_unfilter(raw, width, height, channels, depth):
-    """Undo PNG's per-row filters; every row comes back as one byte per channel per pixel."""
+def _qr_unfilter(raw, width, height, channels, depth, scale=True):
+    """Undo PNG's per-row filters; every row comes back as one byte per channel per pixel.
+    Samples below 8 bits are stretched to 0-255 unless `scale` is off (palette numbers)."""
     bits = channels * depth
     stride = (width * bits + 7) // 8
     step = max(1, bits // 8)
@@ -168,11 +173,11 @@ def _qr_unfilter(raw, width, height, channels, depth):
         elif kind:
             raise QrError(T("the picture uses an unknown row filter"))
         previous = line
-        rows.append(_qr_expand(line, width, channels, depth))
+        rows.append(_qr_expand(line, width, channels, depth, scale))
     return rows
 
 
-def _qr_expand(line, width, channels, depth):
+def _qr_expand(line, width, channels, depth, scale=True):
     if depth == 8:
         return line
     if depth == 16:
@@ -184,7 +189,7 @@ def _qr_expand(line, width, channels, depth):
         byte = line[i // per_byte]
         shift = 8 - depth * (i % per_byte + 1)
         value = (byte >> shift) & top
-        out.append(value * 255 // top if top else 0)
+        out.append(value * 255 // top if scale else value)
     return out
 
 
