@@ -101,7 +101,7 @@ def _fake_winreg(values, last_write):
 
 class TestRunHistoryTime(unittest.TestCase):
     def test_a_damaged_key_time_keeps_the_history(self):
-        history = {"a": "cmd\1", "MRUList": "a"}
+        history = {"a": "cmd\\1", "MRUList": "a"}
         for last_write in (2 ** 63 - 1, 1):    # past the year 9999; before 1970
             with patch.dict(sys.modules, {"winreg": _fake_winreg(history, last_write)}):
                 values, newest, err = traces._tr_read_runmru()
@@ -145,3 +145,103 @@ class TestSystemFolder(unittest.TestCase):
             self.assertEqual(cwd, os.path.dirname(system32))
         self.assertEqual(host.powershell_env()["PSModulePath"],
                          os.path.join(system32, "WindowsPowerShell", "v1.0", "Modules"))
+
+
+class TestDownloadOriginFolders(unittest.TestCase):
+    def setUp(self):
+        import tempfile
+        self.tmp = tempfile.mkdtemp(prefix="zbt-motw-")
+        self.profile = os.path.join(self.tmp, "profile")
+        for sub in ("Downloads", "Desktop", "Documents"):
+            os.makedirs(os.path.join(self.profile, sub))
+        self.env = patch.dict(os.environ, {"USERPROFILE": self.profile, "OneDrive": "",
+                                           "OneDriveConsumer": "", "OneDriveCommercial": ""})
+        self.env.start()
+
+    def tearDown(self):
+        import shutil
+        self.env.stop()
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def roots(self, recorded):
+        with patch.object(traces, "_tr_shell_folders", lambda: list(recorded)):
+            return traces._tr_motw_roots()
+
+    def default(self, sub):
+        return os.path.join(self.profile, sub)
+
+    def test_defaults_come_first_and_a_moved_folder_is_added(self):
+        moved = os.path.join(self.tmp, "second-drive", "Documents")
+        os.makedirs(moved)
+        self.assertEqual(self.roots([moved]), [self.default("Downloads"), self.default("Desktop"),
+                                               self.default("Documents"), moved])
+
+    def test_a_folder_in_its_default_place_is_walked_once(self):
+        self.assertEqual(self.roots([self.default("Desktop") + os.sep]),
+                         [self.default(s) for s in ("Downloads", "Desktop", "Documents")])
+
+    def test_a_recorded_folder_inside_a_default_one_is_dropped(self):
+        inner = os.path.join(self.default("Documents"), "Work")
+        os.makedirs(inner)
+        self.assertNotIn(inner, self.roots([inner]))
+
+    def test_a_value_that_is_not_a_full_path_is_ignored(self):
+        self.assertEqual(self.roots(["Documents", "%NOT_SET_ANYWHERE%\\Desktop"]),
+                         [self.default(s) for s in ("Downloads", "Desktop", "Documents")])
+
+    def test_missing_default_folders_fall_back_to_the_recorded_ones(self):
+        import shutil
+        shutil.rmtree(self.profile)
+        moved = os.path.join(self.tmp, "redirected", "Desktop")
+        os.makedirs(moved)
+        self.assertEqual(self.roots([moved]), [moved])
+
+    def test_a_root_inside_a_later_one_is_not_walked_twice(self):
+        for sub in ("Downloads", "Desktop", "Documents"):
+            with open(os.path.join(self.default(sub), "f.txt"), "w") as fh:
+                fh.write("x")
+        with open(os.path.join(self.profile, "top.txt"), "w") as fh:
+            fh.write("x")
+        roots = [self.default("Downloads"), self.default("Desktop"), self.default("Documents"),
+                 self.profile]   # Documents recorded as the whole profile
+        from zbtriage.result import ModuleResult
+        r = ModuleResult("traces")
+        with patch.object(traces, "_tr_motw_roots", lambda: roots), \
+                patch.object(traces, "_tr_read_zone", lambda path: None):
+            traces._tr_check_motw(r, None)
+        self.assertEqual(r.submetrics["motw_files_examined"], 4)
+
+
+class TestRecordedShellFolders(unittest.TestCase):
+    def test_text_values_are_read_and_expanded(self):
+        values = {
+            traces._TR_SHELL_KEYS[0]: {"Personal": ("%ZBT_FIXTURE_HOME%\\Docs", 2),
+                                       "Desktop": (b"\x00\x01", 3)},     # not text: ignored
+            traces._TR_SHELL_KEYS[1]: {"{374DE290-123F-4565-9164-39C4925E467B}": ("E:\\Downloads", 1)},
+        }
+
+        class Key:
+            def __init__(self, path):
+                if path not in values:
+                    raise FileNotFoundError(path)
+                self.values = values[path]
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                return False
+
+        def query(key, name):
+            if name not in key.values:
+                raise FileNotFoundError(name)
+            return key.values[name]
+
+        fake = types.SimpleNamespace(HKEY_CURRENT_USER=1, REG_SZ=1, REG_EXPAND_SZ=2,
+                                     OpenKey=lambda hive, path: Key(path), QueryValueEx=query)
+        with patch.dict(sys.modules, {"winreg": fake}), \
+                patch.dict(os.environ, {"ZBT_FIXTURE_HOME": "D:\\Home"}):
+            found = traces._tr_shell_folders()
+        # %NAME% is expanded where Windows paths are (the check runs on Windows only).
+        expected_docs = "D:\\Home\\Docs" if os.name == "nt" else "%ZBT_FIXTURE_HOME%\\Docs"
+        self.assertEqual(found, [expected_docs, "E:\\Downloads"])

@@ -178,20 +178,67 @@ class _TrLeads:
 
 # --- 1. Mark of the Web -----------------------------------------------------
 
+# Explorer's own record of where Desktop, Documents and Downloads really are.
+# Documents is stored under its old name, Downloads under its folder id.
+_TR_SHELL_NAMES = ("Desktop", "Personal", "{374DE290-123F-4565-9164-39C4925E467B}")
+_TR_SHELL_KEYS = (r"Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders",
+                  r"Software\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders")
+
+
+def _tr_shell_folders():
+    """Where those three folders are, as Explorer records them.
+
+    People and group policy move them (a second drive, Documents redirected
+    elsewhere). The default names under the profile then hold nothing, so the
+    check looked at nothing and still reported no gap."""
+    out = []
+    try:
+        import winreg
+    except ImportError:
+        return out
+    for key_path in _TR_SHELL_KEYS:
+        try:
+            with winreg.OpenKey(winreg.HKEY_CURRENT_USER, key_path) as key:
+                for name in _TR_SHELL_NAMES:
+                    try:
+                        value, kind = winreg.QueryValueEx(key, name)
+                    except OSError:
+                        continue          # this folder is not recorded here
+                    if kind in (winreg.REG_SZ, winreg.REG_EXPAND_SZ) and isinstance(value, str) and value:
+                        out.append(os.path.expandvars(value))
+        except OSError:
+            continue                      # the key is absent or unreadable
+    return out
+
+
+def _tr_inside(key, parent):
+    return key.startswith(parent.rstrip("\\/") + os.sep)
+
+
 def _tr_motw_roots():
-    roots, seen = [], set()
+    """The default Downloads, Desktop and Documents first, in the usual order,
+    then the locations Explorer records for them. A recorded folder already
+    covered by an earlier one is dropped; a recorded value that is not a full
+    path is ignored, rather than read against the current folder."""
+    roots, seen = [], []
     bases = [os.environ.get("USERPROFILE", "")]
     for var in ("OneDrive", "OneDriveConsumer", "OneDriveCommercial"):
         bases.append(os.environ.get(var, ""))
-    for base in bases:
-        if not base:
+    candidates = [os.path.join(base, sub) for base in bases if base
+                  for sub in ("Downloads", "Desktop", "Documents")]
+    candidates += _tr_shell_folders()
+    for p in candidates:
+        if not os.path.isabs(p):
             continue
-        for sub in ("Downloads", "Desktop", "Documents"):
-            p = os.path.join(base, sub)
-            key = os.path.normcase(p)
-            if key not in seen and os.path.isdir(p) and not path_problem(p):
-                seen.add(key)
-                roots.append(p)
+        p = os.path.normpath(p)
+        key = os.path.normcase(p)
+        if any(key == k or _tr_inside(key, k) for k in seen):
+            continue
+        # path_problem first: a recorded folder can be a network location,
+        # which is refused rather than reached out to.
+        if not path_problem(p) and os.path.isdir(p):
+            seen.append(key)
+            roots.append(p)
     return roots
 
 
@@ -240,10 +287,14 @@ def _tr_check_motw(r, ctx):
             return
         unreadable["folders"] += 1
 
+    # A recorded folder can CONTAIN an earlier root (Documents recorded as the
+    # whole profile): that root is not walked a second time inside it.
+    root_keys = {os.path.normcase(os.path.normpath(p)) for p in roots}
     for root in roots:
         base_depth = root.rstrip("\\/").count(os.sep)
         for dirpath, dirs, files in walk_local(root, onerror=onerror):
-            kept = [d for d in dirs if d.lower() not in _TR_SKIP_DIRS]
+            kept = [d for d in dirs if d.lower() not in _TR_SKIP_DIRS
+                    and os.path.normcase(os.path.normpath(os.path.join(dirpath, d))) not in root_keys]
             if dirpath.count(os.sep) - base_depth >= _TR_MAX_DEPTH:
                 unreadable["deep"] += len(kept)
                 kept = []
