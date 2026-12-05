@@ -461,9 +461,16 @@ def _tr_check_defender(r, ctx, leads, protection=None):
                 _TR_WHY_RTP, when))
             continue
         threat = str(data.get("Threat Name") or "unnamed threat")
-        entry = threats.setdefault(threat, {"count": 0, "when": when, "action": "",
-                                            "path": str(data.get("Path") or "")})
-        entry["count"] += 1
+        entry = threats.setdefault(threat, {"detected": 0, "actioned": 0, "when": when,
+                                            "action": ""})
+        # 1116 is the detection and 1117 the action taken on that same
+        # detection, so Defender writes both for one find. Counting every
+        # record reported one detection as two.
+        if eid == 1117:
+            entry["actioned"] += 1
+        else:
+            entry["detected"] += 1
+        # Either record can carry the action name.
         if not entry["action"] and data.get("Action Name"):
             entry["action"] = str(data.get("Action Name"))
     exclusions, seen_exclusions = [], set()
@@ -490,6 +497,11 @@ def _tr_check_defender(r, ctx, leads, protection=None):
     # At most THREE items, most telling first. A long list of separate Defender
     # items goes unread. Each
     # item keeps the time of its newest record (records arrive newest first).
+    def detections_of(entry):
+        # Detections, not log records: a threat seen only in an action record
+        # (its detection record already rotated out) still counts.
+        return entry["detected"] or entry["actioned"]
+
     def listing(items, limit=12):
         more = len(items) - limit
         return "; ".join(items[:limit]) + (" ... and {} more".format(more) if more > 0 else "")
@@ -517,13 +529,14 @@ def _tr_check_defender(r, ctx, leads, protection=None):
                 "Defender history records {} protection-off event(s); current protection is not established by this log".format(len(protection_off)),
                 _TR_WHY_RTP + " Check Windows Security and your antivirus application for their current status.", protection_off[0].observed))
     if threats:
-        ranked = sorted(threats.items(), key=lambda kv: -kv[1]["count"])
+        ranked = sorted(threats.items(), key=lambda kv: -detections_of(kv[1]))
         newest = max(e["when"] for e in threats.values())
         actions = sorted({e["action"] for e in threats.values() if e["action"]})
         leads.add("defender-history", Lead(
             "defender-history", log + " (events 1116/1117)",
             "Defender detected {} different threat(s): {}{}".format(
-                len(threats), listing(["'{}' x{}".format(t, e["count"]) for t, e in ranked]),
+                len(threats), listing(["'{}' x{}".format(t, detections_of(e))
+                                       for t, e in ranked]),
                 " (actions taken: {})".format(", ".join(actions)) if actions else ""),
             _TR_WHY_DETECT, newest))
     exclusions = len(exclusions)
