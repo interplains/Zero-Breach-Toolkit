@@ -119,10 +119,17 @@ def main(fixtures, shots):
         mobile = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True,
                                   user_agent="Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) "
                                              "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Mobile/15E148 Safari/604.1")
+        heavy = []
+        mobile.on("request", lambda r: heavy.append(r.url) if ("engine.zip" in r.url or "/runtime/" in r.url) else None)
         mobile.goto(url)
-        ready(mobile)
+        mobile.wait_for_timeout(3000)
         if mobile.locator("#mobile-note").is_hidden():
             failures.append("phone visitor not told to use a computer")
+        # A phone cannot open a phone backup: the checker is only downloaded when asked for.
+        if heavy:
+            failures.append("phone visitor downloaded the checker without asking")
+        mobile.click("#load-anyway")
+        ready(mobile)
         mobile.screenshot(path=os.path.join(shots, "08-phone-width.png"), full_page=True)
         browser.close()
     s.shutdown()

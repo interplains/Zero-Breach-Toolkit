@@ -32,6 +32,7 @@
     var mobile = (navigator.userAgentData && navigator.userAgentData.mobile) ||
                  /Android|iPhone|iPad|iPod|Mobile/i.test(ua) ||
                  (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    state.mobile = !!mobile;
     show("mobile-note", !!mobile);
     show("desktop-note", !mobile);
   })();
@@ -465,12 +466,26 @@
   });
 
   // ---- go -----------------------------------------------------------------
-  loadRuntime().then(function (files) {
-    state.runtime = files;
-    setText("loader-text", "Starting the checking engine…");
-    startWorker();
-  }).catch(function (e) {
+  function boot() {
+    loadRuntime().then(function (files) {
+      state.runtime = files;
+      setText("loader-text", "Starting the checking engine…");
+      startWorker();
+    }).catch(function (e) {
+      show("loader", false);
+      fail(String((e && e.message) || e));
+    });
+  }
+  // A phone cannot hold or open a phone backup, so on a phone the checker is only
+  // downloaded when asked for; the note above says to use a computer instead.
+  if (state.mobile) {
     show("loader", false);
-    fail(String((e && e.message) || e));
-  });
+    $("load-anyway").addEventListener("click", function () {
+      show("load-anyway-row", false);
+      show("loader", true);
+      boot();
+    });
+  } else {
+    boot();
+  }
 })();
