@@ -186,11 +186,19 @@ def br_settings(dumpsys_settings: str):
     """{'global': {...}, 'secure': {...}, 'system': {...}} for the main user, from dumpsys settings."""
     out = {"global": {}, "secure": {}, "system": {}}
     current = None
+    just_opened = False
     for line in dumpsys_settings.splitlines():
         head = re.match(r"^(GLOBAL|SECURE|SYSTEM) SETTINGS \(user (\d+)\)", line)
         if head:
             current = head.group(1).lower() if head.group(2) == "0" else None   # the phone's main user only
+            just_opened = current is not None
             continue
+        if just_opened:
+            just_opened = False
+            # Newer SettingsProvider dumps print "version: <n>" as the first line after the heading
+            # (GHSA-gf34-jw3w-wpqc); allow exactly that one line instead of letting it close the table.
+            if re.match(r"^version: \d+\s*$", line):
+                continue
         if not line.startswith("_id:"):
             if line and not line[0].isspace():
                 current = None                  # any other top-level line closes the table
