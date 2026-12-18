@@ -1,5 +1,18 @@
 # Changelog
 
+## 3.0.5
+
+- Android bug reports (thanks to gsmarcil): newer Android versions print a version line under each settings
+  heading, and the reader stopped there, so the settings checks (accessibility services, wireless debugging, Play
+  Protect, device admins) did not run on those reports. They run again (GHSA-gf34-jw3w-wpqc).
+- New: RobCo UltraMob, Android and iPhone spyware named by Osservatorio Nessuno, from the MVT project's indicator
+  files. It is built in, so it is checked offline too.
+- New: Protopterus, Windows spyware sent to families and colleagues of Azerbaijani political prisoners (Citizen Lab
+  and Access Now): fingerprints of its archives, installer scripts and programs, and the domains of its servers.
+  Server domains from recent reports like this one are reviewed a year after publication.
+- The known-good lists (MISP warninglists) are updated; none of the published indicators is on them.
+- Phone check page: on a phone, the checker is downloaded only when asked, and the page links back to all checks.
+
 ## 3.0.4
 
 - Windows (thanks to malnwaihi): one Defender detection is no longer counted twice; long PowerShell scripts that
