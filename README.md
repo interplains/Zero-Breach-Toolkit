@@ -923,14 +923,14 @@ file-system extraction can.
 
 ### Indicators
 
-About 13,300 published indicators from 29 downloadable sources and two built-in sets: Amnesty International's Security Lab,
+About 13,300 published indicators from 30 downloadable sources and two built-in sets: Amnesty International's Security Lab,
 the [Mobile Verification Toolkit](https://github.com/mvt-project/mvt-indicators) project,
 the Citizen Lab and Echap's stalkerware research, and a hand-curated set from Citizen Lab
 reports (Candiru / DevilsTongue and Paragon's Graphite, and Memento Labs' Dante from
 Kaspersky) with every line cited. The curated
 set works offline; `--update` downloads the rest from a fixed list of official sources.
 The MVT project's own indicator files (Predator, QuaDream, Operation Triangulation, Candiru,
-Cellebrite, DarkSword, Coruna and seven more; MIT licence) are also **built in**, so a computer that
+Cellebrite, DarkSword, Coruna and eight more; MIT licence) are also **built in**, so a computer that
 never runs `--update` - offline, or where GitHub is blocked - still checks against them from the
 first scan; a downloaded copy is used instead when there is one. `--update` also downloads a few
 **known-good lists** (MISP warninglists: empty-file fingerprints, reserved

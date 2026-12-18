@@ -91,7 +91,7 @@ FEED_PINS = {
     "AssoEchap/stalkerware-indicators": "426156175adc84af7fbdd41486c046f9ecb40436",
     "MISP/misp-warninglists": "40e2b570fda2e5443a2d6fa1d1db16c37ab0a956",
     "citizenlab/malware-indicators": "7a7ae9278fa2c0252e9e40faed9b498d6a8d5248",
-    "mvt-project/mvt-indicators": "b22ddf05e1a31e7732b8895676987c5c3482ef65",
+    "mvt-project/mvt-indicators": "3dac5fbdf7b2a501b47291fd1acea064f72080ec",
 }
 FEED_IOS_ONLY_APP_IDS = {
     "echap-stalkerware": [
@@ -158,6 +158,7 @@ FEED_FILE_SHA256 = {
     "mvt-rcs-lab": "db7473900259bc28ef20145c315af5bcb99451715703bc78563338f656b213b2",
     "mvt-residentbat": "d52ca6753a80578a25df2b907ae5dd3305b00e2345baa843d0c91dfac52c50c5",
     "mvt-spyrtacus": "44a7f68629cfeb5952a646986f5ef24395656631d6cca636bf283c024714ad4e",
+    "mvt-ultramob": "ee8cb45da17f3ebed38cf793cced2eb700f38eb38ba081addf75a9a0074b182b",
     "mvt-wyrmspy-dragonegg": "b5495ca605b2150e76bb8322cfc6f484382db6070f806672f70edf3b0511e4f3",
 }
 # --- end of pinned revisions --------------------------------------------------
@@ -171,8 +172,8 @@ def _pinned_url(src):
     return RAW + src["repo"] + "/" + pin + "/" + src["path"]
 
 
-# Snapshot of mvt-project/mvt-indicators/indicators.yaml (19 entries, read
-# 2026-10-25), plus four Amnesty folders that index does not include.
+# Snapshot of mvt-project/mvt-indicators/indicators.yaml (read 2026-10-25,
+# last compared 2026-12-18), plus four Amnesty folders that index does not include.
 SOURCES: List[Dict[str, str]] = [
     _src("amnesty-pegasus-2021", "NSO Group Pegasus", "AmnestyTech/investigations/master/",
          "2021-07-18_nso/pegasus.stix2", "stix2", "Amnesty International (2021)"),
@@ -217,6 +218,8 @@ SOURCES: List[Dict[str, str]] = [
          "2026-05-26_btmob/btmob.stix2", "stix2", "ESET, Cyble Research, Zimperium"),
     _src("mvt-spyrtacus", "Spyrtacus", "mvt-project/mvt-indicators/main/",
          "2026-04-09_sio_spyrtacus/spyrtacus.stix2", "stix2", "Osservatorio Nessuno"),
+    _src("mvt-ultramob", "RobCo UltraMob", "mvt-project/mvt-indicators/main/",
+         "2026-12-03_robco_ultramob/ultramob.stix2", "stix2", "Osservatorio Nessuno"),
     # Not in MVT's index:
     _src("amnesty-nso-2018", "NSO Group (2018)", "AmnestyTech/investigations/master/",
          "2018-08-01_nso/indicators.csv", "csv-domain-ip",

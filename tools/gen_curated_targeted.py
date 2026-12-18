@@ -14,7 +14,7 @@ import sys
 OUT = sys.argv[1]
 
 header = """# Spyware used against journalists, activists, human-rights defenders and minorities
-# as-of: 2026-11-15
+# as-of: 2026-12-18
 # ^ Curated date; the staleness reference for this file.
 # Licence: the selection is CC0 1.0 (as iocs/LICENSE.md). The values are facts published by
 #   the researchers named below. Where a publisher's repository carries a licence, its notice
@@ -114,13 +114,23 @@ header = """# Spyware used against journalists, activists, human-rights defender
 #       https://github.com/AmnestyTech/investigations/tree/master/2020-06-15_india
 #       Amnesty values are shared under CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/);
 #       credit: Amnesty International Security Lab.
+#   citizenlab-protopterus-2026-12  The Citizen Lab, 'Protopterus: Surfacing Malware Targeting
+#       Azerbaijani Civil Society' (2026-12-01), with Access Now and Qurium's DIE Project.
+#       Values from the report's 'Indicators of Compromise' section.
+#       https://citizenlab.ca/research/surfacing-malware-targeting-azerbaijani-civil-society/
+#   accessnow-protopterus-2026-12  Access Now Digital Security Helpline, 'Protopterus: New Windows
+#       malware targets Azerbaijani civil society' technical report (2026-12-01), 'Appendix:
+#       Indicators of Compromise', SHA-256.
+#       https://www.accessnow.org/wp-content/uploads/2026/11/Protopterus-A-new-windows-malware-targets-Azerbaijani-civil-society-report.pdf
 #
 # NOT included, deliberately:
 #   - domains, IP addresses, URLs and e-mail addresses from these reports (old ones may now
 #     belong to someone innocent);
 #   - MD5 values, and SHA-1 values where the publisher also gives the SHA-256;
 #   - Volexity BrazenBamboo rows named after ordinary Windows or Chromium libraries, and the
-#     rows of a second actor in the 2026-09-09 Chrome file.
+#     rows of a second actor in the 2026-09-09 Chrome file;
+#   - Protopterus decoy documents: a decoy can be a copy of a genuine public document, and
+#     someone who saved the genuine one must not be told a spyware file is on their computer.
 #"""
 
 here = os.path.dirname(os.path.abspath(__file__))

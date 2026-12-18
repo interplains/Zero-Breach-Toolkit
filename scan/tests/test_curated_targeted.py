@@ -50,6 +50,8 @@ ONE_HASH_PER_SOURCE = {
     "amnesty-oceanlotus-vietnam-2021-02": "952c16674bde3c16aa3935b3e01f3f0fb4cbac7ffa130143cbf6ccaa72733068",
     "amnesty-netwire-india-2020-06": "e3dea449bf74434ee1c9cdc04ca68b8f3c9bac357768e07df303433f257d3b9a",
     "lookout-kospy-2025-03": "90ec29bafccc540dcb171a020e1216da2233b2ce8e9b5e4ff1f510e14f09f4b5",
+    "citizenlab-protopterus-2026-12": "3e99878c5b0db1c031a5bafe97986c274e34f207701da934d1a6889d6de6c3ca",
+    "accessnow-protopterus-2026-12": "6a4ec5acdb548bbb2f934ee10e5a071f4fc93fc7baa6741f81b36ef5d014c238",
 }
 
 # Sources that publish only SHA-1: one value each, copied from the publisher.
@@ -88,6 +90,8 @@ EXPECTED_COUNTS = {
     ("lookout-kospy-2025-03", TYPE_SHA256): 11, ("lookout-kospy-2025-03", TYPE_SHA1): 3,
     ("lookout-kospy-2025-03", TYPE_APP_ID): 1,
     ("lookout-dchspy-2025-07", TYPE_SHA1): 9, ("lookout-massistant-2025-07", TYPE_SHA1): 23,
+    ("citizenlab-protopterus-2026-12", TYPE_SHA256): 10,
+    ("accessnow-protopterus-2026-12", TYPE_SHA256): 1,
 }
 
 # SHA-256 of identifiers of sources that were reviewed and not taken. No token of
@@ -131,7 +135,7 @@ class TestCuratedTargeted(unittest.TestCase):
         self.assertEqual(io.open(out, encoding="utf-8").read(), self.text)
 
     def test_has_an_as_of_date(self):
-        self.assertEqual(self.set.asof, "2026-11-15")
+        self.assertEqual(self.set.asof, "2026-12-18")
 
     def test_every_row_is_cited_and_has_a_family(self):
         documented = set(re.findall(r"^#\s{3}([a-z][a-z0-9-]+)\s{2}", self.text, re.M))
@@ -146,7 +150,7 @@ class TestCuratedTargeted(unittest.TestCase):
         for ind in self.set.indicators:
             got[(ind.source, ind.type)] = got.get((ind.source, ind.type), 0) + 1
         self.assertEqual(got, EXPECTED_COUNTS)
-        self.assertEqual(len(self.set.indicators), 1048)
+        self.assertEqual(len(self.set.indicators), 1059)
 
     def test_only_fingerprints_and_package_names(self):
         for ind in self.set.indicators:

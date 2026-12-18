@@ -1,5 +1,5 @@
 # Spyware used against journalists, activists, human-rights defenders and minorities
-# as-of: 2026-11-15
+# as-of: 2026-12-18
 # ^ Curated date; the staleness reference for this file.
 # Licence: the selection is CC0 1.0 (as iocs/LICENSE.md). The values are facts published by
 #   the researchers named below. Where a publisher's repository carries a licence, its notice
@@ -99,13 +99,23 @@
 #       https://github.com/AmnestyTech/investigations/tree/master/2020-06-15_india
 #       Amnesty values are shared under CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/);
 #       credit: Amnesty International Security Lab.
+#   citizenlab-protopterus-2026-12  The Citizen Lab, 'Protopterus: Surfacing Malware Targeting
+#       Azerbaijani Civil Society' (2026-12-01), with Access Now and Qurium's DIE Project.
+#       Values from the report's 'Indicators of Compromise' section.
+#       https://citizenlab.ca/research/surfacing-malware-targeting-azerbaijani-civil-society/
+#   accessnow-protopterus-2026-12  Access Now Digital Security Helpline, 'Protopterus: New Windows
+#       malware targets Azerbaijani civil society' technical report (2026-12-01), 'Appendix:
+#       Indicators of Compromise', SHA-256.
+#       https://www.accessnow.org/wp-content/uploads/2026/11/Protopterus-A-new-windows-malware-targets-Azerbaijani-civil-society-report.pdf
 #
 # NOT included, deliberately:
 #   - domains, IP addresses, URLs and e-mail addresses from these reports (old ones may now
 #     belong to someone innocent);
 #   - MD5 values, and SHA-1 values where the publisher also gives the SHA-256;
 #   - Volexity BrazenBamboo rows named after ordinary Windows or Chromium libraries, and the
-#     rows of a second actor in the 2026-09-09 Chrome file.
+#     rows of a second actor in the 2026-09-09 Chrome file;
+#   - Protopterus decoy documents: a decoy can be a copy of a genuine public document, and
+#     someone who saved the genuine one must not be told a spyware file is on their computer.
 #
 #
 # ESET aridspy/samples.sha256: AridSpy apps (trojanised LapizaChat, NortirChat, ReblyChat;
@@ -1244,3 +1254,23 @@ f22eea7248d023f74f631a8812115bf4981df2e7	sample	primary	lookout-massistant-2025-
 f514f711b4b83d3cf2a4b4c602483a120b448f63	sample	primary	lookout-massistant-2025-07	Massistant
 7ec4f46df0bb9fca801719b7f67f642bdd0a9e97	sample	primary	lookout-massistant-2025-07	Massistant
 c17e9325a6932ff8b725b18e4ddcb6dadab99457	sample	primary	lookout-massistant-2025-07	Massistant
+#
+# --- Protopterus, Windows spyware used against the families and colleagues of Azerbaijani
+#     political prisoners. Citizen Lab 'Indicators of Compromise' (64-hex values), checked
+#     against Access Now's appendix where both publish a value.
+# Citizen Lab, 'Phishing Archives (.rar, .zip, .cab)'.
+8f5dd8ce9a4be48b9186963229cc9594d4ddf79a9b80161aac6d58bf774f47c2	sample	primary	citizenlab-protopterus-2026-12	Protopterus
+3cf7741a42c4f930fc5c2b4a6127c60a8fe6dfa0543679bb57d973cfba15c99b	sample	primary	citizenlab-protopterus-2026-12	Protopterus
+4b03a5c6b7ac2511b4344cfa7bc5f0768fe94c1acac3b53f120c998bd1179a8b	sample	primary	citizenlab-protopterus-2026-12	Protopterus
+198413801c4ef110a666d06b2f2d99ecdb34392ac84894731910a09a35c800cd	sample	primary	citizenlab-protopterus-2026-12	Protopterus
+25dec0d5c217bdbfb3ff0b4ee451814af0e205d6bc5aae5d6fa5b19c942dccf9	sample	primary	citizenlab-protopterus-2026-12	Protopterus
+# Citizen Lab, 'Example Malicious Installer Scripts (.vbs)'. The third is also in Access Now's
+# appendix ('eSubmission Project - European Union.vbs').
+38c4307a37e312b49f5661d6270c7fd9008c44d442775740f49745c8528cbbe3	sample	primary	citizenlab-protopterus-2026-12	Protopterus
+62f95c6b5070a7d34054ec4a0e08591ff0d353d58d2f29d86f75a4fce6747fd7	sample	primary	citizenlab-protopterus-2026-12	Protopterus
+4f7de2c3c9a5c0198bf4fcb344a0cf7acd359487551a2af9da4d2d5e40f4fdf7	sample	primary	citizenlab-protopterus-2026-12	Protopterus
+# Citizen Lab, 'Windows Malware (.exe)', v2026 and v2024; both also in Access Now's appendix.
+3e99878c5b0db1c031a5bafe97986c274e34f207701da934d1a6889d6de6c3ca	sample	primary	citizenlab-protopterus-2026-12	Protopterus
+863281e75bea6b4651193a796f49d959cea1ab3ac9fe9316afc2045aa74572a6	sample	primary	citizenlab-protopterus-2026-12	Protopterus
+# Access Now appendix only: 'Budget Plan Table.vbs', the installer script of the KharCenter case.
+6a4ec5acdb548bbb2f934ee10e5a071f4fc93fc7baa6741f81b36ef5d014c238	sample	primary	accessnow-protopterus-2026-12	Protopterus

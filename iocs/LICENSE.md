@@ -71,6 +71,8 @@ those apply**, and each publisher's notice is kept in the file's header:
   credit Amnesty International when you reuse these values.
 - **Cisco Talos** ([IOCs](https://github.com/Cisco-Talos/IOCs)): CC0 1.0.
 - **SentinelLabs**: two package names read from the cited report.
+- **The Citizen Lab** and **Access Now**: SHA-256 fingerprints read from the indicator
+  appendices of the cited Protopterus reports.
 
 Keep the source column and the header when you redistribute this file.
 
