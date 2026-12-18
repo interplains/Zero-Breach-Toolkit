@@ -4,6 +4,7 @@ package names."""
 
 from __future__ import annotations
 
+import datetime
 import hashlib
 import io
 import json
@@ -92,6 +93,14 @@ EXPECTED_COUNTS = {
     ("lookout-dchspy-2025-07", TYPE_SHA1): 9, ("lookout-massistant-2025-07", TYPE_SHA1): 23,
     ("citizenlab-protopterus-2026-12", TYPE_SHA256): 10,
     ("accessnow-protopterus-2026-12", TYPE_SHA256): 1,
+    ("citizenlab-protopterus-2026-12", TYPE_DOMAIN): 3,
+}
+
+# The only sources whose domains are taken: a recent report naming servers the attackers
+# registered themselves. After the date, re-check each name (still theirs? still in use?)
+# and remove it unless something newer shows it is; then move or drop the date here.
+DOMAINS_REVIEW_BY = {
+    "citizenlab-protopterus-2026-12": datetime.date(2027, 12, 1),
 }
 
 # SHA-256 of identifiers of sources that were reviewed and not taken. No token of
@@ -150,12 +159,16 @@ class TestCuratedTargeted(unittest.TestCase):
         for ind in self.set.indicators:
             got[(ind.source, ind.type)] = got.get((ind.source, ind.type), 0) + 1
         self.assertEqual(got, EXPECTED_COUNTS)
-        self.assertEqual(len(self.set.indicators), 1059)
+        self.assertEqual(len(self.set.indicators), 1062)
 
     def test_only_fingerprints_and_package_names(self):
         for ind in self.set.indicators:
             with self.subTest(indicator=ind.value):
-                self.assertIn(ind.type, (TYPE_SHA256, TYPE_SHA1, TYPE_APP_ID))
+                self.assertIn(ind.type, (TYPE_SHA256, TYPE_SHA1, TYPE_APP_ID, TYPE_DOMAIN))
+                if ind.type == TYPE_DOMAIN:
+                    self.assertIn(ind.source, DOMAINS_REVIEW_BY)
+                    self.assertEqual(ind.tier, "infrastructure")
+                    continue
                 if ind.type == TYPE_SHA256:
                     self.assertRegex(ind.value, r"^[0-9a-f]{64}$")
                     self.assertEqual(ind.tier, "sample")
@@ -165,8 +178,24 @@ class TestCuratedTargeted(unittest.TestCase):
                 else:
                     self.assertRegex(ind.value, r"^[a-z0-9_]+(\.[a-z0-9_]+)+$")
                     self.assertEqual(ind.tier, "artifact")
-        self.assertEqual(self.set.domains, [])
         self.assertEqual(self.set.ips, [])
+
+    def test_recent_domains_are_reviewed_in_time(self):
+        today = datetime.date.today()
+        for source, review_by in DOMAINS_REVIEW_BY.items():
+            with self.subTest(source=source):
+                self.assertLessEqual(
+                    today, review_by,
+                    "the domains of {} are due for review: check each is still the "
+                    "attackers' and remove the ones that are not".format(source))
+
+    def test_protopterus_servers_match_their_hosts(self):
+        names = [i.value for i in self.set.search(
+            "GET https://m.needtowatchthelist.com/mldkent then pcstroretimmyfor4.com/tettabetta "
+            "and 124739479852983750720935092.org; not notneedtowatchthelist.com")]
+        self.assertEqual(sorted(names), ["124739479852983750720935092.org",
+                                         "needtowatchthelist.com", "pcstroretimmyfor4.com"])
+        self.assertEqual(self.set.search("needtowatchthelist.online"), [])
 
     def test_no_duplicate_rows(self):
         keys = [(r[5] if len(r) > 5 else "", r[0]) for r in _rows(self.text)]

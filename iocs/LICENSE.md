@@ -54,7 +54,8 @@ malicious activity. Shared hosting parents and IPs are not block rules.
 
 ## `curated_targeted.txt`: values copied from publishers' indicator files
 
-`curated_targeted.txt` holds SHA-256 file fingerprints and Android package names of
+`curated_targeted.txt` holds SHA-256 file fingerprints and Android package names (and,
+from recent reports only, the attackers' own server domains) of
 spyware used against journalists, activists, human-rights defenders and minorities,
 copied from the researchers' own indicator files. The selection and arrangement are
 dedicated to CC0 as above, but **the values remain under their publishers' terms where
@@ -71,8 +72,8 @@ those apply**, and each publisher's notice is kept in the file's header:
   credit Amnesty International when you reuse these values.
 - **Cisco Talos** ([IOCs](https://github.com/Cisco-Talos/IOCs)): CC0 1.0.
 - **SentinelLabs**: two package names read from the cited report.
-- **The Citizen Lab** and **Access Now**: SHA-256 fingerprints read from the indicator
-  appendices of the cited Protopterus reports.
+- **The Citizen Lab** and **Access Now**: SHA-256 fingerprints and server domains read from
+  the indicator appendices of the cited Protopterus reports.
 
 Keep the source column and the header when you redistribute this file.
 

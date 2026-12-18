@@ -6,7 +6,8 @@ The values live in curated_targeted_values.txt beside this file. Each block ther
 names the publisher file it was copied from; only SHA-256 file fingerprints (SHA-1
 where the publisher gives no SHA-256) and Android package names are taken. Network addresses from these reports are left out
 on purpose: most are several years old, and an old domain or address may now
-belong to someone innocent."""
+belong to someone innocent. The one exception is a recent report's domains that the
+attackers registered themselves; each such source has a review date in the tests."""
 import io
 import os
 import sys
@@ -124,8 +125,11 @@ header = """# Spyware used against journalists, activists, human-rights defender
 #       https://www.accessnow.org/wp-content/uploads/2026/11/Protopterus-A-new-windows-malware-targets-Azerbaijani-civil-society-report.pdf
 #
 # NOT included, deliberately:
-#   - domains, IP addresses, URLs and e-mail addresses from these reports (old ones may now
-#     belong to someone innocent);
+#   - IP addresses, URLs and e-mail addresses from these reports, and domains from all but
+#     recent ones (an old name may now belong to someone innocent). A domain is kept only
+#     when the report is under a year old and names it as the attackers' own server (not a
+#     hosting service or a hacked website); it is re-checked a year after publication and
+#     removed then if nothing shows it is still theirs. Protopterus is the only such source;
 #   - MD5 values, and SHA-1 values where the publisher also gives the SHA-256;
 #   - Volexity BrazenBamboo rows named after ordinary Windows or Chromium libraries, and the
 #     rows of a second actor in the 2026-09-09 Chrome file;

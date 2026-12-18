@@ -1155,3 +1155,10 @@ c17e9325a6932ff8b725b18e4ddcb6dadab99457	sample	primary	lookout-massistant-2025-
 863281e75bea6b4651193a796f49d959cea1ab3ac9fe9316afc2045aa74572a6	sample	primary	citizenlab-protopterus-2026-12	Protopterus
 # Access Now appendix only: 'Budget Plan Table.vbs', the installer script of the KharCenter case.
 6a4ec5acdb548bbb2f934ee10e5a071f4fc93fc7baa6741f81b36ef5d014c238	sample	primary	accessnow-protopterus-2026-12	Protopterus
+# Citizen Lab, 'Malware Command and Control Servers' and 'Malware Download Servers'; the same three
+# names are the 'C2 domains' of Access Now's appendix. The bare name also covers the m. host
+# Citizen Lab gives. Names the attackers registered themselves, published 2026-12-01: kept only
+# while recent (see the header), unlike the older reports' addresses.
+pcstroretimmyfor4.com	infrastructure	primary	citizenlab-protopterus-2026-12	Protopterus
+needtowatchthelist.com	infrastructure	primary	citizenlab-protopterus-2026-12	Protopterus
+124739479852983750720935092.org	infrastructure	primary	citizenlab-protopterus-2026-12	Protopterus
