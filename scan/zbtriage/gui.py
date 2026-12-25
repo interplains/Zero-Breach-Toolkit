@@ -1639,7 +1639,8 @@ class GuiApp:
 
     def fix_it(self):
         from tkinter import messagebox
-        from .fixit import FxError, fx_apply, fx_open_doors, fx_plan, fx_render, fx_undo
+        from .fixit import (FxError, fx_apply, fx_open_doors, fx_plan, fx_render, fx_undo, fx_undo_command,
+                            fx_undo_question)
         tk, ttk = self.tk, self.ttk
 
         def plan():
@@ -1701,11 +1702,25 @@ class GuiApp:
             if plan["records"]:
                 def put_back():
                     record = plan["records"][-1]
-                    if not messagebox.askyesno(T("Put it back?"), T(record.get("title", "")), parent=win):
+                    # The question shows the exact command, rebuilt by the toolkit (never read from the record),
+                    # and the undo runs only if the record still gives that same command.
+                    try:
+                        fix, command = fx_undo_command(record)
+                    except FxError as exc:
+                        messagebox.showerror(T("Put it back?"), T("Nothing was changed: {why}", why=str(exc)),
+                                             parent=win)
+                        return
+                    if not messagebox.askyesno(T("Put it back?"), fx_undo_question(record, fix, command),
+                                               parent=win):
                         return
                     win.destroy()
-                    self._in_background(T("Putting it back..."),
-                                        lambda: fx_undo(record["name"], confirm=lambda q: True),
+
+                    def undo_now():
+                        try:
+                            return fx_undo(record["name"], confirm=lambda q: True, expect=command)
+                        except FxError as exc:
+                            return {"done": False, "why": str(exc)}
+                    self._in_background(T("Putting it back..."), undo_now,
                                         lambda r: self._in_background(T("Checking again..."), plan, show))
                 ttk.Button(row, text=T("Put the last change back"), command=put_back).pack(side="right")
             ttk.Button(row, text=T("Close"), command=win.destroy).pack(side="right", padx=6)

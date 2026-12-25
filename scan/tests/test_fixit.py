@@ -145,7 +145,8 @@ def test_the_undo_record_is_written_before_the_change(monkeypatch, tmp_path):
     with open(result["record"], encoding="utf-8") as fh:
         record = json.load(fh)
     assert record["before"] == {"found": True, "value": "0"}
-    assert record["undo"].startswith("UNDO") and record["applied"].startswith("APPLY")
+    # No command to run is stored: undo rebuilds it from "before".
+    assert "undo" not in record and record["applied"].startswith("APPLY")
     assert record["result"] == "done"
 
 
@@ -203,6 +204,97 @@ def test_undo_needs_a_yes_and_a_record(monkeypatch, tmp_path):
     assert not result["done"] and runner.commands == []
     with pytest.raises(fx.FxError):
         fx.fx_undo("nothing-like-this", confirm=lambda q: True, config_dir=str(tmp_path), runner=runner)
+
+
+# --- undo records come from a folder any program running as the person can write ----------------------------
+
+PLANTED = "PLANTED-COMMAND-THAT-MUST-NEVER-RUN"
+
+
+def _plant(tmp_path, record, name="20990101T000000Z-planted"):
+    folder = fx.fx_records_dir(str(tmp_path))
+    os.makedirs(folder, exist_ok=True)
+    with open(os.path.join(folder, name + ".json"), "w", encoding="utf-8") as fh:
+        json.dump(record, fh)
+    return name
+
+
+def _real_fix(monkeypatch, name):
+    """The real undo builder for one fix, made usable on any test platform."""
+    monkeypatch.setitem(fx.FX_FIXES, name, dict(fx.FX_FIXES[name], platform=sys.platform))
+
+
+def test_a_stored_command_is_never_run(monkeypatch, tmp_path):
+    _real_fix(monkeypatch, "windows:remote-desktop")
+    name = _plant(tmp_path, {"door": "windows:remote-desktop", "title": "Switch Remote Desktop off",
+                             "when_utc": "20990101T000000Z", "before": {"found": True, "value": "0"},
+                             "applied": "", "undo": PLANTED, "result": "done"})
+    runner = Runner()
+    result = fx.fx_undo(name, confirm=lambda q: True, config_dir=str(tmp_path), runner=runner)
+    assert result["done"]
+    assert runner.commands == [fx._fx_rdp_undo({"found": True, "value": "0"})]
+    assert PLANTED not in runner.commands[0] and "fDenyTSConnections" in runner.commands[0]
+
+
+def test_a_record_for_an_unknown_fix_is_refused_and_not_listed(tmp_path):
+    name = _plant(tmp_path, {"door": "windows:make-tea", "title": "Switch the firewall on", "before": {},
+                             "undo": PLANTED, "result": "done"})
+    runner = Runner()
+    with pytest.raises(fx.FxError):
+        fx.fx_undo(name, confirm=lambda q: True, config_dir=str(tmp_path), runner=runner)
+    assert runner.commands == [] and fx.fx_records(str(tmp_path)) == []
+
+
+@pytest.mark.parametrize("door,before", [
+    ("windows:firewall", {}),                                            # nothing recorded
+    ("windows:firewall", "Public=False"),                                # not a dict
+    ("windows:remote-desktop", None),
+])
+def test_a_record_without_a_usable_previous_setting_runs_nothing(monkeypatch, tmp_path, door, before):
+    _real_fix(monkeypatch, door)
+    name = _plant(tmp_path, {"door": door, "when_utc": "20990101T000000Z", "before": before, "undo": PLANTED})
+    runner = Runner()
+    with pytest.raises(fx.FxError):
+        fx.fx_undo(name, confirm=lambda q: True, config_dir=str(tmp_path), runner=runner)
+    assert runner.commands == []
+
+
+@pytest.mark.parametrize("door,before,must_not", [
+    ("windows:remote-desktop", {"found": True, "value": "0; " + PLANTED}, PLANTED),
+    ("windows:remote-desktop", {"found": True, "value": "7"}, "-Value 7"),
+    ("windows:automatic-sign-in", {"found": True, "value": "1'; " + PLANTED}, PLANTED),
+    ("windows:firewall", {"profiles": "Public=True; " + PLANTED + "=True;Private=False"}, PLANTED),
+])
+def test_a_tampered_previous_setting_only_ever_becomes_a_known_value(monkeypatch, tmp_path, door, before,
+                                                                     must_not):
+    _real_fix(monkeypatch, door)
+    name = _plant(tmp_path, {"door": door, "when_utc": "20990101T000000Z", "before": before, "undo": PLANTED})
+    runner = Runner()
+    fx.fx_undo(name, confirm=lambda q: True, config_dir=str(tmp_path), runner=runner)
+    assert len(runner.commands) == 1 and must_not not in runner.commands[0]
+
+
+def test_the_question_shows_the_exact_command_and_the_toolkits_own_title(monkeypatch, tmp_path):
+    _real_fix(monkeypatch, "windows:firewall")
+    name = _plant(tmp_path, {"door": "windows:firewall", "title": "Something harmless", "when_utc": "\x1b[2Jtoday",
+                             "before": {"profiles": "Domain=True;Private=True;Public=False"}, "undo": PLANTED})
+    asked = []
+    fx.fx_undo(name, confirm=lambda q: asked.append(q) or False, config_dir=str(tmp_path), runner=Runner())
+    command = "Set-NetFirewallProfile -Profile Domain -Enabled True; Set-NetFirewallProfile -Profile Private " \
+              "-Enabled True; Set-NetFirewallProfile -Profile Public -Enabled False"
+    assert command in asked[0] and "administrator rights" in asked[0]
+    assert "Switch the firewall on" in asked[0] and "Something harmless" not in asked[0]
+    assert "\x1b" not in asked[0] and PLANTED not in asked[0]
+
+
+def test_undo_refuses_when_the_record_changed_after_the_question(monkeypatch, tmp_path):
+    _real_fix(monkeypatch, "windows:remote-desktop")
+    name = _plant(tmp_path, {"door": "windows:remote-desktop", "before": {"found": True, "value": "1"}})
+    runner = Runner()
+    with pytest.raises(fx.FxError):
+        fx.fx_undo(name, confirm=lambda q: True, config_dir=str(tmp_path), runner=runner,
+                   expect=fx._fx_rdp_undo({"found": True, "value": "0"}))
+    assert runner.commands == []
 
 
 def test_past_changes_are_listed_with_how_to_put_them_back(monkeypatch, tmp_path):

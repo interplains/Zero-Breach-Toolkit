@@ -681,8 +681,10 @@ file sharing (SMB1)**. The rules it follows:
   break.
 - The current setting is read and written to an **undo record first**. If it cannot be recorded, the fix is not
   offered at all.
-- **One change, one command.** On Windows you see Windows' own permission prompt for that single command, so
-  you can see what is being run. A password is never asked for, read or passed on.
+- **One change, one command.** On Windows you see Windows' own permission prompt for that single command. A
+  password is never asked for, read or passed on.
+- Putting a setting back uses only the saved previous setting: the command is rebuilt by the toolkit, never read
+  from the record, and you are shown that exact command before Windows asks for permission.
 - Afterwards the setting is **read back**, and the record says whether it actually took effect.
 - Anything that could lock you out or lose your data - **disk encryption, Secure Boot, removing accounts** - is
   explained for you to do yourself, never done. On macOS and Linux the exact `sudo` command is printed for you

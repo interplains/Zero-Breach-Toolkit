@@ -13,6 +13,9 @@ Rules this follows, because a tool that changes a person's computer has to be tr
     person to run themselves with sudo.
 
 Undo records live beside the toolkit's settings (one JSON file each) and `--undo-fix` puts a setting back.
+Any program running as the person can write those files, so a record holds only the setting as it was before -
+never a command. The undo command is rebuilt from the toolkit's own list of fixes, whose builders accept only
+known values, and the person is shown that exact command before Windows' permission prompt.
 """
 from __future__ import annotations
 
@@ -201,7 +204,10 @@ def _fx_rdp_apply(state):
 def _fx_rdp_undo(state):
     if not state.get("found"):
         return _fx_reg_delete(_FX_TS, "fDenyTSConnections")
-    return _fx_reg_write(_FX_TS, "fDenyTSConnections", int(str(state["value"]).strip() or 0))
+    # Windows only knows 0 (allow) and 1 (refuse). Anything else in an undo record is not written back into an
+    # elevated command; Remote Desktop stays off instead.
+    before = str(state.get("value", "")).strip()
+    return _fx_reg_write(_FX_TS, "fDenyTSConnections", int(before) if before in ("0", "1") else 1)
 
 
 def _fx_rdp_ok():
@@ -367,8 +373,10 @@ def fx_write_record(door, state, commands, config_dir=None) -> str:
     os.makedirs(folder, exist_ok=True)
     when = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     path = os.path.join(folder, "{}-{}.json".format(when, re.sub(r"[^a-z0-9]+", "-", door.lower())))
+    # No command is stored: undo rebuilds it from "before" (fx_undo_command). "applied" is history only and is
+    # never run from here.
     record = {"door": door, "title": FX_FIXES[door]["title"], "when_utc": when, "before": state,
-              "applied": commands["apply"], "undo": commands["undo"], "result": "not run yet"}
+              "applied": commands["apply"], "result": "not run yet"}
     with open(path, "w", encoding="utf-8") as fh:
         json.dump(record, fh, indent=2)
     return path
@@ -401,12 +409,48 @@ def fx_records(config_dir=None) -> List[dict]:
         try:
             with open(os.path.join(folder, name), encoding="utf-8") as fh:
                 record = json.load(fh)
-            record["path"] = os.path.join(folder, name)
-            record["name"] = name[:-5]
-            out.append(record)
         except (OSError, ValueError):
             continue
+        # Only records of a fix this toolkit knows are listed, and what is shown comes from the toolkit, not
+        # from the file: anything running as the person can write these files.
+        if not isinstance(record, dict) or record.get("door") not in FX_FIXES:
+            continue
+        when = record.get("when_utc")
+        record["title"] = FX_FIXES[record["door"]]["title"]
+        record["when_utc"] = when if isinstance(when, str) and re.fullmatch(r"\d{8}T\d{6}Z", when) else "?"
+        if record.get("result") not in _FX_RESULTS:
+            record["result"] = "?"
+        record["path"] = os.path.join(folder, name)
+        record["name"] = name[:-5]
+        out.append(record)
     return out
+
+
+_FX_RESULTS = ("not run yet", "done", "did not take effect", "undone", "undo failed")
+
+
+def fx_undo_command(record) -> Tuple[dict, str]:
+    """(fix, command) that puts a recorded setting back, rebuilt from the recorded previous setting by the
+    toolkit's own fix. A command stored in the record is never used; an unknown fix or a previous setting the
+    fix does not accept is refused."""
+    fix = FX_FIXES.get(record.get("door")) if isinstance(record, dict) else None
+    if not fix:
+        raise FxError("that record is not from a fix this toolkit knows, so it is not used")
+    if fix["platform"] != sys.platform:
+        raise FxError("that record is for a different kind of computer")
+    before = record.get("before")
+    if not isinstance(before, dict):
+        raise FxError("that record does not say what the setting was before, so it cannot be put back")
+    try:
+        command = fix["undo"](before)
+    except FxError:
+        raise
+    except (TypeError, ValueError, AttributeError, KeyError) as exc:
+        raise FxError("that record's previous setting is not one this fix accepts ({})".format(
+            exc.__class__.__name__))
+    if not isinstance(command, str) or not command.strip():
+        raise FxError("that record has nothing to undo")
+    return fix, command
 
 
 # --- what can be done ----------------------------------------------------------------------------------------
@@ -509,21 +553,26 @@ def fx_apply(door: str, confirm: Optional[Callable[[str], bool]] = None, config_
             "needs_restart": door == "windows:smb1" and worked}
 
 
+def fx_undo_question(record, fix, command) -> str:
+    return "Put '{}' back as it was ({})?\n  This exact command will run{}:\n    {}".format(
+        fix["title"], record.get("when_utc", "?"), " with administrator rights" if fix["admin"] else "", command)
+
+
 def fx_undo(name: str, confirm: Optional[Callable[[str], bool]] = None, config_dir=None,
-            runner=None) -> Dict[str, object]:
+            runner=None, expect: Optional[str] = None) -> Dict[str, object]:
+    """Put one recorded setting back. `expect` is the command the person was already shown (the window asks
+    before this runs): if the record now gives a different one, nothing is run."""
     matches = [r for r in fx_records(config_dir) if r.get("name") == name or r.get("path") == name
                or r.get("door") == name]
     if not matches:
         raise FxError("no undo record called " + name)
     record = matches[-1]
-    command = record.get("undo")
-    if not command:
-        raise FxError("that record has nothing to undo")
-    if confirm is not None and not confirm("Put '{}' back as it was ({})?".format(record.get("title", ""),
-                                                                                 record.get("when_utc", ""))):
+    fix, command = fx_undo_command(record)
+    if expect is not None and command != expect:
+        raise FxError("the undo record changed after you were asked; nothing was run")
+    if confirm is not None and not confirm(fx_undo_question(record, fix, command)):
         return {"done": False, "why": "you did not say yes; nothing was changed"}
-    fix = FX_FIXES.get(record.get("door")) or {}
-    run = runner or (fx_elevated if fix.get("admin", True) else fx_powershell)
+    run = runner or (fx_elevated if fix["admin"] else fx_powershell)
     code, output = run(command)
     fx_update_record(record["path"], result="undone" if code == 0 else "undo failed",
                      undo_output=(output or "")[:2000])
