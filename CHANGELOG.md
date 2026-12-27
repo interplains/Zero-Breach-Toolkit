@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.0.6
+
+- Windows "Fix it" (thanks to Spiral6298): putting a setting back no longer runs a command saved in the undo record.
+  The record now holds only the previous setting; the toolkit rebuilds the command from its own list of fixes,
+  accepts only known values, refuses records for settings it does not know, and shows you the exact command before
+  Windows asks for permission. A program already running as you could otherwise have edited a record so that the
+  next undo ran its own command with administrator rights (GHSA-c6c4-g47c-xhcp). Undo records written by earlier
+  versions still work: only their saved previous setting is used.
+
 ## 3.0.5
 
 - Android bug reports (thanks to gsmarcil): newer Android versions print a version line under each settings
