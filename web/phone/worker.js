@@ -38,15 +38,37 @@ function memoryFetch(input) {
   return Promise.reject(new TypeError("the phone check does not use the network (" + url.pathname + ")"));
 }
 
+function policyApplies() {
+  // Network-independent half of the proof: the worker's policy allows no eval,
+  // so building a function from text must fail. Without the policy it works.
+  try {
+    new Function("return 1")();
+    return false;
+  } catch (e) {
+    return true;
+  }
+}
+
 async function proveSeal() {
   // A real request to this same site. Under the worker's policy the browser
-  // must refuse it before anything leaves the computer.
+  // must refuse it before anything leaves the computer. A refused request alone
+  // proves nothing (being offline looks the same), so the policy itself must
+  // also be shown to apply.
+  if (!policyApplies()) return false;
   try {
     await realFetch(new URL("seal-probe.txt?t=" + Date.now(), self.location.href), { cache: "no-store" });
     return false;
   } catch (e) {
     return true;
   }
+}
+
+function checkedModule(path) {
+  // A script the page has already checked against files.json, run from those
+  // exact bytes (a blob: address) instead of being fetched from the site again.
+  const bytes = runtime.get(path);
+  if (!bytes) throw new Error(path + " is not among the checked files");
+  return URL.createObjectURL(new Blob([bytes], { type: "text/javascript" }));
 }
 
 function sealGlobals() {
@@ -64,9 +86,15 @@ async function init(files) {
   runtime = new Map(Object.entries(files));
   self.fetch = memoryFetch;
   post("status", { text: "Starting the checking engine" });
-  const { loadPyodide } = await import(new URL("runtime/pyodide.mjs", self.location.href).href);
+  const mainUrl = checkedModule("runtime/pyodide.mjs");
+  const asmUrl = checkedModule("runtime/pyodide.asm.mjs");
+  const { loadPyodide } = await import(mainUrl);
+  const createPyodideModule = (await import(asmUrl)).default;
+  URL.revokeObjectURL(mainUrl);
+  URL.revokeObjectURL(asmUrl);
   pyodide = await loadPyodide({
     indexURL: new URL("runtime/", self.location.href).href,
+    createPyodideModule,
     stdout: () => {}, stderr: () => {},
     env: { HOME: "/home/pyodide", TMPDIR: "/tmp" },
   });

@@ -207,8 +207,8 @@
     el.setAttribute("data-state", sealed ? "sealed" : "open");
     setText("seal-text", sealed
       ? "Sealed: the checker tried to contact our server as a test, and your browser blocked it."
-      : "Warning: your browser did not block the checker's test connection on this copy of the page. " +
-        "The checker has no code that sends your files, but the extra lock is missing here.");
+      : "Warning: on this copy of the page, the checker could not confirm that your browser blocks its " +
+        "connections. The checker has no code that sends your files, but the extra lock may be missing here.");
   }
 
   function fillLanguages(list) {

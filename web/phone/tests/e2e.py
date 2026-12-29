@@ -171,6 +171,13 @@ def run(fixtures, browsers, csp):
     print("seal probes that reached the server:", len(probe))
     if csp and (during or probe):
         failures += 1
+    # The scripts that run must be the checked copies: each is downloaded once per
+    # browser (by the page, which checks it), never fetched again by the worker.
+    for script in ("/runtime/pyodide.mjs", "/runtime/pyodide.asm.mjs"):
+        count = lines.count("GET " + script)
+        print("downloads of {}: {} (want {})".format(script, count, len(browsers)))
+        if count != len(browsers):
+            failures += 1
     print("RESULT:", "PASS" if not failures else "{} FAILURE(S)".format(failures))
     return 1 if failures else 0
 

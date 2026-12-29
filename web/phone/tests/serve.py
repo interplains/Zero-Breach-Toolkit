@@ -18,7 +18,7 @@ import threading
 
 PAGE_CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; "
             "connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
-WORKER_CSP = "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'"
+WORKER_CSP = "default-src 'none'; script-src 'self' blob: 'wasm-unsafe-eval'"
 LOCK = threading.Lock()
 
 
@@ -27,8 +27,10 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         ".mjs": "text/javascript", ".js": "text/javascript", ".wasm": "application/wasm",
         ".json": "application/json", ".whl": "application/zip", ".zip": "application/zip"})
 
-    def __init__(self, *a, log=None, csp=True, **k):
-        self._log, self._csp = log, csp
+    def __init__(self, *a, log=None, csp=True, probe_fails=False, **k):
+        # probe_fails: drop the seal probe's connection with no answer, as if the
+        # computer were offline (a test that a failed probe alone is not "sealed").
+        self._log, self._csp, self._probe_fails = log, csp, probe_fails
         super().__init__(*a, **k)
 
     def log_message(self, *_a):
@@ -45,6 +47,9 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
     def do_GET(self):
         self._record()
+        if self._probe_fails and self.path.split("?")[0].endswith("seal-probe.txt"):
+            self.close_connection = True
+            return
         super().do_GET()
 
     def end_headers(self):

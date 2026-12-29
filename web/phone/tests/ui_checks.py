@@ -5,8 +5,9 @@
 1. Stop during an encrypted unlock ends the worker, restarts the checker, and
    a following check still works.
 2. A result in Arabic is translated and laid out right to left.
-3. Served WITHOUT the security headers, the page says the extra lock is
-   missing (it must never claim "sealed" when it is not).
+3. Served WITHOUT the security headers, the page says the extra lock may be
+   missing (it must never claim "sealed" when it is not) - also when the seal
+   probe fails as if the computer were offline - in all three browsers.
 4. Screenshots of the main states at desktop and phone widths.
 """
 import functools
@@ -23,8 +24,8 @@ import serve  # noqa: E402
 DIST = os.path.join(os.path.dirname(HERE), "dist")
 
 
-def server(csp):
-    handler = functools.partial(serve.Handler, directory=DIST, log=None, csp=csp)
+def server(csp, probe_fails=False):
+    handler = functools.partial(serve.Handler, directory=DIST, log=None, csp=csp, probe_fails=probe_fails)
     s = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
     threading.Thread(target=s.serve_forever, daemon=True).start()
     return s, "http://127.0.0.1:{}/index.html".format(s.server_address[1])
@@ -75,7 +76,9 @@ def main(fixtures, shots):
         page.wait_for_selector("#result:not([hidden])", timeout=120000)
         kind = page.get_attribute("#verdict", "data-kind")
         print("stop then check again:", kind)
-        if kind != "found":
+        # A planted spyware domain is "Contact with a spyware address - not proof of
+        # infection", the desktop window's amber headline.
+        if kind != "warn":
             failures.append("check after Stop gave " + str(kind))
         page.screenshot(path=os.path.join(shots, "03-result-found.png"), full_page=True)
 
@@ -134,20 +137,25 @@ def main(fixtures, shots):
         browser.close()
     s.shutdown()
 
-    # 3. Without the headers the page must not claim to be sealed.
-    s, url = server(False)
-    with sync_playwright() as pw:
-        browser = pw.chromium.launch()
-        page = browser.new_page(viewport={"width": 1280, "height": 900})
-        page.goto(url)
-        ready(page)
-        state = page.get_attribute("#seal", "data-state")
-        print("served without headers, seal state:", state)
-        if state != "open":
-            failures.append("page claimed '{}' without the security headers".format(state))
-        page.locator("#seal").screenshot(path=os.path.join(shots, "09-unsealed-warning.png"))
-        browser.close()
-    s.shutdown()
+    # 3. Without the headers the page must not claim to be sealed - also when the
+    #    probe fails as if offline (a failed probe alone proves nothing).
+    for probe_fails in (False, True):
+        s, url = server(False, probe_fails)
+        with sync_playwright() as pw:
+            for name in ("chromium", "firefox", "webkit"):
+                browser = getattr(pw, name).launch()
+                page = browser.new_page(viewport={"width": 1280, "height": 900})
+                page.goto(url)
+                ready(page)
+                state = page.get_attribute("#seal", "data-state")
+                how = "probe dropped (offline)" if probe_fails else "probe answered"
+                print("[{}] served without headers, {}: seal state {}".format(name, how, state))
+                if state != "open":
+                    failures.append("{} claimed '{}' without the security headers ({})".format(name, state, how))
+                if name == "chromium" and not probe_fails:
+                    page.locator("#seal").screenshot(path=os.path.join(shots, "09-unsealed-warning.png"))
+                browser.close()
+        s.shutdown()
     print("RESULT:", "PASS" if not failures else failures)
     return 1 if failures else 0
 

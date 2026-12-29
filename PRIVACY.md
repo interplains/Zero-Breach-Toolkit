@@ -136,15 +136,17 @@ privacy terms; they run only if you choose to run them.
 ## The phone check web page (archivegenocide.com/scan/phone/)
 
 - The page loads its checker (about 17 MB) from the site once, and checks every file against the
-  SHA-256 values in `files.json` before using it. That download is the only network traffic.
+  SHA-256 values in `files.json` before using it. That download is the only network traffic. The
+  checker's scripts run from those checked copies, not from a second download.
 - The check runs in a Web Worker that the site serves with its own security policy
-  (`default-src 'none'; script-src 'self' 'wasm-unsafe-eval'`): the browser refuses its data
+  (`default-src 'none'; script-src 'self' blob: 'wasm-unsafe-eval'`): the browser refuses its data
   requests (fetch, XMLHttpRequest, WebSocket and the like) to any address, including the site
   itself, and the worker removes those functions as well. The one kind of request that policy
   still allows is loading a script file from this same site, and nothing the checker reads is
-  ever put into such a request. Before it opens anything you chose, the worker tries a request to
-  the site and shows whether the browser blocked it; on a copy of the page served without that
-  policy it says the lock is missing instead of claiming it.
+  ever put into such a request. Before it opens anything you chose, the worker checks that the
+  policy is in force and tries a request to the site, and shows whether the browser blocked it; if
+  it cannot confirm both, for example on a copy of the page served without that policy, it says
+  the lock may be missing instead of claiming it.
 - Your backup folder is read where it is, in pieces, only when a check needs a record. Nothing is
   copied off your computer. Decrypted records exist only in the worker's memory and are gone when
   the page is closed or the check is stopped.
