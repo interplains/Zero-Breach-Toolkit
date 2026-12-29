@@ -1,5 +1,5 @@
 # Curated mercenary-spyware indicators not available in any machine-readable feed
-# as-of: 2026-11-02
+# as-of: 2026-12-29
 # ^ Curated date; the staleness reference for this file.
 # Licence: CC0 1.0 (as iocs/LICENSE.md). Indicators are facts; the citations below
 #   name the researchers who published them.
@@ -38,11 +38,17 @@
 #   kaspersky-dante-2025-10  Kaspersky GReAT, 'Mem3nt0 mori - The Hacking Team is back!' (2025-10-27):
 #       Memento Labs' Dante spyware and the ForumTroll loader and LeetAgent used with it.
 #       https://securelist.com/forumtroll-apt-hacking-team-dante-spyware/117851/
+#   iverify-newsites-2026-12  iVerify Threat Intelligence, 'Above the Fold: iOS Exploit Kits Hide in the
+#       Front Pages of Global News Sites' (2026-12-11), 'Indicators of Compromise' table.
+#       https://www.iverify.com/blog/ios-exploit-kits-global-news-sites
 #
 # NOT included, deliberately:
 #   - customer-deployment IPs the report publishes only partially (e.g. 67.69.21.xxx);
 #   - certificate name 'forti.external-Sht_prd_2.com' (not a valid hostname: underscore);
-#   - BIGPRETZEL / SMALLPRETZEL: named forensic indicators whose values are not published.
+#   - BIGPRETZEL / SMALLPRETZEL: named forensic indicators whose values are not published;
+#   - from iVerify (2026-12): IP addresses, the certificate fingerprint, the detection strings and
+#     the hacked news sites (victims). Its domains are re-checked a year after publication and
+#     removed then if nothing shows they are still the operators'.
 #
 #
 # --- Tier 1: victim-facing Graphite servers (devices are expected to contact these)
@@ -261,3 +267,78 @@ imjustarandomsite.3utilities.com	infrastructure	primary	google-tag-spyware-vendo
 2e39800df1cafbebfa22b437744d80f1b38111b471fa3eb42f2214a5ac7e1f13	sample	primary	kaspersky-dante-2025-10	ForumTroll loader (Dante toolset)
 388a8af43039f5f16a0673a6e342fa6ae2402e63ba7569d20d9ba4894dc0ba59	sample	primary	kaspersky-dante-2025-10	LeetAgent (ForumTroll)
 07d272b607f082305ce7b1987bfa17dc967ab45c8cd89699bcdced34ea94e126	sample	primary	kaspersky-dante-2025-10	Memento Labs Dante
+#
+# --- Added 2026-12-29: Coruna and DarkSword iPhone exploit kits served through hacked news
+#     sites (iVerify, 2026-12-11). From the report's 'Indicators of Compromise' table, read from
+#     the raw page: every domain iVerify names as the kit operators' own (routers, C2, stealer
+#     and exfiltration hosts) and every file fingerprint. The hacked news sites are victims and
+#     are not listed. IP addresses and the certificate fingerprint are left out. These domains
+#     are re-checked a year after publication (test_curated_sets.py).
+# L.A.OJ kit host: iframe router; DarkSword delivery; stealer exfiltration (first seen 2026-11-06)
+2tk1o2d6xrebzjo.icu	infrastructure	primary	iverify-newsites-2026-12	Coruna and DarkSword exploit kits
+# L.A.OJ kit sibling; stealer fallback exfiltration host (first seen 2026-11-06)
+4uda1n18wkfeta2.icu	infrastructure	primary	iverify-newsites-2026-12	Coruna and DarkSword exploit kits
+# L.A.OJ kit sibling (shared certificate) (first seen 2026-11-04)
+xfuaxlw4-afs.icu	infrastructure	primary	iverify-newsites-2026-12	Coruna and DarkSword exploit kits
+# L.A.OJ kit sibling; operator login panel on 2026-10-30 (first seen 2026-10-29)
+cfiunxbmdm.monster	infrastructure	primary	iverify-newsites-2026-12	Coruna and DarkSword exploit kits
+# L.A.OJ kit sibling (same IP and certificate) (first seen 2026-11-04)
+ganh63mks3ys.icu	infrastructure	primary	iverify-newsites-2026-12	Coruna and DarkSword exploit kits
+# L.A.OJ kit sibling (same IP and certificate) (first seen 2026-11-04)
+ebzgddobsbv.sbs	infrastructure	primary	iverify-newsites-2026-12	Coruna and DarkSword exploit kits
+# L.A.OJ kit sibling (same IP and certificate) (first seen 2026-11-04)
+1hhun6r2-q.rest	infrastructure	primary	iverify-newsites-2026-12	Coruna and DarkSword exploit kits
+# L.A.OJ kit sibling (same IP and certificate) (first seen 2026-11-04)
+h67329vrzrzsmc.top	infrastructure	primary	iverify-newsites-2026-12	Coruna and DarkSword exploit kits
+# L.A.OJ channel; DarkSword next-chain build (first seen 2026-12-04)
+hsnxjtw.click	infrastructure	primary	iverify-newsites-2026-12	Coruna and DarkSword exploit kits
+# L.A.OJ channel; DarkSword next-chain build (first seen 2026-12-05)
+auuabuub.top	infrastructure	primary	iverify-newsites-2026-12	Coruna and DarkSword exploit kits
+# L.A.OJ channel weifile path (first seen 2026-12-10)
+lzios.shop	infrastructure	primary	iverify-newsites-2026-12	Coruna and DarkSword exploit kits
+# Same kit framework; seen on /channel/0.R.SX/ path (first seen 2026-12-09)
+weifile.rest	infrastructure	primary	iverify-newsites-2026-12	Coruna and DarkSword exploit kits
+# Same kit framework; seen on /channel/Z.O.GI/ path (first seen 2026-11-24)
+trxusdtvip.com	infrastructure	primary	iverify-newsites-2026-12	Coruna and DarkSword exploit kits
+# Same kit framework; seen on /channel/K.K.QV/ path (first seen 2026-12-01)
+qd.typescripthub.com	infrastructure	primary	iverify-newsites-2026-12	Coruna and DarkSword exploit kits
+# Same kit framework; KR261007 path (first seen 2026-12-02)
+usdtsacas.my	infrastructure	primary	iverify-newsites-2026-12	Coruna and DarkSword exploit kits
+# Optimizely wave: main C2 (track.js; card.php; hit.php) (first seen 2026-11-16)
+1688360.cc	infrastructure	primary	iverify-newsites-2026-12	Coruna and DarkSword exploit kits
+# Optimizely wave: iOS exploit-kit router (first seen 2026-11-16)
+eil786npto9u5bq.icu	infrastructure	primary	iverify-newsites-2026-12	Coruna and DarkSword exploit kits
+# Optimizely wave: iOS exploit-kit router (boot.js) (first seen 2026-11-16)
+5vobauua3ojpklx.icu	infrastructure	primary	iverify-newsites-2026-12	Coruna and DarkSword exploit kits
+# Optimizely wave: Coruna telemetry (first seen 2026-11-16)
+l7bcsnwc7nzr3uo.icu	infrastructure	primary	iverify-newsites-2026-12	Coruna and DarkSword exploit kits
+# Optimizely wave: earlier injector (get.js) (first seen 2026-11-13)
+webshell.lol	infrastructure	primary	iverify-newsites-2026-12	Coruna and DarkSword exploit kits
+# Optimizely wave: fallback C2 in boot.js (first seen 2026-11-16)
+je4ft3gn8vxudum.icu	infrastructure	primary	iverify-newsites-2026-12	Coruna and DarkSword exploit kits
+# Optimizely wave: fallback C2 in boot.js (first seen 2026-11-16)
+q1ls1ho9x7wsxlu.icu	infrastructure	primary	iverify-newsites-2026-12	Coruna and DarkSword exploit kits
+# Optimizely wave: fallback C2 in boot.js (first seen 2026-11-16)
+ios-hack.icu	infrastructure	primary	iverify-newsites-2026-12	Coruna and DarkSword exploit kits
+# Optimizely wave: shares certificates and IPs with the wave's routers (first seen 2026-11-16)
+gm38duxoihbmy5o.icu	infrastructure	primary	iverify-newsites-2026-12	Coruna and DarkSword exploit kits
+# Optimizely wave: shares certificates and IPs with the wave's routers (first seen 2026-11-16)
+p55abnw2pnsz0bo.icu	infrastructure	primary	iverify-newsites-2026-12	Coruna and DarkSword exploit kits
+# Optimizely wave: shares certificates and IPs with the wave's routers (first seen 2026-11-16)
+1y69gy2mdzaltz1.icu	infrastructure	primary	iverify-newsites-2026-12	Coruna and DarkSword exploit kits
+# taiji.html router (first seen 2026-12-10)
+825d7889287b74d44ae7c0c2b600636a5e4ebc16fbe8738be6497e9a9c1a6e40	sample	primary	iverify-newsites-2026-12	Coruna and DarkSword exploit kits
+# beacon-shim.js (first seen 2026-12-10)
+0ce1d1c47e1a23b97701279fe48f88646e67eacab7f5e64d4a2d9cbba4b0d510	sample	primary	iverify-newsites-2026-12	Coruna and DarkSword exploit kits
+# tt.js alternate injector (first seen 2026-12-10)
+fd5e234e8a5dc7645fdf1ccd4674a7f44b4c52bf44febdfac4a086d875998e0e	sample	primary	iverify-newsites-2026-12	Coruna and DarkSword exploit kits
+# DarkSword PE module (first seen 2026-10-17)
+ef541e1138680c1fa252b894c831c29138aea45bec326a0d4addb64195bbc442	sample	primary	iverify-newsites-2026-12	Coruna and DarkSword exploit kits
+# DarkSword PE module (first seen 2026-10-12)
+d1b3167b1ca812b2a0f38284f885e6d18e061706d011c33982a1abaa6dbfa0b2	sample	primary	iverify-newsites-2026-12	Coruna and DarkSword exploit kits
+# next-chain rce_loader.js (first seen 2026-12-04)
+4afd22f547c578bc47777b2b788e291b3323e459425e8ca043f43f4f023fdc74	sample	primary	iverify-newsites-2026-12	Coruna and DarkSword exploit kits
+# Optimizely wave track.js (17:13 UTC build) (first seen 2026-11-16)
+814a963c0da480e2449d9b6664480156e1cd6d731014117401bf635badec3a0f	sample	primary	iverify-newsites-2026-12	Coruna and DarkSword exploit kits
+# Optimizely wave track.js (17:57 UTC build) (first seen 2026-11-16)
+f7b84b9a94f749f8ced3f0112d0a66894e8bbc3b4aa5592021d1b8976a9bad40	sample	primary	iverify-newsites-2026-12	Coruna and DarkSword exploit kits

@@ -77,6 +77,15 @@ those apply**, and each publisher's notice is kept in the file's header:
 
 Keep the source column and the header when you redistribute this file.
 
+## `curated_mercenary.txt`: values read from reports
+
+`curated_mercenary.txt` holds values read out of the cited reports on Paragon's Graphite,
+Candiru's DevilsTongue, Intellexa's Predator, Memento Labs' Dante and, from **iVerify**'s
+[*Above the Fold*](https://www.iverify.com/blog/ios-exploit-kits-global-news-sites)
+(2026-12-11), the servers and file fingerprints of the Coruna and DarkSword iPhone exploit
+kits. Each report is named in the file's header and each line names its report. Domains
+from a report under a year old are re-checked a year after publication.
+
 ## Please read the header of the indicator file before using it
 
 `adfection_iocs.txt` documents what was **deliberately not imported** and why —

@@ -2,7 +2,8 @@
 from the raw text of the cited Citizen Lab report (2026-10-25), not a summary.
 Later additions (2026-10-29: Candiru DevilsTongue and Intellexa Predator from
 Microsoft, ESET, Google, Talos, Amnesty and Recorded Future; 2026-11-02: Memento
-Labs Dante from Kaspersky) live in curated_mercenary_additions.txt beside this
+Labs Dante from Kaspersky; 2026-12-29: Coruna and DarkSword exploit-kit servers
+from iVerify) live in curated_mercenary_additions.txt beside this
 file, each value checked verbatim against its source, and are appended unchanged."""
 import io
 import sys
@@ -13,7 +14,7 @@ P2 = "citizenlab-paragon-2025-06"   # 'Graphite Caught: First Forensic Confirmat
 FAM = "Paragon Graphite"
 
 header = """# Curated mercenary-spyware indicators not available in any machine-readable feed
-# as-of: 2026-11-02
+# as-of: 2026-12-29
 # ^ Curated date; the staleness reference for this file.
 # Licence: CC0 1.0 (as iocs/LICENSE.md). Indicators are facts; the citations below
 #   name the researchers who published them.
@@ -52,11 +53,17 @@ header = """# Curated mercenary-spyware indicators not available in any machine-
 #   kaspersky-dante-2025-10  Kaspersky GReAT, 'Mem3nt0 mori - The Hacking Team is back!' (2025-10-27):
 #       Memento Labs' Dante spyware and the ForumTroll loader and LeetAgent used with it.
 #       https://securelist.com/forumtroll-apt-hacking-team-dante-spyware/117851/
+#   iverify-newsites-2026-12  iVerify Threat Intelligence, 'Above the Fold: iOS Exploit Kits Hide in the
+#       Front Pages of Global News Sites' (2026-12-11), 'Indicators of Compromise' table.
+#       https://www.iverify.com/blog/ios-exploit-kits-global-news-sites
 #
 # NOT included, deliberately:
 #   - customer-deployment IPs the report publishes only partially (e.g. 67.69.21.xxx);
 #   - certificate name 'forti.external-Sht_prd_2.com' (not a valid hostname: underscore);
-#   - BIGPRETZEL / SMALLPRETZEL: named forensic indicators whose values are not published.
+#   - BIGPRETZEL / SMALLPRETZEL: named forensic indicators whose values are not published;
+#   - from iVerify (2026-12): IP addresses, the certificate fingerprint, the detection strings and
+#     the hacked news sites (victims). Its domains are re-checked a year after publication and
+#     removed then if nothing shows they are still the operators'.
 #"""
 
 rows = []
