@@ -146,7 +146,8 @@ privacy terms; they run only if you choose to run them.
   ever put into such a request. Before it opens anything you chose, the worker checks that the
   policy is in force and tries a request to the site, and shows whether the browser blocked it; if
   it cannot confirm both, for example on a copy of the page served without that policy, it says
-  the lock may be missing instead of claiming it.
+  the lock may be missing instead of claiming it, and checks a backup only after you tick a box
+  saying you want to go ahead anyway.
 - Your backup folder is read where it is, in pieces, only when a check needs a record. Nothing is
   copied off your computer. Decrypted records exist only in the worker's memory and are gone when
   the page is closed or the check is stopped.

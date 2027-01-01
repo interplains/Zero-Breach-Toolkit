@@ -202,7 +202,11 @@
     }
   }
 
+  $("seal-ack-box").addEventListener("change", refreshStart);
+
   function sealStatus(sealed) {
+    state.sealed = !!sealed;
+    show("seal-ack", !sealed);
     var el = $("seal");
     el.setAttribute("data-state", sealed ? "sealed" : "open");
     setText("seal-text", sealed
@@ -345,7 +349,9 @@
   $("which-select").addEventListener("change", updatePassword);
 
   function refreshStart() {
-    $("start").disabled = !(state.ready && state.inputs.length && !state.running);
+    // Not sealed: the person must say once that they want to go ahead (owner decision 2027-01-02).
+    var allowed = state.sealed || $("seal-ack-box").checked;
+    $("start").disabled = !(state.ready && state.inputs.length && !state.running && allowed);
   }
 
   $("start").addEventListener("click", function () {

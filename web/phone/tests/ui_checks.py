@@ -7,7 +7,8 @@
 2. A result in Arabic is translated and laid out right to left.
 3. Served WITHOUT the security headers, the page says the extra lock may be
    missing (it must never claim "sealed" when it is not) - also when the seal
-   probe fails as if the computer were offline - in all three browsers.
+   probe fails as if the computer were offline - in all three browsers. Start
+   stays off until the person ticks "check anyway"; then the check runs.
 4. Screenshots of the main states at desktop and phone widths.
 """
 import functools
@@ -46,7 +47,8 @@ def ready(page):
 
 def pick(page, folder):
     page.set_input_files("#folder-input", folder)
-    wait_until(lambda: page.locator("#start").is_enabled())
+    # Reading a big folder keeps the page busy for a while: allow each probe two minutes.
+    wait_until(lambda: page.locator("#start").is_enabled(timeout=120000), timeout=300)
 
 
 def main(fixtures, shots):
@@ -59,6 +61,8 @@ def main(fixtures, shots):
         page = browser.new_page(viewport={"width": 1280, "height": 900}, accept_downloads=True)
         page.goto(url)
         ready(page)
+        if page.get_attribute("#seal", "data-state") != "sealed" or page.get_attribute("#seal-ack", "hidden") is None:
+            failures.append("sealed page: not sealed, or the 'check anyway' box is shown")
         page.screenshot(path=os.path.join(shots, "01-start-desktop.png"), full_page=True)
 
         # 1. Stop during the encrypted unlock, then check again.
@@ -152,6 +156,24 @@ def main(fixtures, shots):
                 print("[{}] served without headers, {}: seal state {}".format(name, how, state))
                 if state != "open":
                     failures.append("{} claimed '{}' without the security headers ({})".format(name, state, how))
+                # Its step is shown only once a folder is chosen: check the box's own attribute.
+                if page.get_attribute("#seal-ack", "hidden") is not None:
+                    failures.append("{}: no 'check anyway' box when not sealed ({})".format(name, how))
+                if not probe_fails:
+                    # Start stays off until the person says to go ahead; then the check runs.
+                    page.set_input_files("#folder-input", os.path.join(fixtures, "plain-hit"))
+                    wait_until(lambda: page.locator("#which-select option").count() > 0, timeout=120)
+                    time.sleep(1)
+                    if page.locator("#start").is_enabled():
+                        failures.append("{}: Start enabled without 'check anyway' when not sealed".format(name))
+                    page.check("#seal-ack-box")
+                    wait_until(lambda: page.locator("#start").is_enabled(), timeout=20)
+                    page.click("#start")
+                    page.wait_for_selector("#result", state="visible", timeout=300000)
+                    print("[{}] not sealed: check ran after 'check anyway'".format(name))
+                    if name == "chromium":
+                        page.locator("#start").scroll_into_view_if_needed()
+                        page.screenshot(path=os.path.join(shots, "10-check-anyway.png"), full_page=True)
                 if name == "chromium" and not probe_fails:
                     page.locator("#seal").screenshot(path=os.path.join(shots, "09-unsealed-warning.png"))
                 browser.close()
