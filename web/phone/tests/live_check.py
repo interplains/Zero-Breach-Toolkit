@@ -4,8 +4,10 @@
 
 For each browser: the page loads, every file matches files.json (the page
 refuses otherwise), the worker reports itself SEALED (the server sent the
-worker's own policy), and a planted backup gives the red result. Read-only:
-it only loads the page and reads local fixture folders.
+worker's own policy), and planted backups give the desktop program's results:
+a spyware app (android-hit) is red "found"; contact with a spyware address
+(plain-hit) is amber "warn", because contact alone is not proof of infection.
+Read-only: it only loads the page and reads local fixture folders.
 """
 import os
 import sys
@@ -29,18 +31,24 @@ def main(url, fixtures):
                 browser.close()
                 continue
             seal = page.get_attribute("#seal", "data-state")
-            page.set_input_files("#folder-input", os.path.join(fixtures, "plain-hit"))
-            end = time.time() + 60
-            while not page.locator("#start").is_enabled() and time.time() < end:
-                time.sleep(0.2)
-            page.click("#start")
-            page.wait_for_selector("#result:not([hidden]), #error:not([hidden])", timeout=300000)
-            kind = page.get_attribute("#verdict", "data-kind")
-            print("{:<9} ready {:>5.1f}s  seal={}  planted backup -> {}".format(name, time.time() - t0, seal, kind))
             if seal != "sealed":
                 failures.append(name + ": worker not sealed (check the worker.js policy header)")
-            if kind != "found":
-                failures.append(name + ": planted backup gave " + str(kind))
+            kinds = []
+            for folder, want in (("plain-hit", "warn"), ("android-hit", "found")):
+                if kinds and not page.locator("#again").is_hidden():
+                    page.click("#again")
+                page.set_input_files("#folder-input", os.path.join(fixtures, folder))
+                end = time.time() + 60
+                while not page.locator("#start").is_enabled() and time.time() < end:
+                    time.sleep(0.2)
+                page.click("#start")
+                page.wait_for_selector("#result:not([hidden]), #error:not([hidden])", timeout=300000)
+                kind = page.get_attribute("#verdict", "data-kind")
+                kinds.append("{} -> {}".format(folder, kind))
+                if kind != want:
+                    failures.append("{}: {} gave {} (want {})".format(name, folder, kind, want))
+                page.wait_for_timeout(500)
+            print("{:<9} ready {:>5.1f}s  seal={}  {}".format(name, time.time() - t0, seal, "; ".join(kinds)))
             for e in errors:
                 print("   pageerror:", e[:300])
             browser.close()
