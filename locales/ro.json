@@ -4398,5 +4398,12 @@
  "the history has no table of visited addresses": "istoricul nu are un tabel al adreselor vizitate",
  "the list of collected browser histories is not in a supported form": "lista istoricelor de browser colectate nu este într-o formă acceptată",
  "{} history could not be read: {}": "istoricul {} nu a putut fi citit: {}",
- "{}: the history file's place in the collection is not usable": "{}: locul fișierului de istoric în colectare nu poate fi folosit"
+ "{}: the history file's place in the collection is not usable": "{}: locul fișierului de istoric în colectare nu poate fi folosit",
+ "Scripts in /system/etc/init.d run with full system rights every time the phone starts. Custom Android systems use them; on an ordinary phone there are none. Check you know who put each one there.": "Scripturile din /system/etc/init.d rulează cu drepturi depline de sistem de fiecare dată când pornește telefonul. Sistemele Android personalizate le folosesc; pe un telefon obișnuit nu există niciunul. Verifică dacă știi cine l-a pus acolo pe fiecare.",
+ "a startup script on the phone names it": "un script de pornire de pe telefon îl numește",
+ "a startup script on the phone names this spyware path": "un script de pornire de pe telefon numește această cale de spyware",
+ "an init.d script is larger than this check reads; the rest of it was not searched: {}": "un script init.d este mai mare decât citește această verificare; restul nu a fost căutat: {}",
+ "init.d script ": "script init.d ",
+ "startup scripts in /system/etc/init.d: ": "scripturi de pornire în /system/etc/init.d: ",
+ "{} init.d script(s) were not read": "{} script/scripturi init.d nu au fost citite"
 }

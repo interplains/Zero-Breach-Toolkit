@@ -4398,5 +4398,12 @@
  "the history has no table of visited addresses": "تاریخچه جدولی از نشانی‌های بازدیدشده ندارد",
  "the list of collected browser histories is not in a supported form": "فهرست تاریخچه‌های مرورگر جمع‌آوری‌شده در قالب پشتیبانی‌شده‌ای نیست",
  "{} history could not be read: {}": "تاریخچهٔ {} خوانده نشد: {}",
- "{}: the history file's place in the collection is not usable": "{}: جای فایل تاریخچه در جمع‌آوری قابل استفاده نیست"
+ "{}: the history file's place in the collection is not usable": "{}: جای فایل تاریخچه در جمع‌آوری قابل استفاده نیست",
+ "Scripts in /system/etc/init.d run with full system rights every time the phone starts. Custom Android systems use them; on an ordinary phone there are none. Check you know who put each one there.": "اسکریپت‌های موجود در /system/etc/init.d هر بار که گوشی روشن می‌شود با دسترسی کامل سیستم اجرا می‌شوند. سیستم‌های Android سفارشی از آن‌ها استفاده می‌کنند؛ روی یک گوشی عادی هیچ‌کدام وجود ندارد. بررسی کنید که می‌دانید هر کدام را چه کسی آنجا گذاشته است.",
+ "a startup script on the phone names it": "یک اسکریپت راه‌اندازی روی تلفن این نام را ذکر می‌کند",
+ "a startup script on the phone names this spyware path": "یک اسکریپت راه‌اندازی روی تلفن این مسیر نرم‌افزار جاسوسی را ذکر می‌کند",
+ "an init.d script is larger than this check reads; the rest of it was not searched: {}": "یک اسکریپت init.d بزرگ‌تر از حدی است که این بررسی می‌خواند؛ بقیه آن جست‌وجو نشد: {}",
+ "init.d script ": "اسکریپت init.d ",
+ "startup scripts in /system/etc/init.d: ": "اسکریپت‌های راه‌اندازی در /system/etc/init.d: ",
+ "{} init.d script(s) were not read": "{} اسکریپت init.d خوانده نشد"
 }

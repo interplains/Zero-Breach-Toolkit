@@ -4398,5 +4398,12 @@
  "the history has no table of visited addresses": "geçmişte ziyaret edilen adreslerin tablosu yok",
  "the list of collected browser histories is not in a supported form": "toplanan tarayıcı geçmişleri listesi desteklenen bir biçimde değil",
  "{} history could not be read: {}": "{} geçmişi okunamadı: {}",
- "{}: the history file's place in the collection is not usable": "{}: geçmiş dosyasının toplamadaki yeri kullanılamıyor"
+ "{}: the history file's place in the collection is not usable": "{}: geçmiş dosyasının toplamadaki yeri kullanılamıyor",
+ "Scripts in /system/etc/init.d run with full system rights every time the phone starts. Custom Android systems use them; on an ordinary phone there are none. Check you know who put each one there.": "/system/etc/init.d içindeki betikler, telefon her açıldığında tam sistem yetkisiyle çalışır. Özel Android sistemleri bunları kullanır; sıradan bir telefonda hiç yoktur. Her birini oraya kimin koyduğunu bildiğinizden emin olun.",
+ "a startup script on the phone names it": "telefondaki bir başlangıç betiği bunu adlandırıyor",
+ "a startup script on the phone names this spyware path": "telefondaki bir başlangıç betiği bu casus yazılım yolunu adlandırıyor",
+ "an init.d script is larger than this check reads; the rest of it was not searched: {}": "bir init.d betiği bu denetimin okuduğundan büyük; geri kalanı taranmadı: {}",
+ "init.d script ": "init.d betiği ",
+ "startup scripts in /system/etc/init.d: ": "/system/etc/init.d içindeki başlangıç betikleri: ",
+ "{} init.d script(s) were not read": "{} init.d betiği okunmadı"
 }

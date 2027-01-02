@@ -4398,5 +4398,12 @@
  "the history has no table of visited addresses": "povijest nema tablicu posjećenih adresa",
  "the list of collected browser histories is not in a supported form": "popis prikupljenih povijesti preglednika nije u podržanom obliku",
  "{} history could not be read: {}": "povijest preglednika {} nije bilo moguće pročitati: {}",
- "{}: the history file's place in the collection is not usable": "{}: mjesto datoteke povijesti u prikupljanju nije upotrebljivo"
+ "{}: the history file's place in the collection is not usable": "{}: mjesto datoteke povijesti u prikupljanju nije upotrebljivo",
+ "Scripts in /system/etc/init.d run with full system rights every time the phone starts. Custom Android systems use them; on an ordinary phone there are none. Check you know who put each one there.": "Skripte u /system/etc/init.d pokreću se s punim pravima sustava svaki put kad se telefon uključi. Prilagođeni Android sustavi ih koriste; na običnom telefonu ih nema. Provjerite znate li tko je ondje stavio svaku od njih.",
+ "a startup script on the phone names it": "početna skripta na telefonu navodi ga",
+ "a startup script on the phone names this spyware path": "početna skripta na telefonu navodi ovu putanju špijunskog softvera",
+ "an init.d script is larger than this check reads; the rest of it was not searched: {}": "skripta init.d veća je od onoga što ova provjera čita; ostatak nije pretražen: {}",
+ "init.d script ": "skripta init.d ",
+ "startup scripts in /system/etc/init.d: ": "početne skripte u /system/etc/init.d: ",
+ "{} init.d script(s) were not read": "{} skripti init.d nije pročitano"
 }

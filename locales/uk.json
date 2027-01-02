@@ -4398,5 +4398,12 @@
  "the history has no table of visited addresses": "в історії немає таблиці відвіданих адрес",
  "the list of collected browser histories is not in a supported form": "список зібраних історій браузерів має непідтримуваний формат",
  "{} history could not be read: {}": "історію {} не вдалося прочитати: {}",
- "{}: the history file's place in the collection is not usable": "{}: розташування файлу історії у зборі непридатне для використання"
+ "{}: the history file's place in the collection is not usable": "{}: розташування файлу історії у зборі непридатне для використання",
+ "Scripts in /system/etc/init.d run with full system rights every time the phone starts. Custom Android systems use them; on an ordinary phone there are none. Check you know who put each one there.": "Скрипти в /system/etc/init.d запускаються з повними системними правами щоразу, коли вмикається телефон. Їх використовують кастомні прошивки Android; на звичайному телефоні їх немає. Перевірте, чи ви знаєте, хто поклав туди кожен із них.",
+ "a startup script on the phone names it": "скрипт автозапуску на телефоні називає його",
+ "a startup script on the phone names this spyware path": "скрипт автозапуску на телефоні називає цей шлях шпигунського ПЗ",
+ "an init.d script is larger than this check reads; the rest of it was not searched: {}": "скрипт init.d більший, ніж читає ця перевірка; решту не перевірено: {}",
+ "init.d script ": "скрипт init.d ",
+ "startup scripts in /system/etc/init.d: ": "скрипти автозапуску в /system/etc/init.d: ",
+ "{} init.d script(s) were not read": "Не прочитано скриптів init.d: {}"
 }

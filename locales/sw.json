@@ -4398,5 +4398,12 @@
  "the history has no table of visited addresses": "historia haina jedwali la anwani zilizotembelewa",
  "the list of collected browser histories is not in a supported form": "orodha ya historia za kivinjari zilizokusanywa haiko katika muundo unaotumika",
  "{} history could not be read: {}": "historia ya {} haikuweza kusomwa: {}",
- "{}: the history file's place in the collection is not usable": "{}: mahali pa faili ya historia katika mkusanyiko hapawezi kutumika"
+ "{}: the history file's place in the collection is not usable": "{}: mahali pa faili ya historia katika mkusanyiko hapawezi kutumika",
+ "Scripts in /system/etc/init.d run with full system rights every time the phone starts. Custom Android systems use them; on an ordinary phone there are none. Check you know who put each one there.": "Skripti zilizo katika /system/etc/init.d huendeshwa kwa haki kamili za mfumo kila wakati simu inapowashwa. Mifumo ya Android iliyobinafsishwa huzitumia; kwenye simu ya kawaida hakuna hata moja. Hakikisha unajua ni nani aliyeweka kila moja hapo.",
+ "a startup script on the phone names it": "skripti ya kuanza kwenye simu inalitaja",
+ "a startup script on the phone names this spyware path": "skripti ya kuanza kwenye simu inaitaja njia hii ya programu za kijasusi",
+ "an init.d script is larger than this check reads; the rest of it was not searched: {}": "skripti ya init.d ni kubwa kuliko kiasi ambacho ukaguzi huu unasoma; sehemu iliyobaki haikutafutwa: {}",
+ "init.d script ": "skripti ya init.d ",
+ "startup scripts in /system/etc/init.d: ": "skripti za kuanza katika /system/etc/init.d: ",
+ "{} init.d script(s) were not read": "Skripti {} za init.d hazikusomwa"
 }

@@ -4398,5 +4398,12 @@
  "the history has no table of visited addresses": "walang talahanayan ng mga binisitang address ang kasaysayan",
  "the list of collected browser histories is not in a supported form": "ang listahan ng mga nakolektang kasaysayan ng browser ay wala sa suportadong anyo",
  "{} history could not be read: {}": "hindi mabasa ang kasaysayan ng {}: {}",
- "{}: the history file's place in the collection is not usable": "{}: hindi magagamit ang lokasyon ng file ng kasaysayan sa koleksyon"
+ "{}: the history file's place in the collection is not usable": "{}: hindi magagamit ang lokasyon ng file ng kasaysayan sa koleksyon",
+ "Scripts in /system/etc/init.d run with full system rights every time the phone starts. Custom Android systems use them; on an ordinary phone there are none. Check you know who put each one there.": "Tumatakbo ang mga script sa /system/etc/init.d nang may buong karapatan ng system tuwing magsisimula ang telepono. Ginagamit ang mga ito ng mga custom na Android system; sa ordinaryong telepono ay wala ni isa. Tiyakin na alam mo kung sino ang naglagay ng bawat isa roon.",
+ "a startup script on the phone names it": "pinangalanan ito ng isang startup script sa telepono",
+ "a startup script on the phone names this spyware path": "pinangalanan ng isang startup script sa telepono ang path ng spyware na ito",
+ "an init.d script is larger than this check reads; the rest of it was not searched: {}": "mas malaki ang isang init.d script kaysa sa binabasa ng pagsusuring ito; hindi na hinanap ang natitira rito: {}",
+ "init.d script ": "init.d script ",
+ "startup scripts in /system/etc/init.d: ": "mga startup script sa /system/etc/init.d: ",
+ "{} init.d script(s) were not read": "{} init.d script ang hindi nabasa"
 }

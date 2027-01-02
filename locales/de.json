@@ -4398,5 +4398,12 @@
  "the history has no table of visited addresses": "der Verlauf hat keine Tabelle der besuchten Adressen",
  "the list of collected browser histories is not in a supported form": "die Liste der erfassten Browserverläufe liegt nicht in einer unterstützten Form vor",
  "{} history could not be read: {}": "Verlauf von {} konnte nicht gelesen werden: {}",
- "{}: the history file's place in the collection is not usable": "{}: der Ort der Verlaufsdatei in der Erfassung ist nicht verwendbar"
+ "{}: the history file's place in the collection is not usable": "{}: der Ort der Verlaufsdatei in der Erfassung ist nicht verwendbar",
+ "Scripts in /system/etc/init.d run with full system rights every time the phone starts. Custom Android systems use them; on an ordinary phone there are none. Check you know who put each one there.": "Skripte in /system/etc/init.d laufen bei jedem Start des Telefons mit vollen Systemrechten. Angepasste Android-Systeme nutzen sie; auf einem gewöhnlichen Telefon gibt es keine. Prüfen Sie, ob Sie wissen, wer jedes einzelne dort abgelegt hat.",
+ "a startup script on the phone names it": "ein Startskript auf dem Telefon nennt ihn",
+ "a startup script on the phone names this spyware path": "ein Startskript auf dem Telefon nennt diesen Spähsoftware-Pfad",
+ "an init.d script is larger than this check reads; the rest of it was not searched: {}": "ein init.d-Skript ist größer, als diese Prüfung liest; der Rest davon wurde nicht durchsucht: {}",
+ "init.d script ": "init.d-Skript ",
+ "startup scripts in /system/etc/init.d: ": "Startskripte in /system/etc/init.d: ",
+ "{} init.d script(s) were not read": "{} init.d-Skripte wurden nicht gelesen"
 }

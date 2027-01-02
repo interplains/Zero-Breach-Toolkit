@@ -4398,5 +4398,12 @@
  "the history has no table of visited addresses": "기록에 방문한 주소 테이블이 없습니다",
  "the list of collected browser histories is not in a supported form": "수집된 브라우저 기록 목록이 지원되는 형식이 아닙니다",
  "{} history could not be read: {}": "{} 기록을 읽을 수 없습니다: {}",
- "{}: the history file's place in the collection is not usable": "{}: 수집 내 기록 파일의 위치를 사용할 수 없습니다"
+ "{}: the history file's place in the collection is not usable": "{}: 수집 내 기록 파일의 위치를 사용할 수 없습니다",
+ "Scripts in /system/etc/init.d run with full system rights every time the phone starts. Custom Android systems use them; on an ordinary phone there are none. Check you know who put each one there.": "/system/etc/init.d의 스크립트는 휴대폰이 시작될 때마다 전체 시스템 권한으로 실행됩니다. 사용자 지정 Android 시스템은 이를 사용하지만, 일반 휴대폰에는 하나도 없습니다. 각 스크립트를 누가 넣었는지 알고 있는지 확인하세요.",
+ "a startup script on the phone names it": "휴대폰의 시작 스크립트에 해당 이름이 나타납니다",
+ "a startup script on the phone names this spyware path": "휴대폰의 시작 스크립트에 이 스파이웨어 경로가 나타납니다",
+ "an init.d script is larger than this check reads; the rest of it was not searched: {}": "init.d 스크립트가 이 검사에서 읽는 크기보다 커서 나머지는 검색되지 않음: {}",
+ "init.d script ": "init.d 스크립트 ",
+ "startup scripts in /system/etc/init.d: ": "/system/etc/init.d의 시작 스크립트: ",
+ "{} init.d script(s) were not read": "init.d 스크립트 {}개를 읽지 못했습니다"
 }

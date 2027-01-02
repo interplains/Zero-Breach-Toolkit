@@ -4398,5 +4398,12 @@
  "the history has no table of visited addresses": "το ιστορικό δεν έχει πίνακα με τις διευθύνσεις που επισκεφθήκατε",
  "the list of collected browser histories is not in a supported form": "η λίστα των ιστορικών προγράμματος περιήγησης που συλλέχθηκαν δεν είναι σε υποστηριζόμενη μορφή",
  "{} history could not be read: {}": "δεν ήταν δυνατή η ανάγνωση του ιστορικού του {}: {}",
- "{}: the history file's place in the collection is not usable": "{}: η θέση του αρχείου ιστορικού στη συλλογή δεν είναι χρησιμοποιήσιμη"
+ "{}: the history file's place in the collection is not usable": "{}: η θέση του αρχείου ιστορικού στη συλλογή δεν είναι χρησιμοποιήσιμη",
+ "Scripts in /system/etc/init.d run with full system rights every time the phone starts. Custom Android systems use them; on an ordinary phone there are none. Check you know who put each one there.": "Τα σενάρια στο /system/etc/init.d εκτελούνται με πλήρη δικαιώματα συστήματος κάθε φορά που ξεκινά το τηλέφωνο. Τα χρησιμοποιούν προσαρμοσμένα συστήματα Android· σε ένα συνηθισμένο τηλέφωνο δεν υπάρχει κανένα. Ελέγξτε ότι γνωρίζετε ποιος έβαλε εκεί το καθένα.",
+ "a startup script on the phone names it": "ένα σενάριο εκκίνησης στο τηλέφωνο το κατονομάζει",
+ "a startup script on the phone names this spyware path": "ένα σενάριο εκκίνησης στο τηλέφωνο ονομάζει αυτή τη διαδρομή κατασκοπευτικού λογισμικού",
+ "an init.d script is larger than this check reads; the rest of it was not searched: {}": "ένα σενάριο init.d είναι μεγαλύτερο από όσο διαβάζει αυτός ο έλεγχος· το υπόλοιπο δεν ελέγχθηκε: {}",
+ "init.d script ": "σενάριο init.d ",
+ "startup scripts in /system/etc/init.d: ": "σενάρια εκκίνησης στο /system/etc/init.d: ",
+ "{} init.d script(s) were not read": "{} σενάριο(-α) init.d δεν διαβάστηκαν"
 }

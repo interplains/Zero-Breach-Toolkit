@@ -4398,5 +4398,12 @@
  "the history has no table of visited addresses": "履歴に訪問したアドレスのテーブルがありません",
  "the list of collected browser histories is not in a supported form": "収集されたブラウザ履歴の一覧が対応していない形式です",
  "{} history could not be read: {}": "{} の履歴を読み取れませんでした: {}",
- "{}: the history file's place in the collection is not usable": "{}: 収集内での履歴ファイルの場所が使用できません"
+ "{}: the history file's place in the collection is not usable": "{}: 収集内での履歴ファイルの場所が使用できません",
+ "Scripts in /system/etc/init.d run with full system rights every time the phone starts. Custom Android systems use them; on an ordinary phone there are none. Check you know who put each one there.": "/system/etc/init.d にあるスクリプトは、端末が起動するたびにシステムの完全な権限で実行されます。カスタムの Android システムはこれを使いますが、通常の端末には一つもありません。それぞれを誰が置いたのか把握しているか確認してください。",
+ "a startup script on the phone names it": "端末の起動スクリプトにこの名前が記載されています",
+ "a startup script on the phone names this spyware path": "端末の起動スクリプトにこのスパイウェアのパスが記載されています",
+ "an init.d script is larger than this check reads; the rest of it was not searched: {}": "init.d スクリプトがこのチェックで読み取る大きさを超えています。残りの部分は検索されていません: {}",
+ "init.d script ": "init.d スクリプト ",
+ "startup scripts in /system/etc/init.d: ": "/system/etc/init.d の起動スクリプト: ",
+ "{} init.d script(s) were not read": "{} 件の init.d スクリプトは読み取られませんでした"
 }

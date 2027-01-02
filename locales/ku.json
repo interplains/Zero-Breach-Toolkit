@@ -4398,5 +4398,12 @@
  "the history has no table of visited addresses": "di dîrokê de tabloyek navnîşanên serdankirî tune",
  "the list of collected browser histories is not in a supported form": "lîsteya dîrokên gerokê yên berhevkirî ne di formeke piştgirîkirî de ye",
  "{} history could not be read: {}": "dîroka {} nehat xwendin: {}",
- "{}: the history file's place in the collection is not usable": "{}: cihê pela dîrokê di berhevokê de nayê bikaranîn"
+ "{}: the history file's place in the collection is not usable": "{}: cihê pela dîrokê di berhevokê de nayê bikaranîn",
+ "Scripts in /system/etc/init.d run with full system rights every time the phone starts. Custom Android systems use them; on an ordinary phone there are none. Check you know who put each one there.": "Skrîptên di /system/etc/init.d de her carê ku telefon dest pê dike bi mafên tam ên pergalê dixebitin. Pergalên Androidê yên taybet wan bikar tînin; li ser telefoneke asayî yek jî tune ye. Kontrol bike ku tu dizanî kê her yek ji wan li wir daniye.",
+ "a startup script on the phone names it": "skrîpteke destpêkê ya li ser telefonê navê wê dide",
+ "a startup script on the phone names this spyware path": "skrîpteke destpêkê ya li ser telefonê navê vê rêça nermalava sîxuriyê dide",
+ "an init.d script is larger than this check reads; the rest of it was not searched: {}": "skrîpteke init.d ji tiştê ku ev kontrol dixwîne mezintir e; beşa mayî ya wê nehat lêgerîn: {}",
+ "init.d script ": "skrîpta init.d ",
+ "startup scripts in /system/etc/init.d: ": "skrîptên destpêkê di /system/etc/init.d de: ",
+ "{} init.d script(s) were not read": "{} skrîpt(ên) init.d nehatin xwendin"
 }

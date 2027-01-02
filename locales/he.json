@@ -4398,5 +4398,12 @@
  "the history has no table of visited addresses": "בהיסטוריה אין טבלה של הכתובות שבהן ביקרו",
  "the list of collected browser histories is not in a supported form": "רשימת היסטוריות הדפדפן שנאספו אינה בפורמט נתמך",
  "{} history could not be read: {}": "לא ניתן היה לקרוא את ההיסטוריה של {}: {}",
- "{}: the history file's place in the collection is not usable": "{}: המיקום של קובץ ההיסטוריה באיסוף אינו שמיש"
+ "{}: the history file's place in the collection is not usable": "{}: המיקום של קובץ ההיסטוריה באיסוף אינו שמיש",
+ "Scripts in /system/etc/init.d run with full system rights every time the phone starts. Custom Android systems use them; on an ordinary phone there are none. Check you know who put each one there.": "סקריפטים ב-/system/etc/init.d רצים עם הרשאות מערכת מלאות בכל פעם שהטלפון מופעל. מערכות Android מותאמות אישית משתמשות בהם; בטלפון רגיל אין כאלה בכלל. בדקו שאתם יודעים מי שם כל אחד מהם.",
+ "a startup script on the phone names it": "סקריפט אתחול בטלפון מציין אותו",
+ "a startup script on the phone names this spyware path": "סקריפט אתחול בטלפון מציין את נתיב תוכנת הריגול הזה",
+ "an init.d script is larger than this check reads; the rest of it was not searched: {}": "סקריפט init.d גדול ממה שבדיקה זו קוראת; יתרתו לא נסרקה: {}",
+ "init.d script ": "סקריפט init.d ",
+ "startup scripts in /system/etc/init.d: ": "סקריפטי אתחול ב-/system/etc/init.d: ",
+ "{} init.d script(s) were not read": "{} סקריפטי init.d לא נקראו"
 }

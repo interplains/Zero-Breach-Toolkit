@@ -4398,5 +4398,12 @@
  "the history has no table of visited addresses": "historiken har ingen tabell över besökta adresser",
  "the list of collected browser histories is not in a supported form": "listan över insamlade webbläsarhistoriker är inte i en form som stöds",
  "{} history could not be read: {}": "historiken för {} kunde inte läsas: {}",
- "{}: the history file's place in the collection is not usable": "{}: historikfilens plats i insamlingen kan inte användas"
+ "{}: the history file's place in the collection is not usable": "{}: historikfilens plats i insamlingen kan inte användas",
+ "Scripts in /system/etc/init.d run with full system rights every time the phone starts. Custom Android systems use them; on an ordinary phone there are none. Check you know who put each one there.": "Skript i /system/etc/init.d körs med fulla systemrättigheter varje gång telefonen startar. Anpassade Android-system använder dem; på en vanlig telefon finns det inga. Kontrollera att du vet vem som lade dit vart och ett av dem.",
+ "a startup script on the phone names it": "ett startskript på telefonen namnger den",
+ "a startup script on the phone names this spyware path": "ett startskript på telefonen namnger den här sökvägen för spionprogram",
+ "an init.d script is larger than this check reads; the rest of it was not searched: {}": "ett init.d-skript är större än vad den här kontrollen läser; resten av det genomsöktes inte: {}",
+ "init.d script ": "init.d-skript ",
+ "startup scripts in /system/etc/init.d: ": "startskript i /system/etc/init.d: ",
+ "{} init.d script(s) were not read": "{} init.d-skript lästes inte"
 }

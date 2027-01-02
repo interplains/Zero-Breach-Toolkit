@@ -4397,5 +4397,12 @@
  "the history has no table of visited addresses": "வரலாற்றில் பார்வையிட்ட முகவரிகளின் அட்டவணை இல்லை",
  "the list of collected browser histories is not in a supported form": "சேகரிக்கப்பட்ட உலாவி வரலாறுகளின் பட்டியல் ஆதரிக்கப்படும் வடிவத்தில் இல்லை",
  "{} history could not be read: {}": "{} வரலாற்றைப் படிக்க முடியவில்லை: {}",
- "{}: the history file's place in the collection is not usable": "{}: சேகரிப்பில் வரலாற்றுக் கோப்பின் இடம் பயன்படுத்த முடியாதது"
+ "{}: the history file's place in the collection is not usable": "{}: சேகரிப்பில் வரலாற்றுக் கோப்பின் இடம் பயன்படுத்த முடியாதது",
+ "Scripts in /system/etc/init.d run with full system rights every time the phone starts. Custom Android systems use them; on an ordinary phone there are none. Check you know who put each one there.": "/system/etc/init.d-இல் உள்ள ஸ்கிரிப்ட்கள் மொபைல் ஒவ்வொரு முறை தொடங்கும்போதும் முழு கணினி உரிமைகளுடன் இயங்குகின்றன. தனிப்பயன் Android அமைப்புகள் இவற்றைப் பயன்படுத்துகின்றன; சாதாரண மொபைலில் இவை எதுவும் இருக்காது. ஒவ்வொன்றையும் அங்கே யார் வைத்தார்கள் என்பது உங்களுக்குத் தெரியுமா எனச் சரிபார்க்கவும்.",
+ "a startup script on the phone names it": "தொலைபேசியில் உள்ள ஒரு தொடக்க ஸ்கிரிப்ட் அதைப் பெயரிடுகிறது",
+ "a startup script on the phone names this spyware path": "தொலைபேசியில் உள்ள ஒரு தொடக்க ஸ்கிரிப்ட் இந்த உளவு மென்பொருள் பாதையைப் பெயரிடுகிறது",
+ "an init.d script is larger than this check reads; the rest of it was not searched: {}": "ஒரு init.d ஸ்கிரிப்ட் இந்தச் சரிபார்ப்பு படிக்கும் அளவை விடப் பெரியது; அதன் மீதமுள்ள பகுதி தேடப்படவில்லை: {}",
+ "init.d script ": "init.d ஸ்கிரிப்ட் ",
+ "startup scripts in /system/etc/init.d: ": "/system/etc/init.d-இல் உள்ள தொடக்க ஸ்கிரிப்ட்கள்: ",
+ "{} init.d script(s) were not read": "{} init.d ஸ்கிரிப்ட்(கள்) படிக்கப்படவில்லை"
 }

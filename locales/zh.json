@@ -4398,5 +4398,12 @@
  "the history has no table of visited addresses": "该历史记录中没有已访问地址的表",
  "the list of collected browser histories is not in a supported form": "已收集的浏览器历史记录列表的格式不受支持",
  "{} history could not be read: {}": "无法读取 {} 历史记录：{}",
- "{}: the history file's place in the collection is not usable": "{}：历史记录文件在收集中的位置无法使用"
+ "{}: the history file's place in the collection is not usable": "{}：历史记录文件在收集中的位置无法使用",
+ "Scripts in /system/etc/init.d run with full system rights every time the phone starts. Custom Android systems use them; on an ordinary phone there are none. Check you know who put each one there.": "/system/etc/init.d 中的脚本在每次手机启动时都以完整的系统权限运行。定制的 Android 系统会使用它们；普通手机上一个都没有。请确认你知道每一个是谁放在那里的。",
+ "a startup script on the phone names it": "手机上的一个启动脚本提到了它",
+ "a startup script on the phone names this spyware path": "手机上的一个启动脚本提到了此间谍软件路径",
+ "an init.d script is larger than this check reads; the rest of it was not searched: {}": "一个 init.d 脚本超出了此检查读取的大小；其余部分未搜索：{}",
+ "init.d script ": "init.d 脚本 ",
+ "startup scripts in /system/etc/init.d: ": "/system/etc/init.d 中的启动脚本：",
+ "{} init.d script(s) were not read": "{} 个 init.d 脚本未被读取"
 }
