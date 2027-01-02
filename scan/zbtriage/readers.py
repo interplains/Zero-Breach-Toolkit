@@ -299,6 +299,8 @@ READER_SPECS = (
                                 "device admins",
             "android:files": "collected file paths and fingerprints",
             "android:file-hashes": "file fingerprints recorded in the collection",
+            "android:collection-integrity": "the collection's own files against the fingerprints AndroidQF "
+                                            "recorded when it made the collection (hashes.csv)",
             "android:root": "collected root-tool records",
             "android:device-logs": "spyware domains, IPs, app ids and paths in the system "
                                    "services' state (dumpsys) and logcat",

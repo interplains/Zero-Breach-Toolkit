@@ -243,6 +243,84 @@ def _an_local_file(path):
     return path
 
 
+_AN_HASHLIST_ROWS = 200000
+_AN_HASHLIST_SECONDS = 600
+
+
+def _an_integrity(r, folder):
+    """Compare the collection with the fingerprints AndroidQF recorded while making it (hashes.csv: one
+    "name,sha256" row per file, no header). A file that differs was changed or damaged afterwards, so what was read
+    from it is not the phone's own record: reported as not fully checked, never as clean. Older collections have no
+    list, and then nothing is said."""
+    import csv
+    import hashlib
+    import time
+    path = os.path.join(folder, "hashes.csv")
+    if not os.path.lexists(path):
+        return
+    check = "android:collection-integrity"
+    try:
+        text = _an_read(path, 64 * 1024 * 1024).decode("utf-8", "strict")
+        rows = list(csv.reader(io.StringIO(text)))
+    except (OSError, ValueError, csv.Error) as exc:
+        r.could_not_run(check, "the collection's own list of file fingerprints (hashes.csv) could not be read: "
+                        "{}".format(_an_why(exc)))
+        return
+    root = os.path.abspath(folder)
+    deadline = time.monotonic() + _AN_HASHLIST_SECONDS
+    matched, changed, missing, odd = 0, [], [], 0
+    for row in rows[:_AN_HASHLIST_ROWS]:
+        if not row:
+            continue
+        name, digest = (row + ["", ""])[:2]
+        digest = digest.strip().lower()
+        rel = name.replace("\\", "/").lstrip()
+        # Names come from the collection itself: only plain relative paths inside the folder are followed (no
+        # drive letters or streams - "C:" would change drive on Windows - and no "..").
+        if (len(row) != 2 or not re.fullmatch(r"[0-9a-f]{64}", digest) or not rel or rel.startswith("/")
+                or ":" in rel or any(part in ("", ".", "..") for part in rel.split("/"))):
+            odd += 1
+            continue
+        target = os.path.abspath(os.path.join(root, *rel.split("/")))
+        if os.path.commonpath([root, target]) != root:
+            odd += 1
+            continue
+        if time.monotonic() > deadline:
+            r.could_not_run(check, "time limit reached; the remaining files were not compared with their "
+                            "recorded fingerprints")
+            break
+        try:
+            sha = hashlib.sha256()
+            with _an_open(target, "rb") as fh:
+                for block in iter(lambda: fh.read(1024 * 1024), b""):
+                    sha.update(block)
+        except FileNotFoundError:
+            missing.append(rel)
+            continue
+        except OSError:
+            odd += 1
+            continue
+        if sha.hexdigest() == digest:
+            matched += 1
+        else:
+            changed.append(rel)
+    if len(rows) > _AN_HASHLIST_ROWS:
+        r.could_not_run(check, "the fingerprint list is longer than this check reads; later files were not compared")
+    if changed:
+        r.could_not_run(check, "{} file(s) differ from the fingerprints AndroidQF recorded when it made the "
+                        "collection, so they were changed or damaged afterwards: {}".format(
+                            len(changed), sanitize_untrusted(", ".join(changed[:10]))[:400]))
+    if missing:
+        r.could_not_run(check, "{} file(s) AndroidQF listed are missing from the collection: {}".format(
+            len(missing), sanitize_untrusted(", ".join(missing[:10]))[:400]))
+    if odd:
+        r.could_not_run(check, "{} entry(ies) of the fingerprint list could not be compared".format(odd))
+    if matched and not changed and not missing:
+        r.note("android: all {} files AndroidQF listed still match the fingerprints it recorded".format(matched))
+    if matched or changed:
+        r.ran(check)
+
+
 def _an_open(path, mode="r", **kwargs):
     return open(_an_local_file(path), mode, **kwargs)
 
@@ -1528,6 +1606,7 @@ def _an_run_folder(ctx, folder) -> ModuleResult:
     except (OSError, ValueError, RecursionError):
         started = ""
     r.submetrics["collected"] = 1
+    _an_integrity(r, folder)
     if started:
         r.note("android: collection made {}".format(str(started)[:19]))
 

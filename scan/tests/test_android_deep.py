@@ -450,3 +450,44 @@ class TestVendorAppListsAreNotTraces(unittest.TestCase):
             lines = fh.read().split("\n")
         number = int(hit.location.rsplit("line ", 1)[1])
         self.assertIn(SPY, lines[number - 1])
+
+
+class TestCollectionIntegrity(unittest.TestCase):
+    """AndroidQF's hashes.csv: "name,sha256" per file, written while the collection was made."""
+
+    def _hashes(self, folder, rows):
+        with open(os.path.join(folder, "hashes.csv"), "w", encoding="utf-8", newline="") as fh:
+            fh.write("".join("{},{}\r\n".format(n, h) for n, h in rows))
+
+    def _sha(self, folder, name):
+        import hashlib
+        with open(os.path.join(folder, *name.split("/")), "rb") as fh:
+            return hashlib.sha256(fh.read()).hexdigest()
+
+    def _gaps(self, r):
+        return [c.reason for c in r.checks if c.name == "android:collection-integrity" and not c.ran]
+
+    def test_matching_collection_is_confirmed(self):
+        d = collection(spy=True)
+        self._hashes(d, [("packages.json", self._sha(d, "packages.json"))])
+        r = check(d)
+        self.assertEqual(self._gaps(r), [])
+        self.assertTrue(any("still match the fingerprints" in n for n in r.notes))
+        self.assertTrue(any(c.ran for c in r.checks if c.name == "android:collection-integrity"))
+
+    def test_changed_and_missing_files_are_named_and_findings_stay(self):
+        d = collection(spy=True)
+        good = self._sha(d, "packages.json")
+        self._hashes(d, [("packages.json", "0" * 64), ("logs/gone.txt", good), ("../outside", good),
+                         ("C:/abs", good)])
+        r = check(d)
+        gaps = " | ".join(self._gaps(r))
+        self.assertIn("1 file(s) differ from the fingerprints AndroidQF recorded", gaps)
+        self.assertIn("packages.json", gaps)
+        self.assertIn("missing from the collection: logs/gone.txt", gaps)
+        self.assertIn("2 entry(ies) of the fingerprint list could not be compared", gaps)
+        self.assertIn("com.spy.app", [h.indicator for h in r.hits])   # what was found is still reported
+
+    def test_no_list_says_nothing(self):
+        r = check(collection(spy=False))
+        self.assertFalse([c for c in r.checks if c.name == "android:collection-integrity"])
