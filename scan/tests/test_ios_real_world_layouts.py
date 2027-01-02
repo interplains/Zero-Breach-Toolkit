@@ -79,6 +79,17 @@ def test_encrypted_live_database_with_a_different_recorded_size(tmp_path, reader
     assert "ios:processes" not in gaps(result)
 
 
+def test_data_usage_row_without_a_process_name_still_checks_its_app(tmp_path, reader):
+    raw, _ = db_bytes(tmp_path, "CREATE TABLE ZPROCESS(ZPROCNAME, ZBUNDLENAME)",
+                      [("INSERT INTO ZPROCESS VALUES(NULL, ?)", (APP,)),
+                       ("INSERT INTO ZPROCESS VALUES('ordinaryd', NULL)", ())])
+    root = tmp_path / "backup"
+    backup(root, [("WirelessDomain", "Library/Databases/DataUsage.sqlite", raw)])
+    result = reader(ctx(root))
+    assert [h.indicator for h in result.hits if h.indicator == APP] == [APP]
+    assert "ios:processes" not in gaps(result)
+
+
 def test_system_message_without_any_content_is_not_a_gap(tmp_path, reader):
     raw, _ = db_bytes(tmp_path, "CREATE TABLE message(text,date,is_from_me,attributedBody,item_type)",
                       [("INSERT INTO message VALUES(NULL,0,0,NULL,4)", ()),

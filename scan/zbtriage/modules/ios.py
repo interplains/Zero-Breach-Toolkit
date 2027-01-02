@@ -465,7 +465,9 @@ def run(ctx) -> ModuleResult:
                                 if row[3] is None or row[3]:
                                     gap(check, "a message has no plain text; encoded or unsupported message content was not searched")
                                 continue
-                        if not text:
+                        # A data-usage row with no process name can still name its app: the bundle id is checked.
+                        bundle_only = check == "ios:processes" and isinstance(row[1], str) and bool(row[1])
+                        if not text and not bundle_only:
                             r.skipped += 1
                             gap(check, "a record has no supported text and was not searched")
                             continue
