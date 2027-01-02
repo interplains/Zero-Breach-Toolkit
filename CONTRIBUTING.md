@@ -98,6 +98,13 @@ These are enforced by tests. A change that breaks one fails the suite.
 - **Read-only default scanning, no administrator, no telemetry, Python 3.8+.** Pattern and
   encrypted-backup support have separate optional dependencies.
 
+## How pull requests land
+
+`main` accepts only signed commits, so a pull request cannot be merged as it is. When a
+change is accepted, it is applied as a signed commit by the project, with you named as the
+author of the change in the commit message and in the changelog, and the pull request is
+closed with a link to that commit. Your pull request is still the way to propose a change.
+
 ## Style
 
 Match the surrounding code. Comments explain why, not what. Keep report text plain: a
