@@ -4375,5 +4375,14 @@
  "{} Win+R history entry(ies) are not stored as text and were not read": "{} Win+R வரலாறு உள்ளீடு(கள்) உரையாகச் சேமிக்கப்படவில்லை, அவை படிக்கப்படவில்லை",
  "{} download record(s) hold a web address that cannot be read, so where those files came from was not checked": "{} பதிவிறக்கப் பதிவு(கள்) படிக்க முடியாத இணைய முகவரியைக் கொண்டுள்ளன, எனவே அந்தக் கோப்புகள் எங்கிருந்து வந்தன என்பது சரிபார்க்கப்படவில்லை",
  "{} is kept at {}, which was not read ({})": "{} {} இல் வைக்கப்பட்டுள்ளது, அது படிக்கப்படவில்லை ({})",
- "{} script(s) were logged in numbered parts and not all of those parts are still in the log, so those scripts were checked incomplete": "{} ஸ்கிரிப்ட்(கள்) எண்ணிடப்பட்ட பகுதிகளாகப் பதிவு செய்யப்பட்டன, அந்தப் பகுதிகள் அனைத்தும் இப்போது பதிவில் இல்லை, எனவே அந்த ஸ்கிரிப்ட்கள் முழுமையற்ற நிலையில் சரிபார்க்கப்பட்டன"
+ "{} script(s) were logged in numbered parts and not all of those parts are still in the log, so those scripts were checked incomplete": "{} ஸ்கிரிப்ட்(கள்) எண்ணிடப்பட்ட பகுதிகளாகப் பதிவு செய்யப்பட்டன, அந்தப் பகுதிகள் அனைத்தும் இப்போது பதிவில் இல்லை, எனவே அந்த ஸ்கிரிப்ட்கள் முழுமையற்ற நிலையில் சரிபார்க்கப்பட்டன",
+ "a crashed process was started with it in its command line: ": "செயலிழந்த ஒரு செயல்முறை அதன் கட்டளை வரியில் இந்த முகவரியுடன் தொடங்கப்பட்டது: ",
+ "the phone's record of {} timed out while it was being collected, so it may be incomplete": "{} பற்றிய தொலைபேசியின் பதிவைச் சேகரிக்கும்போது நேரம் முடிந்தது, எனவே அது முழுமையற்றதாக இருக்கலாம்",
+ "android: all {} files AndroidQF listed still match the fingerprints it recorded": "android: AndroidQF பட்டியலிட்ட அனைத்து {} கோப்புகளும் அது பதிவு செய்த கைரேகைகளுடன் இன்னும் பொருந்துகின்றன",
+ "the collection's own list of file fingerprints (hashes.csv) could not be read: {}": "சேகரிப்பின் சொந்த கோப்புக் கைரேகைப் பட்டியலை (hashes.csv) படிக்க முடியவில்லை: {}",
+ "the fingerprint list is longer than this check reads; later files were not compared": "இந்தச் சரிபார்ப்பு படிக்கும் அளவை விட கைரேகைப் பட்டியல் நீளமானது; பிந்தைய கோப்புகள் ஒப்பிடப்படவில்லை",
+ "time limit reached; the remaining files were not compared with their recorded fingerprints": "நேர வரம்பு எட்டப்பட்டது; மீதமுள்ள கோப்புகள் அவற்றின் பதிவு செய்யப்பட்ட கைரேகைகளுடன் ஒப்பிடப்படவில்லை",
+ "{} entry(ies) of the fingerprint list could not be compared": "கைரேகைப் பட்டியலின் {} உள்ளீடு(களை) ஒப்பிட முடியவில்லை",
+ "{} file(s) AndroidQF listed are missing from the collection: {}": "AndroidQF பட்டியலிட்ட {} கோப்பு(கள்) சேகரிப்பில் இல்லை: {}",
+ "{} file(s) differ from the fingerprints AndroidQF recorded when it made the collection, so they were changed or damaged afterwards: {}": "{} கோப்பு(கள்) சேகரிப்பை உருவாக்கியபோது AndroidQF பதிவு செய்த கைரேகைகளிலிருந்து வேறுபடுகின்றன, எனவே அவை பின்னர் மாற்றப்பட்டன அல்லது சேதமடைந்தன: {}"
 }

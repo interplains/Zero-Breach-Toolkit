@@ -4376,5 +4376,14 @@
  "{} Win+R history entry(ies) are not stored as text and were not read": "{} רשומות בהיסטוריית Win+R אינן שמורות כטקסט ולא נקראו",
  "{} download record(s) hold a web address that cannot be read, so where those files came from was not checked": "{} רשומות הורדה מכילות כתובת אינטרנט שאי אפשר לקרוא, ולכן לא נבדק מהיכן הגיעו הקבצים האלה",
  "{} is kept at {}, which was not read ({})": "{} שמור ב-{}, שלא נקרא ({})",
- "{} script(s) were logged in numbered parts and not all of those parts are still in the log, so those scripts were checked incomplete": "{} סקריפטים נרשמו ביומן בחלקים ממוספרים ולא כל החלקים האלה עדיין נמצאים ביומן, ולכן הסקריפטים האלה נבדקו באופן חלקי"
+ "{} script(s) were logged in numbered parts and not all of those parts are still in the log, so those scripts were checked incomplete": "{} סקריפטים נרשמו ביומן בחלקים ממוספרים ולא כל החלקים האלה עדיין נמצאים ביומן, ולכן הסקריפטים האלה נבדקו באופן חלקי",
+ "a crashed process was started with it in its command line: ": "תהליך שקרס הופעל עם הכתובת הזו בשורת הפקודה שלו: ",
+ "the phone's record of {} timed out while it was being collected, so it may be incomplete": "איסוף התיעוד של הטלפון עבור {} נעצר כי הזמן המוקצב עבר, ולכן ייתכן שהוא אינו שלם",
+ "android: all {} files AndroidQF listed still match the fingerprints it recorded": "android: כל {} הקבצים ש-AndroidQF רשם עדיין תואמים את טביעות האצבע שהוא תיעד",
+ "the collection's own list of file fingerprints (hashes.csv) could not be read: {}": "לא ניתן היה לקרוא את רשימת טביעות האצבע של הקבצים של האיסוף עצמו (hashes.csv): {}",
+ "the fingerprint list is longer than this check reads; later files were not compared": "רשימת טביעות האצבע ארוכה ממה שבדיקה זו קוראת; קבצים מאוחרים יותר לא הושוו",
+ "time limit reached; the remaining files were not compared with their recorded fingerprints": "הגעתי למגבלת הזמן; שאר הקבצים לא הושוו לטביעות האצבע שתועדו עבורם",
+ "{} entry(ies) of the fingerprint list could not be compared": "לא ניתן היה להשוות {} רשומות מרשימת טביעות האצבע",
+ "{} file(s) AndroidQF listed are missing from the collection: {}": "{} קובץ/קבצים ש-AndroidQF רשם חסרים באיסוף: {}",
+ "{} file(s) differ from the fingerprints AndroidQF recorded when it made the collection, so they were changed or damaged afterwards: {}": "{} קובץ/קבצים שונים מטביעות האצבע ש-AndroidQF תיעד בעת יצירת האיסוף, ולכן הם שונו או ניזוקו לאחר מכן: {}"
 }

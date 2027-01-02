@@ -4376,5 +4376,14 @@
  "{} Win+R history entry(ies) are not stored as text and were not read": "{}件のWin+R履歴エントリはテキストとして保存されていないため、読み取られませんでした",
  "{} download record(s) hold a web address that cannot be read, so where those files came from was not checked": "{}件のダウンロード記録に読み取れないWebアドレスが含まれているため、それらのファイルの入手元は確認されていません",
  "{} is kept at {}, which was not read ({})": "{}は{}に置かれていますが、そこは読み取られませんでした（{}）",
- "{} script(s) were logged in numbered parts and not all of those parts are still in the log, so those scripts were checked incomplete": "{}件のスクリプトは番号付きの部分に分けて記録されていましたが、その部分のすべてがログに残っていないため、それらのスクリプトは不完全な状態で検査されました"
+ "{} script(s) were logged in numbered parts and not all of those parts are still in the log, so those scripts were checked incomplete": "{}件のスクリプトは番号付きの部分に分けて記録されていましたが、その部分のすべてがログに残っていないため、それらのスクリプトは不完全な状態で検査されました",
+ "a crashed process was started with it in its command line: ": "クラッシュしたプロセスが、コマンドラインにこのアドレスを含めて起動されていました: ",
+ "the phone's record of {} timed out while it was being collected, so it may be incomplete": "端末の {} の記録は収集中にタイムアウトしたため、不完全な可能性があります",
+ "android: all {} files AndroidQF listed still match the fingerprints it recorded": "android: AndroidQF が一覧にした {} 件のファイルはすべて、記録されたフィンガープリントと今も一致しています",
+ "the collection's own list of file fingerprints (hashes.csv) could not be read: {}": "収集に含まれるファイルのフィンガープリント一覧（hashes.csv）を読み取れませんでした: {}",
+ "the fingerprint list is longer than this check reads; later files were not compared": "フィンガープリント一覧がこの検査で読み取る量より長いため、それ以降のファイルは比較されていません",
+ "time limit reached; the remaining files were not compared with their recorded fingerprints": "制限時間に達しました。残りのファイルは記録されたフィンガープリントと比較されていません",
+ "{} entry(ies) of the fingerprint list could not be compared": "フィンガープリント一覧の {} 件のエントリを比較できませんでした",
+ "{} file(s) AndroidQF listed are missing from the collection: {}": "AndroidQF が一覧にした {} 件のファイルが収集にありません: {}",
+ "{} file(s) differ from the fingerprints AndroidQF recorded when it made the collection, so they were changed or damaged afterwards: {}": "{} 件のファイルが、AndroidQF が収集時に記録したフィンガープリントと異なります。そのため、その後に変更または破損しています: {}"
 }

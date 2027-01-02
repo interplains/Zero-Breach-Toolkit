@@ -4376,5 +4376,14 @@
  "{} Win+R history entry(ies) are not stored as text and were not read": "{} unosa povijesti Win+R nije pohranjeno kao tekst i nije pročitano",
  "{} download record(s) hold a web address that cannot be read, so where those files came from was not checked": "{} zapisa o preuzimanju sadrži web-adresu koja se ne može pročitati, pa nije provjereno odakle te datoteke dolaze",
  "{} is kept at {}, which was not read ({})": "{} se čuva na lokaciji {}, koja nije pročitana ({})",
- "{} script(s) were logged in numbered parts and not all of those parts are still in the log, so those scripts were checked incomplete": "{} skripti zabilježeno je u numeriranim dijelovima i nisu svi ti dijelovi još u zapisniku, pa su te skripte provjerene nepotpuno"
+ "{} script(s) were logged in numbered parts and not all of those parts are still in the log, so those scripts were checked incomplete": "{} skripti zabilježeno je u numeriranim dijelovima i nisu svi ti dijelovi još u zapisniku, pa su te skripte provjerene nepotpuno",
+ "a crashed process was started with it in its command line: ": "proces koji se srušio bio je pokrenut s ovom adresom u svom naredbenom retku: ",
+ "the phone's record of {} timed out while it was being collected, so it may be incomplete": "prikupljanje zapisa telefona za {} prekinuto je jer je isteklo vrijeme, pa zapis možda nije potpun",
+ "android: all {} files AndroidQF listed still match the fingerprints it recorded": "android: svih {} datoteka koje je AndroidQF naveo i dalje odgovara otiscima koje je zabilježio",
+ "the collection's own list of file fingerprints (hashes.csv) could not be read: {}": "vlastiti popis otisaka datoteka u prikupljenim podacima (hashes.csv) nije bilo moguće pročitati: {}",
+ "the fingerprint list is longer than this check reads; later files were not compared": "popis otisaka dulji je od onoga što ova provjera čita; kasnije datoteke nisu uspoređene",
+ "time limit reached; the remaining files were not compared with their recorded fingerprints": "dosegnuto vremensko ograničenje; preostale datoteke nisu uspoređene sa svojim zabilježenim otiscima",
+ "{} entry(ies) of the fingerprint list could not be compared": "{} unosa s popisa otisaka nije bilo moguće usporediti",
+ "{} file(s) AndroidQF listed are missing from the collection: {}": "{} datoteka koje je AndroidQF naveo nedostaje u prikupljenim podacima: {}",
+ "{} file(s) differ from the fingerprints AndroidQF recorded when it made the collection, so they were changed or damaged afterwards: {}": "{} datoteka razlikuje se od otisaka koje je AndroidQF zabilježio pri prikupljanju, pa su naknadno promijenjene ili oštećene: {}"
 }

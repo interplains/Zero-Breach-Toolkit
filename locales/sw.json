@@ -4376,5 +4376,14 @@
  "{} Win+R history entry(ies) are not stored as text and were not read": "Viingizo {} vya historia ya Win+R havijahifadhiwa kama maandishi na havikusomwa",
  "{} download record(s) hold a web address that cannot be read, so where those files came from was not checked": "Rekodi {} za upakuaji zina anwani ya wavuti isiyoweza kusomwa, kwa hivyo mahali faili hizo zilitoka hakukuangaliwa",
  "{} is kept at {}, which was not read ({})": "{} imehifadhiwa katika {}, ambayo haikusomwa ({})",
- "{} script(s) were logged in numbered parts and not all of those parts are still in the log, so those scripts were checked incomplete": "Skripti {} zilirekodiwa kwa sehemu zenye namba na si sehemu zote hizo bado ziko kwenye kumbukumbu, kwa hivyo skripti hizo zilikaguliwa bila kukamilika"
+ "{} script(s) were logged in numbered parts and not all of those parts are still in the log, so those scripts were checked incomplete": "Skripti {} zilirekodiwa kwa sehemu zenye namba na si sehemu zote hizo bado ziko kwenye kumbukumbu, kwa hivyo skripti hizo zilikaguliwa bila kukamilika",
+ "a crashed process was started with it in its command line: ": "mchakato ulioanguka ulianzishwa ukiwa na anwani hii katika mstari wake wa amri: ",
+ "the phone's record of {} timed out while it was being collected, so it may be incomplete": "muda uliisha wakati rekodi ya simu ya {} ilipokuwa ikikusanywa, kwa hivyo huenda haijakamilika",
+ "android: all {} files AndroidQF listed still match the fingerprints it recorded": "android: faili zote {} ambazo AndroidQF iliorodhesha bado zinalingana na alama za vidole ilizorekodi",
+ "the collection's own list of file fingerprints (hashes.csv) could not be read: {}": "orodha ya alama za vidole za faili ya ukusanyaji wenyewe (hashes.csv) haikuweza kusomwa: {}",
+ "the fingerprint list is longer than this check reads; later files were not compared": "orodha ya alama za vidole ni ndefu kuliko ukaguzi huu unavyosoma; faili za baadaye hazikulinganishwa",
+ "time limit reached; the remaining files were not compared with their recorded fingerprints": "kikomo cha muda kimefikiwa; faili zilizobaki hazikulinganishwa na alama zao za vidole zilizorekodiwa",
+ "{} entry(ies) of the fingerprint list could not be compared": "maingizo {} ya orodha ya alama za vidole hayakuweza kulinganishwa",
+ "{} file(s) AndroidQF listed are missing from the collection: {}": "faili {} ambazo AndroidQF iliorodhesha hazipo kwenye ukusanyaji: {}",
+ "{} file(s) differ from the fingerprints AndroidQF recorded when it made the collection, so they were changed or damaged afterwards: {}": "faili {} zinatofautiana na alama za vidole ambazo AndroidQF ilirekodi ilipofanya ukusanyaji, kwa hivyo zilibadilishwa au kuharibika baadaye: {}"
 }

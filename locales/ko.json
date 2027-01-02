@@ -4376,5 +4376,14 @@
  "{} Win+R history entry(ies) are not stored as text and were not read": "Win+R 기록 항목 {}개는 텍스트로 저장되어 있지 않아 읽지 못했습니다",
  "{} download record(s) hold a web address that cannot be read, so where those files came from was not checked": "다운로드 기록 {}개에 읽을 수 없는 웹 주소가 들어 있어 해당 파일의 출처를 확인하지 않았습니다",
  "{} is kept at {}, which was not read ({})": "{}은(는) {}에 있으며, 그 위치는 읽지 않았습니다 ({})",
- "{} script(s) were logged in numbered parts and not all of those parts are still in the log, so those scripts were checked incomplete": "스크립트 {}개가 번호가 매겨진 여러 부분으로 기록되었는데 그 부분이 모두 로그에 남아 있지 않아, 해당 스크립트는 불완전하게 점검되었습니다"
+ "{} script(s) were logged in numbered parts and not all of those parts are still in the log, so those scripts were checked incomplete": "스크립트 {}개가 번호가 매겨진 여러 부분으로 기록되었는데 그 부분이 모두 로그에 남아 있지 않아, 해당 스크립트는 불완전하게 점검되었습니다",
+ "a crashed process was started with it in its command line: ": "충돌한 프로세스가 명령줄에 이 주소를 포함한 채 시작됨: ",
+ "the phone's record of {} timed out while it was being collected, so it may be incomplete": "휴대폰의 {} 기록을 수집하는 중 시간이 초과되어, 기록이 불완전할 수 있습니다",
+ "android: all {} files AndroidQF listed still match the fingerprints it recorded": "android: AndroidQF가 나열한 파일 {}개 모두 그때 기록된 지문과 여전히 일치합니다",
+ "the collection's own list of file fingerprints (hashes.csv) could not be read: {}": "수집 자체의 파일 지문 목록(hashes.csv)을 읽을 수 없습니다: {}",
+ "the fingerprint list is longer than this check reads; later files were not compared": "지문 목록이 이 점검이 읽는 분량보다 깁니다. 이후 파일은 비교하지 않았습니다",
+ "time limit reached; the remaining files were not compared with their recorded fingerprints": "시간 제한에 도달했습니다. 나머지 파일은 기록된 지문과 비교하지 않았습니다",
+ "{} entry(ies) of the fingerprint list could not be compared": "지문 목록의 항목 {}개를 비교할 수 없었습니다",
+ "{} file(s) AndroidQF listed are missing from the collection: {}": "AndroidQF가 나열한 파일 {}개가 수집에 없습니다: {}",
+ "{} file(s) differ from the fingerprints AndroidQF recorded when it made the collection, so they were changed or damaged afterwards: {}": "파일 {}개가 AndroidQF가 수집 당시 기록한 지문과 다르므로, 그 이후에 변경되었거나 손상되었습니다: {}"
 }

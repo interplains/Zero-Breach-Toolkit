@@ -4376,5 +4376,14 @@
  "{} Win+R history entry(ies) are not stored as text and were not read": "{} voci della cronologia Win+R non sono salvate come testo e non sono state lette",
  "{} download record(s) hold a web address that cannot be read, so where those files came from was not checked": "{} record di download contengono un indirizzo web che non può essere letto, quindi non è stata verificata la provenienza di quei file",
  "{} is kept at {}, which was not read ({})": "{} si trova in {}, che non è stato letto ({})",
- "{} script(s) were logged in numbered parts and not all of those parts are still in the log, so those scripts were checked incomplete": "{} script sono stati registrati in parti numerate e non tutte quelle parti sono ancora nel registro, quindi quegli script sono stati controllati in modo incompleto"
+ "{} script(s) were logged in numbered parts and not all of those parts are still in the log, so those scripts were checked incomplete": "{} script sono stati registrati in parti numerate e non tutte quelle parti sono ancora nel registro, quindi quegli script sono stati controllati in modo incompleto",
+ "a crashed process was started with it in its command line: ": "un processo andato in crash era stato avviato con questo indirizzo nella sua riga di comando: ",
+ "the phone's record of {} timed out while it was being collected, so it may be incomplete": "il registro del telefono per {} è andato in timeout durante la raccolta, quindi potrebbe essere incompleto",
+ "android: all {} files AndroidQF listed still match the fingerprints it recorded": "android: tutti i {} file elencati da AndroidQF corrispondono ancora alle impronte che ha registrato",
+ "the collection's own list of file fingerprints (hashes.csv) could not be read: {}": "non è stato possibile leggere l'elenco delle impronte dei file della raccolta stessa (hashes.csv): {}",
+ "the fingerprint list is longer than this check reads; later files were not compared": "l'elenco delle impronte è più lungo di quanto legge questo controllo; i file successivi non sono stati confrontati",
+ "time limit reached; the remaining files were not compared with their recorded fingerprints": "limite di tempo raggiunto; i file rimanenti non sono stati confrontati con le impronte registrate",
+ "{} entry(ies) of the fingerprint list could not be compared": "non è stato possibile confrontare {} voci dell'elenco delle impronte",
+ "{} file(s) AndroidQF listed are missing from the collection: {}": "{} file elencati da AndroidQF mancano dalla raccolta: {}",
+ "{} file(s) differ from the fingerprints AndroidQF recorded when it made the collection, so they were changed or damaged afterwards: {}": "{} file sono diversi dalle impronte che AndroidQF ha registrato quando ha creato la raccolta, quindi sono stati modificati o danneggiati in seguito: {}"
 }

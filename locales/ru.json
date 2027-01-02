@@ -4376,5 +4376,14 @@
  "{} Win+R history entry(ies) are not stored as text and were not read": "{} записей истории Win+R хранятся не как текст и не были прочитаны",
  "{} download record(s) hold a web address that cannot be read, so where those files came from was not checked": "{} записей о загрузках содержат веб-адрес, который невозможно прочитать, поэтому происхождение этих файлов не проверялось",
  "{} is kept at {}, which was not read ({})": "{} хранится в {}; это не было прочитано ({})",
- "{} script(s) were logged in numbered parts and not all of those parts are still in the log, so those scripts were checked incomplete": "{} скриптов записаны в журнал пронумерованными частями, и не все эти части ещё есть в журнале, поэтому эти скрипты проверены не полностью"
+ "{} script(s) were logged in numbered parts and not all of those parts are still in the log, so those scripts were checked incomplete": "{} скриптов записаны в журнал пронумерованными частями, и не все эти части ещё есть в журнале, поэтому эти скрипты проверены не полностью",
+ "a crashed process was started with it in its command line: ": "процесс, завершившийся сбоем, был запущен с этим адресом в командной строке: ",
+ "the phone's record of {} timed out while it was being collected, so it may be incomplete": "время сбора записи телефона о {} истекло, поэтому она может быть неполной",
+ "android: all {} files AndroidQF listed still match the fingerprints it recorded": "android: все файлы, перечисленные AndroidQF (всего {}), по-прежнему совпадают с записанными им отпечатками",
+ "the collection's own list of file fingerprints (hashes.csv) could not be read: {}": "собственный список отпечатков файлов коллекции (hashes.csv) не удалось прочитать: {}",
+ "the fingerprint list is longer than this check reads; later files were not compared": "список отпечатков длиннее, чем читает эта проверка; последующие файлы не сравнивались",
+ "time limit reached; the remaining files were not compared with their recorded fingerprints": "достигнут лимит времени; остальные файлы не сравнивались с их записанными отпечатками",
+ "{} entry(ies) of the fingerprint list could not be compared": "{} записей списка отпечатков не удалось сравнить",
+ "{} file(s) AndroidQF listed are missing from the collection: {}": "{} файлов, перечисленных AndroidQF, отсутствуют в коллекции: {}",
+ "{} file(s) differ from the fingerprints AndroidQF recorded when it made the collection, so they were changed or damaged afterwards: {}": "{} файлов отличаются от отпечатков, записанных AndroidQF при создании коллекции, значит, их изменили или повредили позже: {}"
 }

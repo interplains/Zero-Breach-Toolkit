@@ -4376,5 +4376,14 @@
  "{} Win+R history entry(ies) are not stored as text and were not read": "{} Win+R-historikpost(er) är inte lagrade som text och lästes inte",
  "{} download record(s) hold a web address that cannot be read, so where those files came from was not checked": "{} nedladdningspost(er) innehåller en webbadress som inte går att läsa, så varifrån dessa filer kom kontrollerades inte",
  "{} is kept at {}, which was not read ({})": "{} finns på {}, som inte lästes ({})",
- "{} script(s) were logged in numbered parts and not all of those parts are still in the log, so those scripts were checked incomplete": "{} skript loggades i numrerade delar och alla de delarna finns inte längre kvar i loggen, så de skripten kontrollerades ofullständigt"
+ "{} script(s) were logged in numbered parts and not all of those parts are still in the log, so those scripts were checked incomplete": "{} skript loggades i numrerade delar och alla de delarna finns inte längre kvar i loggen, så de skripten kontrollerades ofullständigt",
+ "a crashed process was started with it in its command line: ": "en process som kraschade hade startats med adressen i sin kommandorad: ",
+ "the phone's record of {} timed out while it was being collected, so it may be incomplete": "telefonens registrering av {} tog timeout medan den samlades in, så den kan vara ofullständig",
+ "android: all {} files AndroidQF listed still match the fingerprints it recorded": "android: alla {} filer som AndroidQF listade stämmer fortfarande med de fingeravtryck den registrerade",
+ "the collection's own list of file fingerprints (hashes.csv) could not be read: {}": "insamlingens egen lista över filfingeravtryck (hashes.csv) kunde inte läsas: {}",
+ "the fingerprint list is longer than this check reads; later files were not compared": "fingeravtryckslistan är längre än vad den här kontrollen läser; senare filer jämfördes inte",
+ "time limit reached; the remaining files were not compared with their recorded fingerprints": "tidsgränsen nåddes; de återstående filerna jämfördes inte med sina registrerade fingeravtryck",
+ "{} entry(ies) of the fingerprint list could not be compared": "{} post(er) i fingeravtryckslistan kunde inte jämföras",
+ "{} file(s) AndroidQF listed are missing from the collection: {}": "{} fil(er) som AndroidQF listade saknas i insamlingen: {}",
+ "{} file(s) differ from the fingerprints AndroidQF recorded when it made the collection, so they were changed or damaged afterwards: {}": "{} fil(er) skiljer sig från de fingeravtryck som AndroidQF registrerade när insamlingen gjordes, så de har ändrats eller skadats efteråt: {}"
 }

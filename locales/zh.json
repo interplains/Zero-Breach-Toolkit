@@ -4376,5 +4376,14 @@
  "{} Win+R history entry(ies) are not stored as text and were not read": "{} 条 Win+R 历史记录条目未以文本形式存储，因此未被读取",
  "{} download record(s) hold a web address that cannot be read, so where those files came from was not checked": "{} 条下载记录包含无法读取的网址，因此未检查这些文件来自何处",
  "{} is kept at {}, which was not read ({})": "{} 存放在 {}，该位置未被读取（{}）",
- "{} script(s) were logged in numbered parts and not all of those parts are still in the log, so those scripts were checked incomplete": "{} 个脚本是分成编号的多个部分记录的，而这些部分并非都还保留在日志中，因此这些脚本的检查不完整"
+ "{} script(s) were logged in numbered parts and not all of those parts are still in the log, so those scripts were checked incomplete": "{} 个脚本是分成编号的多个部分记录的，而这些部分并非都还保留在日志中，因此这些脚本的检查不完整",
+ "a crashed process was started with it in its command line: ": "一个崩溃的进程启动时，其命令行中包含该地址：",
+ "the phone's record of {} timed out while it was being collected, so it may be incomplete": "手机中 {} 的记录在收集时超时，因此可能不完整",
+ "android: all {} files AndroidQF listed still match the fingerprints it recorded": "android：AndroidQF 列出的全部 {} 个文件仍与它记录的指纹一致",
+ "the collection's own list of file fingerprints (hashes.csv) could not be read: {}": "无法读取本次收集自带的文件指纹列表（hashes.csv）：{}",
+ "the fingerprint list is longer than this check reads; later files were not compared": "指纹列表超出了此检查读取的长度；后面的文件未作比较",
+ "time limit reached; the remaining files were not compared with their recorded fingerprints": "已达到时间限制；其余文件未与其记录的指纹进行比较",
+ "{} entry(ies) of the fingerprint list could not be compared": "指纹列表中有 {} 个条目无法比较",
+ "{} file(s) AndroidQF listed are missing from the collection: {}": "AndroidQF 列出的 {} 个文件在收集中缺失：{}",
+ "{} file(s) differ from the fingerprints AndroidQF recorded when it made the collection, so they were changed or damaged afterwards: {}": "{} 个文件与 AndroidQF 在收集时记录的指纹不同，因此它们在之后被更改或损坏：{}"
 }

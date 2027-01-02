@@ -4376,5 +4376,14 @@
  "{} Win+R history entry(ies) are not stored as text and were not read": "{} من إدخالات سجل Win+R غير مخزّنة كنص ولم تُقرأ",
  "{} download record(s) hold a web address that cannot be read, so where those files came from was not checked": "{} من سجلات التنزيل تحتوي على عنوان ويب تتعذّر قراءته، لذا لم يُفحص مصدر تلك الملفات",
  "{} is kept at {}, which was not read ({})": "{} محفوظ في {}، ولم تتم قراءته ({})",
- "{} script(s) were logged in numbered parts and not all of those parts are still in the log, so those scripts were checked incomplete": "{} من النصوص البرمجية سُجّلت على أجزاء مرقّمة ولم تعد كل تلك الأجزاء موجودة في السجل، لذا فُحصت تلك النصوص بشكل غير مكتمل"
+ "{} script(s) were logged in numbered parts and not all of those parts are still in the log, so those scripts were checked incomplete": "{} من النصوص البرمجية سُجّلت على أجزاء مرقّمة ولم تعد كل تلك الأجزاء موجودة في السجل، لذا فُحصت تلك النصوص بشكل غير مكتمل",
+ "a crashed process was started with it in its command line: ": "بدأ تشغيل عملية تعطّلت وهذا العنوان في سطر أوامرها: ",
+ "the phone's record of {} timed out while it was being collected, so it may be incomplete": "انتهت المهلة أثناء جمع سجل الهاتف لـ {}، لذا قد يكون غير مكتمل",
+ "android: all {} files AndroidQF listed still match the fingerprints it recorded": "android: لا تزال جميع ملفات AndroidQF المدرجة وعددها {} تطابق البصمات التي سجّلها",
+ "the collection's own list of file fingerprints (hashes.csv) could not be read: {}": "تعذّرت قراءة قائمة بصمات الملفات الخاصة بعملية الجمع نفسها (hashes.csv): {}",
+ "the fingerprint list is longer than this check reads; later files were not compared": "قائمة البصمات أطول مما يقرؤه هذا الفحص؛ لم تتم مقارنة الملفات اللاحقة",
+ "time limit reached; the remaining files were not compared with their recorded fingerprints": "بلغ الحد الزمني؛ لم تتم مقارنة الملفات المتبقية ببصماتها المسجّلة",
+ "{} entry(ies) of the fingerprint list could not be compared": "تعذّرت مقارنة {} من إدخالات قائمة البصمات",
+ "{} file(s) AndroidQF listed are missing from the collection: {}": "{} من الملفات التي أدرجها AndroidQF مفقودة من عملية الجمع: {}",
+ "{} file(s) differ from the fingerprints AndroidQF recorded when it made the collection, so they were changed or damaged afterwards: {}": "{} من الملفات تختلف عن البصمات التي سجّلها AndroidQF عند إنشاء عملية الجمع، لذا فقد غُيّرت أو تلفت بعد ذلك: {}"
 }

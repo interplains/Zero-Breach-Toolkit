@@ -4376,5 +4376,14 @@
  "{} Win+R history entry(ies) are not stored as text and were not read": "{} tomarên dîroka Win+R wek nivîs nehatine tomarkirin û nehatin xwendin",
  "{} download record(s) hold a web address that cannot be read, so where those files came from was not checked": "{} tomarên daxistinê navnîşaneke webê dihewînin ku nayê xwendin, ji ber vê yekê nehat kontrolkirin ku ew pel ji ku hatine",
  "{} is kept at {}, which was not read ({})": "{} li {} tê parastin, ku nehat xwendin ({})",
- "{} script(s) were logged in numbered parts and not all of those parts are still in the log, so those scripts were checked incomplete": "{} skrîpt di beşên jimarekirî de hatin tomarkirin û hemû ew beş hîn di tomarê de nînin, ji ber vê yekê ew skrîpt bi awayekî netemam hatin kontrolkirin"
+ "{} script(s) were logged in numbered parts and not all of those parts are still in the log, so those scripts were checked incomplete": "{} skrîpt di beşên jimarekirî de hatin tomarkirin û hemû ew beş hîn di tomarê de nînin, ji ber vê yekê ew skrîpt bi awayekî netemam hatin kontrolkirin",
+ "a crashed process was started with it in its command line: ": "pêvajoyeke ku hilweşiya bi vê navnîşanê di xeta xwe ya fermanê de hatibû destpêkirin: ",
+ "the phone's record of {} timed out while it was being collected, so it may be incomplete": "dema tomara telefonê ya {} dihat berhevkirin dem qediya, ji ber vê yekê dibe ku ne temam be",
+ "android: all {} files AndroidQF listed still match the fingerprints it recorded": "android: hemû {} pelên ku AndroidQF rêz kirine hê jî li gel şopên tiliyan ên ku wê tomar kirine li hev tên",
+ "the collection's own list of file fingerprints (hashes.csv) could not be read: {}": "lîsteya şopên tiliyan a pelan a berhevkirinê bi xwe (hashes.csv) nehat xwendin: {}",
+ "the fingerprint list is longer than this check reads; later files were not compared": "lîsteya şopên tiliyan ji ya ku ev lêkolîn dixwîne dirêjtir e; pelên paşê nehatin berawirdkirin",
+ "time limit reached; the remaining files were not compared with their recorded fingerprints": "sînorê demê hate gihîştin; pelên mayî bi şopên tiliyan ên xwe yên tomarkirî re nehatin berawirdkirin",
+ "{} entry(ies) of the fingerprint list could not be compared": "{} tomarên lîsteya şopên tiliyan nikaribûn bên berawirdkirin",
+ "{} file(s) AndroidQF listed are missing from the collection: {}": "{} pelên ku AndroidQF rêz kirine di berhevkirinê de tune ne: {}",
+ "{} file(s) differ from the fingerprints AndroidQF recorded when it made the collection, so they were changed or damaged afterwards: {}": "{} pel ji şopên tiliyan ên ku AndroidQF dema çêkirina berhevkirinê tomar kirine cuda ne, ji ber vê yekê ew paşê hatin guhertin an zirar dîtin: {}"
 }

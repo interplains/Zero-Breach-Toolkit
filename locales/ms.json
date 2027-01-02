@@ -4376,5 +4376,14 @@
  "{} Win+R history entry(ies) are not stored as text and were not read": "{} entri sejarah Win+R tidak disimpan sebagai teks dan tidak dibaca",
  "{} download record(s) hold a web address that cannot be read, so where those files came from was not checked": "{} rekod muat turun mengandungi alamat web yang tidak dapat dibaca, jadi dari mana fail-fail itu berasal tidak disemak",
  "{} is kept at {}, which was not read ({})": "{} disimpan di {}, yang tidak dibaca ({})",
- "{} script(s) were logged in numbered parts and not all of those parts are still in the log, so those scripts were checked incomplete": "{} skrip telah dilog dalam bahagian bernombor dan bukan semua bahagian itu masih ada dalam log, jadi skrip tersebut disemak secara tidak lengkap"
+ "{} script(s) were logged in numbered parts and not all of those parts are still in the log, so those scripts were checked incomplete": "{} skrip telah dilog dalam bahagian bernombor dan bukan semua bahagian itu masih ada dalam log, jadi skrip tersebut disemak secara tidak lengkap",
+ "a crashed process was started with it in its command line: ": "proses yang ranap telah dimulakan dengan alamat ini dalam baris arahannya: ",
+ "the phone's record of {} timed out while it was being collected, so it may be incomplete": "rekod telefon tentang {} tamat masa semasa dikumpul, jadi ia mungkin tidak lengkap",
+ "android: all {} files AndroidQF listed still match the fingerprints it recorded": "android: kesemua {} fail yang disenaraikan oleh AndroidQF masih sepadan dengan cap jari yang direkodkannya",
+ "the collection's own list of file fingerprints (hashes.csv) could not be read: {}": "senarai cap jari fail milik pengumpulan itu sendiri (hashes.csv) tidak dapat dibaca: {}",
+ "the fingerprint list is longer than this check reads; later files were not compared": "senarai cap jari lebih panjang daripada yang dibaca oleh semakan ini; fail seterusnya tidak dibandingkan",
+ "time limit reached; the remaining files were not compared with their recorded fingerprints": "had masa dicapai; fail selebihnya tidak dibandingkan dengan cap jari yang direkodkan",
+ "{} entry(ies) of the fingerprint list could not be compared": "{} entri dalam senarai cap jari tidak dapat dibandingkan",
+ "{} file(s) AndroidQF listed are missing from the collection: {}": "{} fail yang disenaraikan oleh AndroidQF tiada dalam pengumpulan: {}",
+ "{} file(s) differ from the fingerprints AndroidQF recorded when it made the collection, so they were changed or damaged afterwards: {}": "{} fail berbeza daripada cap jari yang direkodkan oleh AndroidQF semasa membuat pengumpulan, jadi ia telah diubah atau rosak selepas itu: {}"
 }

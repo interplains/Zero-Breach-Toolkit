@@ -4376,5 +4376,14 @@
  "{} Win+R history entry(ies) are not stored as text and were not read": "{} (mga) entry ng kasaysayan ng Win+R ang hindi nakaimbak bilang text at hindi nabasa",
  "{} download record(s) hold a web address that cannot be read, so where those files came from was not checked": "May web address na hindi mabasa ang {} na rekord ng download, kaya hindi nasuri kung saan galing ang mga file na iyon",
  "{} is kept at {}, which was not read ({})": "Ang {} ay nakatago sa {}, na hindi nabasa ({})",
- "{} script(s) were logged in numbered parts and not all of those parts are still in the log, so those scripts were checked incomplete": "{} (mga) script ang na-log nang hati-hati sa mga may-numerong bahagi at hindi na lahat ng bahaging iyon ay nasa log pa, kaya hindi kumpleto ang pagsusuri sa mga script na iyon"
+ "{} script(s) were logged in numbered parts and not all of those parts are still in the log, so those scripts were checked incomplete": "{} (mga) script ang na-log nang hati-hati sa mga may-numerong bahagi at hindi na lahat ng bahaging iyon ay nasa log pa, kaya hindi kumpleto ang pagsusuri sa mga script na iyon",
+ "a crashed process was started with it in its command line: ": "isang prosesong nag-crash ang sinimulan nang kasama ito sa command line nito: ",
+ "the phone's record of {} timed out while it was being collected, so it may be incomplete": "nag-time out ang talaan ng telepono ng {} habang kinokolekta ito, kaya maaaring hindi ito kumpleto",
+ "android: all {} files AndroidQF listed still match the fingerprints it recorded": "android: tugma pa rin ang lahat ng {} file na inilista ng AndroidQF sa mga fingerprint na itinala nito",
+ "the collection's own list of file fingerprints (hashes.csv) could not be read: {}": "hindi mabasa ang sariling listahan ng file fingerprints ng koleksyon (hashes.csv): {}",
+ "the fingerprint list is longer than this check reads; later files were not compared": "mas mahaba ang listahan ng fingerprint kaysa sa binabasa ng pagsusuring ito; hindi inihambing ang mga sumunod na file",
+ "time limit reached; the remaining files were not compared with their recorded fingerprints": "naabot ang time limit; hindi inihambing ang natitirang mga file sa kanilang naitalang fingerprint",
+ "{} entry(ies) of the fingerprint list could not be compared": "hindi maihambing ang {} (mga) entry ng listahan ng fingerprint",
+ "{} file(s) AndroidQF listed are missing from the collection: {}": "{} (mga) file na inilista ng AndroidQF ang wala sa koleksyon: {}",
+ "{} file(s) differ from the fingerprints AndroidQF recorded when it made the collection, so they were changed or damaged afterwards: {}": "{} (mga) file ang iba sa mga fingerprint na itinala ng AndroidQF nang gawin nito ang koleksyon, kaya binago o nasira ang mga ito pagkatapos: {}"
 }

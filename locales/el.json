@@ -4376,5 +4376,14 @@
  "{} Win+R history entry(ies) are not stored as text and were not read": "{} καταχώριση(-ίσεις) ιστορικού Win+R δεν είναι αποθηκευμένες ως κείμενο και δεν διαβάστηκαν",
  "{} download record(s) hold a web address that cannot be read, so where those files came from was not checked": "{} εγγραφή(-ές) λήψης περιέχουν διεύθυνση ιστού που δεν μπορεί να διαβαστεί, οπότε δεν ελέγχθηκε από πού προήλθαν αυτά τα αρχεία",
  "{} is kept at {}, which was not read ({})": "Το {} βρίσκεται στο {}, το οποίο δεν διαβάστηκε ({})",
- "{} script(s) were logged in numbered parts and not all of those parts are still in the log, so those scripts were checked incomplete": "{} σενάριο(-α) καταγράφηκαν σε αριθμημένα τμήματα και δεν βρίσκονται πια όλα αυτά τα τμήματα στο αρχείο καταγραφής, οπότε αυτά τα σενάρια ελέγχθηκαν ελλιπώς"
+ "{} script(s) were logged in numbered parts and not all of those parts are still in the log, so those scripts were checked incomplete": "{} σενάριο(-α) καταγράφηκαν σε αριθμημένα τμήματα και δεν βρίσκονται πια όλα αυτά τα τμήματα στο αρχείο καταγραφής, οπότε αυτά τα σενάρια ελέγχθηκαν ελλιπώς",
+ "a crashed process was started with it in its command line: ": "μια διεργασία που κατέρρευσε είχε ξεκινήσει με αυτή τη διεύθυνση στη γραμμή εντολών της: ",
+ "the phone's record of {} timed out while it was being collected, so it may be incomplete": "η καταγραφή του τηλεφώνου για το {} έφτασε στο χρονικό όριο κατά τη συλλογή της, οπότε μπορεί να είναι ελλιπής",
+ "android: all {} files AndroidQF listed still match the fingerprints it recorded": "android: όλα τα {} αρχεία που απαρίθμησε το AndroidQF ταιριάζουν ακόμη με τα αποτυπώματα που κατέγραψε",
+ "the collection's own list of file fingerprints (hashes.csv) could not be read: {}": "η λίστα αποτυπωμάτων αρχείων της ίδιας της συλλογής (hashes.csv) δεν μπόρεσε να διαβαστεί: {}",
+ "the fingerprint list is longer than this check reads; later files were not compared": "η λίστα αποτυπωμάτων είναι μεγαλύτερη από όσο διαβάζει αυτός ο έλεγχος· τα επόμενα αρχεία δεν συγκρίθηκαν",
+ "time limit reached; the remaining files were not compared with their recorded fingerprints": "το χρονικό όριο εξαντλήθηκε· τα υπόλοιπα αρχεία δεν συγκρίθηκαν με τα καταγεγραμμένα αποτυπώματά τους",
+ "{} entry(ies) of the fingerprint list could not be compared": "{} καταχώριση(-ίσεις) της λίστας αποτυπωμάτων δεν ήταν δυνατό να συγκριθούν",
+ "{} file(s) AndroidQF listed are missing from the collection: {}": "{} αρχείο(-α) που απαρίθμησε το AndroidQF λείπουν από τη συλλογή: {}",
+ "{} file(s) differ from the fingerprints AndroidQF recorded when it made the collection, so they were changed or damaged afterwards: {}": "{} αρχείο(-α) διαφέρουν από τα αποτυπώματα που κατέγραψε το AndroidQF όταν δημιούργησε τη συλλογή, οπότε άλλαξαν ή καταστράφηκαν στη συνέχεια: {}"
 }
