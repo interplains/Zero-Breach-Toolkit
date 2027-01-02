@@ -532,3 +532,89 @@ class TestCollectionIntegrity(unittest.TestCase):
         self.assertEqual([h.indicator for h in r.hits if h.indicator == SPY], [SPY])
         gaps = [c.reason for c in r.checks if c.name == "android:crashes" and not c.ran]
         self.assertTrue(gaps and "1 of 2 crash record" in gaps[0], gaps)
+
+
+class TestRootedCollections(unittest.TestCase):
+    """Browser history and Magisk modules that AndroidQF copies from a phone with root access."""
+
+    def _history(self, folder, rows, status="collected", archive="browser_history/com.android.chrome/Default/History",
+                 view=None):
+        import sqlite3
+        base = os.path.join(folder, "browser_history")
+        os.makedirs(os.path.join(base, "com.android.chrome", "Default"), exist_ok=True)
+        db = os.path.join(base, "com.android.chrome", "Default", "History")
+        con = sqlite3.connect(db)
+        if view:
+            con.execute(view)
+        else:
+            con.execute("CREATE TABLE urls(id INTEGER PRIMARY KEY, url TEXT, title TEXT, last_visit_time INTEGER)")
+            con.executemany("INSERT INTO urls(url, title, last_visit_time) VALUES(?,?,?)", rows)
+        con.commit()
+        con.close()
+        manifest = {"schema_version": 1, "status": status, "acquisition_method": "adb exec-out su -c cat",
+                    "databases": [] if status != "collected" else
+                    [{"browser": "Chrome", "package": "com.android.chrome", "profile": "Default",
+                      "device_path": "/data/data/com.android.chrome/app_chrome/Default/History",
+                      "archive_path": archive, "sidecars": []}]}
+        with open(os.path.join(base, "manifest.json"), "w", encoding="utf-8") as fh:
+            json.dump(manifest, fh)
+
+    def test_visit_is_contact_and_a_title_mention_is_a_reference(self):
+        from zbtriage.result import EV_CONTACTED
+        d = collection(spy=False)
+        self._history(d, [("https://cdn.spy-c2.example/landing", "x", 13350000000000000),
+                          ("https://search.example/?q=phone", "about spy-c2.example", 13350000000000000),
+                          ("https://ordinary.example/", "nothing", 13350000000000000)])
+        r = check(d)
+        got = sorted((h.evidence, h.observed[:4]) for h in r.hits
+                     if h.indicator == "spy-c2.example" and "history" in h.location)
+        self.assertEqual(got, [(EV_CONTACTED, "2024"), (EV_REFERENCED, "2024")])
+        self.assertTrue(any(c.ran for c in r.checks if c.name == "android:browser-history"))
+
+    def test_row_without_a_visit_is_only_a_reference(self):
+        d = collection(spy=False)
+        self._history(d, [("https://spy-c2.example/", "", 0)])
+        hits = [h for h in check(d).hits if h.indicator == "spy-c2.example" and "history" in h.location]
+        self.assertEqual([h.evidence for h in hits], [EV_REFERENCED])
+
+    def test_no_root_is_said_plainly(self):
+        d = collection(spy=False)
+        self._history(d, [], status="root_unavailable")
+        r = check(d)
+        self.assertTrue(any("needs root" in n or "root access" in n for n in r.notes))
+        self.assertFalse([c for c in r.checks if c.name == "android:browser-history" and not c.ran])
+
+    def test_manifest_path_outside_the_collection_is_refused(self):
+        d = collection(spy=False)
+        self._history(d, [("https://spy-c2.example/", "", 1)], archive="../../outside/History")
+        r = check(d)
+        gaps = [c.reason for c in r.checks if c.name == "android:browser-history" and not c.ran]
+        self.assertTrue(gaps and "not usable" in gaps[0])
+
+    def test_booby_trapped_history_is_a_gap_not_a_hang(self):
+        import time
+        d = collection(spy=False)
+        self._history(d, [], view="CREATE VIEW urls AS WITH RECURSIVE n(x) AS (SELECT 1 UNION ALL SELECT x + 1 "
+                                  "FROM n) SELECT x AS id, 'https://spy-c2.example/' AS url, '' AS title, "
+                                  "x AS last_visit_time FROM n")
+        started = time.monotonic()
+        r = check(d)
+        self.assertLess(time.monotonic() - started, 30)
+        self.assertFalse([h for h in r.hits if "history" in h.location])
+        self.assertTrue([c for c in r.checks if c.name == "android:browser-history" and not c.ran])
+
+    def test_magisk_modules_are_a_lead(self):
+        d = collection(spy=False)
+        base = os.path.join(d, "magisk_modules", "0000")
+        os.makedirs(base)
+        with open(os.path.join(base, "module.prop"), "w", encoding="utf-8") as fh:
+            fh.write("id=hide_root\nname=Hide My Root\nversion=1\n")
+        with open(os.path.join(d, "magisk_modules", "manifest.json"), "w", encoding="utf-8") as fh:
+            json.dump({"status": "collected", "modules": [
+                {"directory_name": "hide_root", "module_prop_path": "magisk_modules/0000/module.prop",
+                 "state_files": []},
+                {"directory_name": "old_tweak", "state_files": ["disable"]}]}, fh)
+        leads = [l for l in check(d).leads if "Magisk" in l.what]
+        self.assertEqual(len(leads), 1)
+        self.assertIn("Hide My Root (hide_root)", leads[0].what)
+        self.assertIn("old_tweak - switched off", leads[0].what)

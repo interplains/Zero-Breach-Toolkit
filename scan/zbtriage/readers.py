@@ -301,7 +301,9 @@ READER_SPECS = (
             "android:file-hashes": "file fingerprints recorded in the collection",
             "android:collection-integrity": "the collection's own files against the fingerprints AndroidQF "
                                             "recorded when it made the collection (hashes.csv)",
-            "android:root": "collected root-tool records",
+            "android:root": "collected root-tool records and Magisk modules",
+            "android:browser-history": "Chrome, Brave, Edge and Samsung Internet history AndroidQF copied from a "
+                                       "phone with root access",
             "android:device-logs": "spyware domains, IPs, app ids and paths in the system "
                                    "services' state (dumpsys) and logcat",
         },

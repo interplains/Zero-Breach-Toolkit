@@ -54,7 +54,7 @@ from ..iocs import (TYPE_ANDROID_PROP, TYPE_APP_CERT, TYPE_APP_ID, TYPE_DOMAIN, 
 from ..devicetraces import (DT_CELLEBRITE_USB, dt_android_path_indicators,
                             dt_android_property_indicators, dt_android_usb, dt_usb_indicator)
 from ..localpaths import path_problem
-from ..result import EV_DEVICE_LOG, EV_ON_DEVICE, EV_RECEIVED, EV_REFERENCED, Hit, Lead, ModuleResult
+from ..result import EV_CONTACTED, EV_DEVICE_LOG, EV_ON_DEVICE, EV_RECEIVED, EV_REFERENCED, Hit, Lead, ModuleResult
 from ..result import DOOR_CLOSED, DOOR_OPEN, Door
 from ..contract import sanitize_untrusted
 from ..isdidata import ISDI_APP_FLAGS
@@ -337,6 +337,149 @@ def _an_integrity(r, folder):
         r.note("android: all {} files AndroidQF listed still match the fingerprints it recorded".format(matched))
     if matched or changed:
         r.ran(check)
+
+
+def _an_collection_file(folder, rel):
+    """A file a manifest inside the collection names ("browser_history/x/History"), as a local path inside the
+    folder, or None. The name comes from the collection: no absolute paths, drive letters, streams or ".."."""
+    if not isinstance(rel, str):
+        return None
+    rel = rel.replace("\\", "/").strip()
+    if (not rel or rel.startswith("/") or ":" in rel or "\x00" in rel
+            or any(part in ("", ".", "..") for part in rel.split("/"))):
+        return None
+    root = os.path.abspath(folder)
+    target = os.path.abspath(os.path.join(root, *rel.split("/")))
+    return target if os.path.commonpath([root, target]) == root else None
+
+
+_AN_CHROME_EPOCH = datetime.datetime(1601, 1, 1, tzinfo=datetime.timezone.utc)
+_AN_HISTORY_DATABASES = 16
+_AN_HISTORY_ROWS = 2000000
+
+
+def _an_chrome_time(value):
+    try:
+        micro = int(value)
+        if micro <= 0:
+            return ""
+        return (_AN_CHROME_EPOCH + datetime.timedelta(microseconds=micro)).strftime("%Y-%m-%dT%H:%M:%S")
+    except (TypeError, ValueError, OverflowError):
+        return ""
+
+
+def _an_browser_history(r, ctx, folder):
+    """Chromium-family browser history AndroidQF copied from a rooted phone (browser_history/manifest.json, then
+    each browser's own History database). A visit to a spyware server is contact; a name only in a search or a
+    page title is a reference. AndroidQF can copy these only with root access, so most collections have none."""
+    import shutil
+    import sqlite3
+    import tempfile
+    from ..localpaths import guard_evidence_db, local_temp_dir, open_evidence_db
+    from .browser import _browser_url_evidence
+    check = "android:browser-history"
+    manifest_path = os.path.join(folder, "browser_history", "manifest.json")
+    if not os.path.lexists(manifest_path):
+        return
+    manifest = _an_load_json(manifest_path)
+    status = manifest.get("status") if isinstance(manifest, dict) else None
+    databases = manifest.get("databases") if isinstance(manifest, dict) else None
+    if status == "root_unavailable":
+        r.note("android: browser history was not collected: AndroidQF can copy it only from a phone with root access")
+        return
+    if not isinstance(databases, list):
+        r.could_not_run(check, "the list of collected browser histories is not in a supported form")
+        return
+    if not databases:
+        r.note("android: AndroidQF found no browser history it could collect")
+        return
+    rows_read = 0
+    for entry in databases[:_AN_HISTORY_DATABASES]:
+        if not isinstance(entry, dict):
+            r.could_not_run(check, "an entry in the list of collected browser histories is not usable")
+            continue
+        name = sanitize_untrusted(str(entry.get("browser") or entry.get("package") or "browser"))[:60]
+        source = _an_collection_file(folder, entry.get("archive_path"))
+        if source is None:
+            r.could_not_run(check, "{}: the history file's place in the collection is not usable".format(name))
+            continue
+        tmp = tempfile.mkdtemp(prefix="zbt_abh_", dir=local_temp_dir())
+        con = None
+        try:
+            copy = os.path.join(tmp, "History")
+            with _an_open(source, "rb") as fh, open(copy, "xb") as out:
+                shutil.copyfileobj(fh, out)
+            for side in entry.get("sidecars") or ():
+                side_path = _an_collection_file(folder, side.get("archive_path")) if isinstance(side, dict) else None
+                if side_path and side_path.endswith("-wal") and os.path.isfile(side_path):
+                    with _an_open(side_path, "rb") as fh, open(copy + "-wal", "xb") as out:
+                        shutil.copyfileobj(fh, out)
+            con = open_evidence_db(copy)
+            guard_evidence_db(con, 120)
+            columns = {row[1] for row in con.execute("PRAGMA table_info(urls)")}
+            if "url" not in columns:
+                raise ValueError("the history has no table of visited addresses")
+            wanted = ["url", "title" if "title" in columns else "NULL",
+                      "last_visit_time" if "last_visit_time" in columns else "NULL"]
+            query = "SELECT {} FROM urls LIMIT {}".format(", ".join(wanted), _AN_HISTORY_ROWS)
+            for url, title, visit in con.execute(query):
+                rows_read += 1
+                try:
+                    visited = visit is None or int(visit) > 0      # Chromium keeps rows with no recorded visit
+                except (TypeError, ValueError, OverflowError):
+                    visited = True
+                for ind, grade in _browser_url_evidence(str(url or ""), ctx.iocs,
+                                                        EV_CONTACTED if visited else EV_REFERENCED, str(title or "")):
+                    _an_hit(r, ind, "{} history".format(name),
+                            "address in the browser history: " + sanitize_untrusted(str(url or ""))[:200],
+                            evidence=grade, observed=_an_chrome_time(visit))
+        except (OSError, ValueError, sqlite3.Error) as exc:
+            r.could_not_run(check, "{} history could not be read: {}".format(name, _an_why(exc)))
+        finally:
+            if con is not None:
+                con.close()
+            shutil.rmtree(tmp, ignore_errors=True)
+    if len(databases) > _AN_HISTORY_DATABASES:
+        r.could_not_run(check, "more browser histories were collected than this check reads; the rest were not "
+                        "searched")
+    if rows_read:
+        _an_count_read(r, rows_read)
+        r.ran(check)
+
+
+def _an_magisk(r, folder):
+    """Magisk modules (magisk_modules/manifest.json): add-ons that change the phone's system with root access.
+    A lead, never a finding - people install them on their own phones."""
+    path = os.path.join(folder, "magisk_modules", "manifest.json")
+    if not os.path.lexists(path):
+        return
+    manifest = _an_load_json(path)
+    modules = manifest.get("modules") if isinstance(manifest, dict) else None
+    if not isinstance(modules, list):
+        r.could_not_run("android:root", "the Magisk module list is not in a supported form")
+        return
+    names = []
+    for module in modules[:200]:
+        if not isinstance(module, dict):
+            continue
+        label = str(module.get("directory_name") or "")
+        prop = _an_collection_file(folder, module.get("module_prop_path"))
+        if prop:
+            try:
+                text = _an_read(prop, 64 * 1024).decode("utf-8", "replace")
+                found = re.search(r"^name=(.+)$", text, re.M)
+                if found:
+                    label = "{} ({})".format(found.group(1).strip(), label) if label else found.group(1).strip()
+            except (OSError, ValueError):
+                pass
+        if "disable" in (module.get("state_files") or ()):
+            label += " - switched off"
+        if label:
+            names.append(sanitize_untrusted(label)[:80])
+    if names:
+        r.add_lead(Lead("android:root", "magisk_modules/manifest.json",
+                        "Magisk modules installed (add-ons that change the phone's system with root access): "
+                        + ", ".join(names)[:400], _AN_WHY_ROOT))
 
 
 def _an_open(path, mode="r", **kwargs):
@@ -1698,7 +1841,8 @@ def _an_run_folder(ctx, folder) -> ModuleResult:
             source = {"android:packages": "packages.json", "android:processes": "processes.txt",
                       "android:properties": "getprop.txt", "android:files": "files.json",
                       "android:history": "dumpsys.txt", "android:messages": "backup.ab",
-                      "android:crashes": "bugreport"}.get(check, check)
+                      "android:crashes": "bugreport",
+                      "android:browser-history": "browser_history"}.get(check, check)
             for hit in r.hits[before:]:
                 if check == "android:device-logs" and hit.location.startswith("phone log "):
                     source = hit.location[len("phone log "):].split(",", 1)[0]
@@ -1711,6 +1855,8 @@ def _an_run_folder(ctx, folder) -> ModuleResult:
     guarded("android:device-security", _an_device_security, r, folder, props)
     guarded("android:files", _an_files, r, ctx, folder)
     guarded("android:root", _an_root, r, folder)
+    guarded("android:root", _an_magisk, r, folder)
+    guarded("android:browser-history", _an_browser_history, r, ctx, folder)
     guarded("android:history", _an_history, r, ctx, sections)
     already = {h.indicator for h in r.hits}
     guarded("android:device-logs", _an_device_logs, r, ctx, folder, already)
