@@ -618,3 +618,36 @@ class TestRootedCollections(unittest.TestCase):
         self.assertEqual(len(leads), 1)
         self.assertIn("Hide My Root (hide_root)", leads[0].what)
         self.assertIn("old_tweak - switched off", leads[0].what)
+
+
+class TestLogFromBeforeRestart(unittest.TestCase):
+    def test_log_from_before_the_last_restart_is_searched(self):
+        d = collection(spy=False)
+        with open(os.path.join(d, "logcat_old.txt"), "w", encoding="utf-8") as fh:
+            fh.write("01-02 03:04:05.678  1234  1234 I Net: connect https://spy-c2.example/beacon\n")
+        hits = [h for h in check(d).hits if h.indicator == "spy-c2.example" and "logcat_old.txt" in h.location]
+        self.assertEqual([h.evidence for h in hits], [EV_DEVICE_LOG])
+
+    def test_no_old_log_is_not_a_gap(self):
+        r = check(collection(spy=False))
+        self.assertFalse(any("logcat_old" in c.reason for c in r.checks if not c.ran))
+
+
+class TestInitScripts(unittest.TestCase):
+    def test_startup_scripts_are_listed_and_searched(self):
+        from zbtriage.result import EV_CONFIGURED
+        d = collection(spy=False)
+        os.makedirs(os.path.join(d, "init_scripts", "sub"))
+        with open(os.path.join(d, "init_scripts", "99start"), "w", encoding="utf-8") as fh:
+            fh.write("#!/system/bin/sh\n/data/local/tmp/helper --server spy-c2.example &\n")
+        with open(os.path.join(d, "init_scripts", "sub", "10tune"), "w", encoding="utf-8") as fh:
+            fh.write("echo 1 > /proc/sys/vm/swappiness\n")
+        r = check(d)
+        hits = [h for h in r.hits if h.indicator == "spy-c2.example" and "init.d" in h.location]
+        self.assertEqual([(h.evidence, h.location) for h in hits], [(EV_CONFIGURED, "init.d script 99start")])
+        leads = [l for l in r.leads if "init.d" in l.what]
+        self.assertTrue(leads and "99start" in leads[0].what and "sub/10tune" in leads[0].what)
+
+    def test_no_scripts_folder_says_nothing(self):
+        r = check(collection(spy=False))
+        self.assertFalse([l for l in r.leads if "init.d" in l.what])

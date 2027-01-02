@@ -301,11 +301,11 @@ READER_SPECS = (
             "android:file-hashes": "file fingerprints recorded in the collection",
             "android:collection-integrity": "the collection's own files against the fingerprints AndroidQF "
                                             "recorded when it made the collection (hashes.csv)",
-            "android:root": "collected root-tool records and Magisk modules",
+            "android:root": "collected root-tool records, Magisk modules and init.d startup scripts",
             "android:browser-history": "Chrome, Brave, Edge and Samsung Internet history AndroidQF copied from a "
                                        "phone with root access",
             "android:device-logs": "spyware domains, IPs, app ids and paths in the system "
-                                   "services' state (dumpsys) and logcat",
+                                   "services' state (dumpsys) and logcat, also from before the last restart",
         },
         "blind_spots": ["only what Android lets USB debugging read: no app private data, no "
                         "deleted traces", "only crash records are read from the bug report",

@@ -54,7 +54,7 @@ from ..iocs import (TYPE_ANDROID_PROP, TYPE_APP_CERT, TYPE_APP_ID, TYPE_DOMAIN, 
 from ..devicetraces import (DT_CELLEBRITE_USB, dt_android_path_indicators,
                             dt_android_property_indicators, dt_android_usb, dt_usb_indicator)
 from ..localpaths import path_problem
-from ..result import EV_CONTACTED, EV_DEVICE_LOG, EV_ON_DEVICE, EV_RECEIVED, EV_REFERENCED, Hit, Lead, ModuleResult
+from ..result import EV_CONFIGURED, EV_CONTACTED, EV_DEVICE_LOG, EV_ON_DEVICE, EV_RECEIVED, EV_REFERENCED, Hit, Lead, ModuleResult
 from ..result import DOOR_CLOSED, DOOR_OPEN, Door
 from ..contract import sanitize_untrusted
 from ..isdidata import ISDI_APP_FLAGS
@@ -484,6 +484,55 @@ def _an_magisk(r, folder):
         r.add_lead(Lead("android:root", "magisk_modules/manifest.json",
                         "Magisk modules installed (add-ons that change the phone's system with root access): "
                         + ", ".join(names)[:400], _AN_WHY_ROOT))
+
+
+_AN_INIT_FILES = 500
+_AN_INIT_BYTES = 1024 * 1024
+_AN_WHY_INIT = ("Scripts in /system/etc/init.d run with full system rights every time the phone starts. Custom "
+                "Android systems use them; on an ordinary phone there are none. Check you know who put each one "
+                "there.")
+
+
+def _an_init_scripts(r, ctx, folder):
+    """Startup scripts AndroidQF copied from /system/etc/init.d on a phone with root access (init_scripts/).
+    Listed as a lead; a spyware server or path written in one is a finding (the system was set up to use it)."""
+    base = os.path.join(folder, "init_scripts")
+    if not os.path.isdir(base) or os.path.islink(base):
+        return
+    names, skipped = [], 0
+    for current, dirs, files in os.walk(base, followlinks=False):
+        dirs[:] = sorted(d for d in dirs if not os.path.islink(os.path.join(current, d)))
+        for filename in sorted(files):
+            path = os.path.join(current, filename)
+            rel = os.path.relpath(path, base).replace(os.sep, "/")
+            if len(names) >= _AN_INIT_FILES or os.path.islink(path):   # links are not followed out of the folder
+                skipped += 1
+                continue
+            try:
+                with _an_open(path, "rb") as fh:
+                    data = fh.read(_AN_INIT_BYTES + 1)
+            except OSError:
+                skipped += 1
+                continue
+            names.append(sanitize_untrusted(rel)[:80])
+            if len(data) > _AN_INIT_BYTES:
+                r.could_not_run("android:root", "an init.d script is larger than this check reads; the rest of it "
+                                "was not searched: {}".format(names[-1]))
+                data = data[:_AN_INIT_BYTES]
+            low = data.lower()
+            for ind in ctx.iocs.search_bytes(low):
+                _an_hit(r, ind, "init.d script " + names[-1],
+                        "a startup script on the phone names it", evidence=EV_CONFIGURED)
+            text = data.decode("utf-8", "replace")
+            for ind in ctx.iocs.of_type(TYPE_FILE_PATH):
+                if ioc_path_mentioned(ind, text):
+                    _an_hit(r, ind, "init.d script " + names[-1],
+                            "a startup script on the phone names this spyware path", evidence=EV_CONFIGURED)
+    if skipped:
+        r.could_not_run("android:root", "{} init.d script(s) were not read".format(skipped))
+    if names:
+        r.add_lead(Lead("android:root", "init_scripts", "startup scripts in /system/etc/init.d: "
+                        + ", ".join(names)[:400], _AN_WHY_INIT))
 
 
 def _an_open(path, mode="r", **kwargs):
@@ -1528,8 +1577,12 @@ def _an_log_place(name, low, value):
 def _an_device_logs(r, ctx, folder, already):
     read = 0
     app_set, originals = _an_app_id_set(ctx)
-    for name in ("dumpsys.txt", "logcat.txt"):
+    # logcat_old.txt is the log from before the phone last restarted (AndroidQF runs "logcat -L"). Older AndroidQF
+    # releases and some phones have none, so only a file that is there is read; its absence is not a gap.
+    for name in ("dumpsys.txt", "logcat.txt", "logcat_old.txt"):
         path = os.path.join(folder, name)
+        if name == "logcat_old.txt" and not os.path.lexists(path):
+            continue
         try:
             with _an_open(path, "rb") as fh:
                 data = fh.read(_AN_MAX_LOG_BYTES + 1)
@@ -1860,6 +1913,7 @@ def _an_run_folder(ctx, folder) -> ModuleResult:
     guarded("android:files", _an_files, r, ctx, folder)
     guarded("android:root", _an_root, r, folder)
     guarded("android:root", _an_magisk, r, folder)
+    guarded("android:root", _an_init_scripts, r, ctx, folder)
     guarded("android:browser-history", _an_browser_history, r, ctx, folder)
     guarded("android:history", _an_history, r, ctx, sections)
     already = {h.indicator for h in r.hits}
