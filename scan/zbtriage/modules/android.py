@@ -535,6 +535,40 @@ def _an_init_scripts(r, ctx, folder):
                         + ", ".join(names)[:400], _AN_WHY_INIT))
 
 
+def _an_package_users(r, folder):
+    """Newer AndroidQF lists the apps of every Android user (a second user, a work profile) and records in
+    package_users.json whether each user's list was collected, partial or failed. A user whose list is incomplete
+    means apps there were not all compared: reported as not fully checked, never as clean."""
+    path = os.path.join(folder, "package_users.json")
+    if not os.path.lexists(path):
+        return
+    report = _an_load_json(path)
+    users = report.get("users") if isinstance(report, dict) else None
+    if not isinstance(users, list):
+        r.could_not_run("android:packages", "the list of the phone's users is not in a supported form, so apps of "
+                        "other users or a work profile may not all have been compared")
+        return
+    if report.get("enumeration_error"):
+        r.could_not_run("android:packages", "the phone's users could not all be listed, so apps of other users or a "
+                        "work profile may not have been compared")
+    names = []
+    for user in users[:64]:
+        if not isinstance(user, dict):
+            continue
+        label = "{} {}".format(user.get("id"), sanitize_untrusted(str(user.get("name") or ""))[:40]).strip()
+        names.append(label)
+        status = user.get("inventory_status")
+        if status == "partial":
+            r.could_not_run("android:packages", "the app list of user {} was only partly collected, so some of its "
+                            "apps were not compared".format(label))
+        elif status == "failed":
+            r.could_not_run("android:packages", "the app list of user {} could not be collected, so its apps were "
+                            "not compared".format(label))
+    if len(names) > 1:
+        r.note("android: apps were listed for {} users on this phone (a second user or a work profile): {}".format(
+            len(names), ", ".join(names)))
+
+
 def _an_open(path, mode="r", **kwargs):
     return open(_an_local_file(path), mode, **kwargs)
 
@@ -1906,6 +1940,7 @@ def _an_run_folder(ctx, folder) -> ModuleResult:
                 hit.artifact = os.path.join(folder, source)
 
     guarded("android:packages", _an_packages, r, ctx, folder, info)
+    guarded("android:packages", _an_package_users, r, folder)
     guarded("android:processes", _an_processes, r, ctx, folder)
     guarded("android:properties", _an_properties, r, ctx, props)
     guarded("android:settings", _an_settings, r, settings, info)

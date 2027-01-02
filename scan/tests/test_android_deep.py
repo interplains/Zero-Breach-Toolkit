@@ -651,3 +651,37 @@ class TestInitScripts(unittest.TestCase):
     def test_no_scripts_folder_says_nothing(self):
         r = check(collection(spy=False))
         self.assertFalse([l for l in r.leads if "init.d" in l.what])
+
+
+class TestPackageUsers(unittest.TestCase):
+    def _users(self, folder, users, error=""):
+        with open(os.path.join(folder, "package_users.json"), "w", encoding="utf-8") as fh:
+            json.dump({"users": users, "enumeration_error": error} if error else {"users": users}, fh)
+
+    def _gaps(self, r):
+        return [c.reason for c in r.checks if c.name == "android:packages" and not c.ran]
+
+    def test_incomplete_work_profile_list_is_a_gap(self):
+        d = collection(spy=True)
+        self._users(d, [{"id": 0, "name": "Owner", "running": True, "inventory_status": "collected"},
+                        {"id": 10, "name": "Work profile", "running": False, "inventory_status": "failed",
+                         "error": "user not running"},
+                        {"id": 11, "name": "Guest", "running": True, "inventory_status": "partial"}])
+        r = check(d)
+        gaps = " | ".join(self._gaps(r))
+        self.assertIn("user 10 Work profile could not be collected", gaps)
+        self.assertIn("user 11 Guest was only partly collected", gaps)
+        self.assertTrue(any("listed for 3 users" in n for n in r.notes))
+        self.assertIn("com.spy.app", [h.indicator for h in r.hits])
+
+    def test_user_list_error_is_a_gap(self):
+        d = collection(spy=False)
+        self._users(d, [{"id": 0, "name": "Owner", "inventory_status": "collected"}], error="pm list users failed")
+        self.assertTrue(any("could not all be listed" in g for g in self._gaps(check(d))))
+
+    def test_single_complete_user_says_nothing(self):
+        d = collection(spy=False)
+        self._users(d, [{"id": 0, "name": "Owner", "inventory_status": "collected"}])
+        r = check(d)
+        self.assertFalse([g for g in self._gaps(r) if "user" in g])
+        self.assertFalse([n for n in r.notes if "users on this phone" in n])
