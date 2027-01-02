@@ -1,5 +1,18 @@
 # Changelog
 
+## 3.0.7
+
+- New: the Coruna and DarkSword iPhone exploit kits, which iVerify found served through the front pages of hacked
+  news sites (11 December 2026): 26 domains of the kits' operators and 8 file fingerprints, built in, so they are
+  checked offline too. The hacked news sites are victims and are not listed. The domains are reviewed a year after
+  publication.
+- Phone check page: the two Pyodide scripts now run from the copies checked against the page's list of
+  fingerprints, instead of being downloaded a second time. The page says "Sealed" only when it can also show that
+  the browser applies the checker's no-connection policy; when it cannot confirm that, Start stays off until you
+  tick a box saying you want to check anyway (GHSA-97qh-5832-pcj2). The live page has had these changes since
+  2 January 2027.
+- CONTRIBUTING.md explains how accepted pull requests are applied as signed commits, with credit.
+
 ## 3.0.6
 
 - Windows "Fix it" (thanks to Spiral6298): putting a setting back no longer runs a command saved in the undo record.
