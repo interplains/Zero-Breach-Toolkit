@@ -133,6 +133,26 @@ class TestDeepFindings(unittest.TestCase):
 
 
 class TestSideloadPowersAndFootprint(unittest.TestCase):
+    def test_accessibility_service_of_a_second_user_is_seen(self):
+        d = collection(spy=False)
+        add_dumpsys(d, accessibility="ACCESSIBILITY MANAGER (dumpsys accessibility)\n"
+                                     "User state[\n     attributes:{id=0, touchExplorationEnabled=false}\n"
+                                     "     Enabled services:{}\n]\n"
+                                     "User state[\n     attributes:{id=10, touchExplorationEnabled=false}\n"
+                                     "     Enabled services:{{com.example.launcher/.Watch}}\n]\n")
+        leads = [l for l in check(d).leads if "com.example.launcher" in l.what]
+        self.assertTrue(leads and "accessibility access" in leads[0].what)
+
+    def test_timed_out_service_dump_is_reported_not_clean(self):
+        d = collection(spy=False)
+        add_dumpsys(d, package="Packages:\n  Package [com.example.launcher] (1a):\n"
+                               "*** SERVICE 'package' DUMP TIMEOUT (10000ms) EXPIRED ***\n",
+                    batterystats="  Daily stats:\n")
+        r = check(d)
+        gaps = [c.reason for c in r.checks if c.name == "android:packages" and not c.ran]
+        self.assertTrue(any("record of package timed out" in g for g in gaps), gaps)
+        self.assertFalse(any("timed out" in c.reason for c in r.checks if c.name == "android:history"))
+
     def test_powers_are_spelled_out(self):
         d = collection(spy=False, enabled_notification_listeners="com.example.launcher/.N")
         add_dumpsys(d,

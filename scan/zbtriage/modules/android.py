@@ -340,6 +340,21 @@ _AN_VENDOR_APP_LISTS = re.compile(
     rb"(?:[ \t]+[A-Za-z0-9_.]+[ \t\r]*(?:\n|\Z))+", re.M)
 
 
+# dumpsys prints this when a service did not finish its dump in time (AOSP frameworks/native/cmds/dumpsys). What
+# that service recorded is then cut short, so the checks built on it are reported as incomplete, never as clean.
+_AN_DUMP_TIMEOUT = re.compile(r"^\*\*\* SERVICE '([^'\n]{1,200})' DUMP TIMEOUT \(\d+ ?ms\) EXPIRED \*\*\*", re.M)
+_AN_TIMEOUT_CHECK = {"package": "android:packages", "appops": "android:packages",
+                     "accessibility": "android:packages", "device_policy": "android:packages",
+                     "deviceidle": "android:packages", "batterystats": "android:history"}
+
+
+def _an_dump_timeouts(r, text):
+    for service in sorted(set(_AN_DUMP_TIMEOUT.findall(text))):
+        r.could_not_run(_AN_TIMEOUT_CHECK.get(service, "android:device-logs"),
+                        "the phone's record of {} timed out while it was being collected, so it may be "
+                        "incomplete".format(sanitize_untrusted(service)[:80]))
+
+
 def _an_sections(text):
     """dumpsys output split into {service name: body}."""
     text = text.replace("\r\n", "\n")
@@ -1517,8 +1532,9 @@ def _an_run_folder(ctx, folder) -> ModuleResult:
         r.note("android: collection made {}".format(str(started)[:19]))
 
     try:
-        sections = _an_sections(_an_read(os.path.join(folder, "dumpsys.txt"),
-                                        _AN_MAX_LOG_BYTES).decode("utf-8", "replace"))
+        dumpsys_text = _an_read(os.path.join(folder, "dumpsys.txt"), _AN_MAX_LOG_BYTES).decode("utf-8", "replace")
+        sections = _an_sections(dumpsys_text)
+        _an_dump_timeouts(r, dumpsys_text)
     except (OSError, ValueError) as exc:
         sections = {}
         r.could_not_run("android:history", "dumpsys metadata: {}".format(_an_why(exc)))
@@ -1535,8 +1551,10 @@ def _an_run_folder(ctx, folder) -> ModuleResult:
     except (OSError, ValueError, AttributeError, TypeError, RecursionError):
         third_party = set()
     access = re.findall(r"\{?([\w.]+)/", settings.get("enabled_accessibility_services", ""))
-    access += re.findall(r"\{([\w.]+)/", sections.get("accessibility", "").split(
-        "Enabled services:", 1)[-1].split("\n", 1)[0])
+    # Every user's "Enabled services:" line: a second user or a work profile has its own block, and a service
+    # switched on there has the same power over what happens in that profile.
+    for enabled in re.findall(r"Enabled services:([^\n]*)", sections.get("accessibility", "")):
+        access += re.findall(r"\{([\w.]+)/", enabled)
     info = {
         "installed": _an_install_times(sections.get("package", "")),
         "receivers": _an_receivers(sections.get("package", "")),
