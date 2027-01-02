@@ -269,16 +269,34 @@ def _an_integrity(r, folder):
     root = os.path.abspath(folder)
     deadline = time.monotonic() + _AN_HASHLIST_SECONDS
     matched, changed, missing, odd = 0, [], [], 0
+    # Current AndroidQF lists each file by its name inside the collection ("dumpsys.txt"); AndroidQF 1.6 and
+    # older wrote the full path it walked ("/home/x/androidqf/<id>/dumpsys.txt" or a Windows path). The
+    # folder part every row shares is dropped, so both read as names inside this collection.
+    entries = []
     for row in rows[:_AN_HASHLIST_ROWS]:
-        if not row:
+        if not row or (len(row) == 2 and row[0].strip().lower() in ("path", "name", "file")
+                       and row[1].strip().lower() in ("sha256", "hash")):
+            continue            # an empty line, or a header row
+        digest = row[1].strip().lower() if len(row) == 2 else ""
+        parts = row[0].replace("\\", "/").strip().split("/")
+        if len(row) != 2 or not re.fullmatch(r"[0-9a-f]{64}", digest) or "\x00" in row[0] or not parts[-1]:
+            odd += 1
             continue
-        name, digest = (row + ["", ""])[:2]
-        digest = digest.strip().lower()
-        rel = name.replace("\\", "/").lstrip()
+        entries.append((parts, digest))
+    prefix = 0
+    if entries and any(p[0] in ("", ".") or ":" in p[0] for p, _d in entries):
+        dirs = [p[:-1] for p, _d in entries]
+        while all(len(d) > prefix and d[prefix] == dirs[0][prefix] for d in dirs):
+            prefix += 1
+    for parts, digest in entries:
+        rel = "/".join(parts[prefix:])
+        # AndroidQF's own list (hashed while it was being written, by 1.6 and older) and its own log are not
+        # records from the phone.
+        if rel in ("hashes.csv", "command.log"):
+            continue
         # Names come from the collection itself: only plain relative paths inside the folder are followed (no
         # drive letters or streams - "C:" would change drive on Windows - and no "..").
-        if (len(row) != 2 or not re.fullmatch(r"[0-9a-f]{64}", digest) or not rel or rel.startswith("/")
-                or ":" in rel or any(part in ("", ".", "..") for part in rel.split("/"))):
+        if (not rel or ":" in rel or any(part in ("", ".", "..") for part in rel.split("/"))):
             odd += 1
             continue
         target = os.path.abspath(os.path.join(root, *rel.split("/")))
@@ -297,7 +315,7 @@ def _an_integrity(r, folder):
         except FileNotFoundError:
             missing.append(rel)
             continue
-        except OSError:
+        except (OSError, ValueError):
             odd += 1
             continue
         if sha.hexdigest() == digest:
@@ -625,6 +643,17 @@ def _an_text_tombstone(head):
     return (ts.group(1) if ts else ""), identity
 
 
+# What reading one damaged zip member can raise. LZMA-compressed members raise lzma.LZMAError; a Python built
+# without lzma cannot open them at all (NotImplementedError), so the name is only added where it exists.
+try:
+    import lzma as _an_lzma
+    _AN_MEMBER_ERRORS = (OSError, EOFError, zipfile.BadZipFile, zlib.error, RuntimeError, NotImplementedError,
+                         ValueError, _an_lzma.LZMAError)
+except ImportError:  # pragma: no cover - Python built without lzma
+    _AN_MEMBER_ERRORS = (OSError, EOFError, zipfile.BadZipFile, zlib.error, RuntimeError, NotImplementedError,
+                         ValueError)
+
+
 def _an_tombstones(folder):
     """[(name, timestamp, identity)] of crash records in bugreport.zip, one per
     tombstone: a text record and its `.pb` twin (same tombstone_NN) are one.
@@ -651,8 +680,7 @@ def _an_tombstones(folder):
                     # that record: it is counted as unreadable, and the other crash records are still read.
                     with z.open(name) as member:
                         raw = member.read(8192)
-                except (OSError, EOFError, zipfile.BadZipFile, zlib.error, RuntimeError, NotImplementedError,
-                        ValueError):
+                except _AN_MEMBER_ERRORS:
                     raw = None
                 try:
                     if raw is None:
@@ -1606,7 +1634,11 @@ def _an_run_folder(ctx, folder) -> ModuleResult:
     except (OSError, ValueError, RecursionError):
         started = ""
     r.submetrics["collected"] = 1
-    _an_integrity(r, folder)
+    try:
+        _an_integrity(r, folder)
+    except Exception as exc:  # noqa: BLE001 - a crafted list costs only this check, never the collection
+        r.could_not_run("android:collection-integrity", "the fingerprint comparison stopped: {}".format(
+            _an_why(exc)))
     if started:
         r.note("android: collection made {}".format(str(started)[:19]))
 

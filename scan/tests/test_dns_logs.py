@@ -182,3 +182,13 @@ def test_pihole_database_slow_view_stops_at_the_time_limit(tmp_path, monkeypatch
     assert time.monotonic() - started < 30
     gaps = [c for c in r.checks if not c.ran and c.name == "dns-log:pihole-FTL.db"]
     assert gaps and "time limit" in gaps[0].reason
+
+
+def test_time_limit_before_the_first_row_gives_one_clear_gap(tmp_path, monkeypatch):
+    db = tmp_path / "pihole-FTL.db"
+    _ftl(db, "CREATE VIEW queries AS SELECT id, timestamp, type, status, 'x.test' AS domain, '1.2.3.4' AS client "
+             "FROM query_storage")
+    monkeypatch.setattr(dnslogs, "_DL_DEADLINE", -1)
+    r = dnslogs.run(ctx([db]))
+    reasons = [c.reason for c in r.checks if not c.ran and c.name == "dns-log:pihole-FTL.db"]
+    assert reasons and all("time limit" in x for x in reasons), reasons

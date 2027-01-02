@@ -491,3 +491,44 @@ class TestCollectionIntegrity(unittest.TestCase):
     def test_no_list_says_nothing(self):
         r = check(collection(spy=False))
         self.assertFalse([c for c in r.checks if c.name == "android:collection-integrity"])
+
+    def test_old_androidqf_full_paths_and_its_own_files_are_understood(self):
+        # AndroidQF 1.6 and older: full walked paths, its own hashes.csv (hashed half-written) and command.log listed.
+        d = collection(spy=False)
+        for base in ("/home/someone/androidqf/3f2a9c", "C:\\Users\\someone\\androidqf\\3f2a9c"):
+            sep = "\\" if base.startswith("C:") else "/"
+            self._hashes(d, [(base + sep + "packages.json", self._sha(d, "packages.json")),
+                             (base + sep + "hashes.csv", "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"),
+                             (base + sep + "command.log", "1" * 64)])
+            r = check(d)
+            self.assertEqual(self._gaps(r), [], base)
+            self.assertTrue(any("1 files AndroidQF listed still match" in n for n in r.notes), base)
+
+    def test_header_row_and_a_crafted_name_cost_only_this_check(self):
+        d = collection(spy=True)
+        with open(os.path.join(d, "hashes.csv"), "w", encoding="utf-8", newline="") as fh:
+            fh.write("path,sha256\r\n")
+            fh.write("pack\x00ages.json,{}\r\n".format("a" * 64))
+            fh.write("packages.json,{}\r\n".format(self._sha(d, "packages.json")))
+        r = check(d)
+        self.assertIn("com.spy.app", [h.indicator for h in r.hits])      # the rest of the check still ran
+        self.assertEqual(self._gaps(r), ["1 entry(ies) of the fingerprint list could not be compared"])
+
+    def test_damaged_lzma_crash_record_costs_only_itself(self):
+        d = collection(spy=False)
+        path = os.path.join(d, "bugreport.zip")
+        with zipfile.ZipFile(path, "w") as z:
+            z.writestr(zipfile.ZipInfo("FS/data/tombstones/tombstone_01"), b"Cmdline: /system/bin/x\n" * 200,
+                       compress_type=zipfile.ZIP_LZMA)
+            z.writestr("FS/data/tombstones/tombstone_02",
+                       "Timestamp: 2026-09-20 12:33:31.7+0300\nCmdline: {}\n".format(SPY))
+            info = z.getinfo("FS/data/tombstones/tombstone_01")
+        blob = bytearray(open(path, "rb").read())
+        start = info.header_offset + 30 + len(info.filename.encode()) + len(info.extra)
+        for i in range(start + 4, start + 40):
+            blob[i] ^= 0x5A
+        open(path, "wb").write(bytes(blob))
+        r = check(d)
+        self.assertEqual([h.indicator for h in r.hits if h.indicator == SPY], [SPY])
+        gaps = [c.reason for c in r.checks if c.name == "android:crashes" and not c.ran]
+        self.assertTrue(gaps and "1 of 2 crash record" in gaps[0], gaps)

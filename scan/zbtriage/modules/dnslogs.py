@@ -304,9 +304,11 @@ def run(ctx) -> ModuleResult:
             r.could_not_run("dns-log:" + label, "the log could not be read: {}".format(str(exc)[:200]))
             continue
         if not entries:
-            r.could_not_run("dns-log:" + label, "no DNS records in a supported format were found in this file "
-                            "(dnsmasq/Pi-hole, Pi-hole database, AdGuard Home, BIND, Unbound, Windows DNS "
-                            "Server debug log or Zeek)")
+            # Unless a gap already says why nothing was read (the time limit stopped a database before its first row).
+            if not any(not c.ran and c.name == "dns-log:" + label for c in r.checks):
+                r.could_not_run("dns-log:" + label, "no DNS records in a supported format were found in this file "
+                                "(dnsmasq/Pi-hole, Pi-hole database, AdGuard Home, BIND, Unbound, Windows DNS "
+                                "Server debug log or Zeek)")
             continue
         if not any(c.name == "dns-log:" + label and not c.ran for c in r.checks):
             r.ran("dns-log:" + label)
