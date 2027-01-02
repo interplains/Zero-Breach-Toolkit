@@ -4385,5 +4385,18 @@
  "time limit reached; the remaining files were not compared with their recorded fingerprints": "సమయ పరిమితి చేరుకుంది; మిగిలిన ఫైల్‌లు వాటి నమోదైన వేలిముద్రలతో పోల్చబడలేదు",
  "{} entry(ies) of the fingerprint list could not be compared": "వేలిముద్రల జాబితాలోని {} నమోదు(ల)ను పోల్చడం సాధ్యం కాలేదు",
  "{} file(s) AndroidQF listed are missing from the collection: {}": "AndroidQF జాబితా చేసిన {} ఫైల్(లు) సేకరణలో లేవు: {}",
- "{} file(s) differ from the fingerprints AndroidQF recorded when it made the collection, so they were changed or damaged afterwards: {}": "{} ఫైల్(లు) సేకరణను చేసినప్పుడు AndroidQF నమోదు చేసిన వేలిముద్రలకు భిన్నంగా ఉన్నాయి, కాబట్టి అవి తర్వాత మార్చబడ్డాయి లేదా దెబ్బతిన్నాయి: {}"
+ "{} file(s) differ from the fingerprints AndroidQF recorded when it made the collection, so they were changed or damaged afterwards: {}": "{} ఫైల్(లు) సేకరణను చేసినప్పుడు AndroidQF నమోదు చేసిన వేలిముద్రలకు భిన్నంగా ఉన్నాయి, కాబట్టి అవి తర్వాత మార్చబడ్డాయి లేదా దెబ్బతిన్నాయి: {}",
+ " - switched off": " - ఆఫ్ చేయబడింది",
+ "Magisk modules installed (add-ons that change the phone's system with root access): ": "ఇన్‌స్టాల్ చేసిన Magisk మాడ్యూల్స్ (root యాక్సెస్‌తో ఫోన్ సిస్టమ్‌ను మార్చే యాడ్-ఆన్‌లు): ",
+ "address in the browser history: ": "బ్రౌజర్ చరిత్రలోని చిరునామా: ",
+ "an entry in the list of collected browser histories is not usable": "సేకరించిన బ్రౌజర్ చరిత్రల జాబితాలోని ఒక నమోదు ఉపయోగించలేనిది",
+ "android: AndroidQF found no browser history it could collect": "android: AndroidQF సేకరించగల బ్రౌజర్ చరిత్ర ఏదీ కనుగొనలేదు",
+ "android: browser history was not collected: AndroidQF can copy it only from a phone with root access": "android: బ్రౌజర్ చరిత్ర సేకరించబడలేదు: root యాక్సెస్ ఉన్న ఫోన్ నుండి మాత్రమే AndroidQF దాన్ని కాపీ చేయగలదు",
+ "more browser histories were collected than this check reads; the rest were not searched": "ఈ తనిఖీ చదివే వాటికంటే ఎక్కువ బ్రౌజర్ చరిత్రలు సేకరించబడ్డాయి; మిగిలినవి పరిశీలించబడలేదు",
+ "the Magisk module list is not in a supported form": "Magisk మాడ్యూల్ జాబితా మద్దతు ఉన్న రూపంలో లేదు",
+ "the fingerprint comparison stopped: {}": "వేలిముద్రల పోలిక ఆగిపోయింది: {}",
+ "the history has no table of visited addresses": "చరిత్రలో సందర్శించిన చిరునామాల పట్టిక లేదు",
+ "the list of collected browser histories is not in a supported form": "సేకరించిన బ్రౌజర్ చరిత్రల జాబితా మద్దతు ఉన్న రూపంలో లేదు",
+ "{} history could not be read: {}": "{} చరిత్రను చదవలేకపోయాము: {}",
+ "{}: the history file's place in the collection is not usable": "{}: సేకరణలో చరిత్ర ఫైల్ స్థానం ఉపయోగించలేనిది"
 }

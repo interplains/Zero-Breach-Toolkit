@@ -4384,5 +4384,18 @@
  "time limit reached; the remaining files were not compared with their recorded fingerprints": "நேர வரம்பு எட்டப்பட்டது; மீதமுள்ள கோப்புகள் அவற்றின் பதிவு செய்யப்பட்ட கைரேகைகளுடன் ஒப்பிடப்படவில்லை",
  "{} entry(ies) of the fingerprint list could not be compared": "கைரேகைப் பட்டியலின் {} உள்ளீடு(களை) ஒப்பிட முடியவில்லை",
  "{} file(s) AndroidQF listed are missing from the collection: {}": "AndroidQF பட்டியலிட்ட {} கோப்பு(கள்) சேகரிப்பில் இல்லை: {}",
- "{} file(s) differ from the fingerprints AndroidQF recorded when it made the collection, so they were changed or damaged afterwards: {}": "{} கோப்பு(கள்) சேகரிப்பை உருவாக்கியபோது AndroidQF பதிவு செய்த கைரேகைகளிலிருந்து வேறுபடுகின்றன, எனவே அவை பின்னர் மாற்றப்பட்டன அல்லது சேதமடைந்தன: {}"
+ "{} file(s) differ from the fingerprints AndroidQF recorded when it made the collection, so they were changed or damaged afterwards: {}": "{} கோப்பு(கள்) சேகரிப்பை உருவாக்கியபோது AndroidQF பதிவு செய்த கைரேகைகளிலிருந்து வேறுபடுகின்றன, எனவே அவை பின்னர் மாற்றப்பட்டன அல்லது சேதமடைந்தன: {}",
+ " - switched off": " - அணைக்கப்பட்டது",
+ "Magisk modules installed (add-ons that change the phone's system with root access): ": "நிறுவப்பட்ட Magisk தொகுதிகள் (root அணுகலுடன் தொலைபேசியின் அமைப்பை மாற்றும் கூடுதல் இணைப்புகள்): ",
+ "address in the browser history: ": "உலாவி வரலாற்றில் உள்ள முகவரி: ",
+ "an entry in the list of collected browser histories is not usable": "சேகரிக்கப்பட்ட உலாவி வரலாறுகளின் பட்டியலில் உள்ள ஒரு பதிவு பயன்படுத்த முடியாதது",
+ "android: AndroidQF found no browser history it could collect": "android: AndroidQF சேகரிக்கக்கூடிய எந்த உலாவி வரலாற்றையும் கண்டறியவில்லை",
+ "android: browser history was not collected: AndroidQF can copy it only from a phone with root access": "android: உலாவி வரலாறு சேகரிக்கப்படவில்லை: root அணுகல் உள்ள தொலைபேசியிலிருந்து மட்டுமே AndroidQF அதை நகலெடுக்க முடியும்",
+ "more browser histories were collected than this check reads; the rest were not searched": "இந்தச் சோதனை படிப்பதை விட அதிகமான உலாவி வரலாறுகள் சேகரிக்கப்பட்டன; மீதமுள்ளவை தேடப்படவில்லை",
+ "the Magisk module list is not in a supported form": "Magisk தொகுதிப் பட்டியல் ஆதரிக்கப்படும் வடிவத்தில் இல்லை",
+ "the fingerprint comparison stopped: {}": "கைரேகை ஒப்பீடு நின்றுவிட்டது: {}",
+ "the history has no table of visited addresses": "வரலாற்றில் பார்வையிட்ட முகவரிகளின் அட்டவணை இல்லை",
+ "the list of collected browser histories is not in a supported form": "சேகரிக்கப்பட்ட உலாவி வரலாறுகளின் பட்டியல் ஆதரிக்கப்படும் வடிவத்தில் இல்லை",
+ "{} history could not be read: {}": "{} வரலாற்றைப் படிக்க முடியவில்லை: {}",
+ "{}: the history file's place in the collection is not usable": "{}: சேகரிப்பில் வரலாற்றுக் கோப்பின் இடம் பயன்படுத்த முடியாதது"
 }

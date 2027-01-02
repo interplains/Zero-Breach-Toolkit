@@ -4385,5 +4385,18 @@
  "time limit reached; the remaining files were not compared with their recorded fingerprints": "had masa dicapai; fail selebihnya tidak dibandingkan dengan cap jari yang direkodkan",
  "{} entry(ies) of the fingerprint list could not be compared": "{} entri dalam senarai cap jari tidak dapat dibandingkan",
  "{} file(s) AndroidQF listed are missing from the collection: {}": "{} fail yang disenaraikan oleh AndroidQF tiada dalam pengumpulan: {}",
- "{} file(s) differ from the fingerprints AndroidQF recorded when it made the collection, so they were changed or damaged afterwards: {}": "{} fail berbeza daripada cap jari yang direkodkan oleh AndroidQF semasa membuat pengumpulan, jadi ia telah diubah atau rosak selepas itu: {}"
+ "{} file(s) differ from the fingerprints AndroidQF recorded when it made the collection, so they were changed or damaged afterwards: {}": "{} fail berbeza daripada cap jari yang direkodkan oleh AndroidQF semasa membuat pengumpulan, jadi ia telah diubah atau rosak selepas itu: {}",
+ " - switched off": " - dimatikan",
+ "Magisk modules installed (add-ons that change the phone's system with root access): ": "Modul Magisk yang dipasang (tambahan yang mengubah sistem telefon dengan akses root): ",
+ "address in the browser history: ": "alamat dalam sejarah pelayar: ",
+ "an entry in the list of collected browser histories is not usable": "satu entri dalam senarai sejarah pelayar yang dikumpul tidak boleh digunakan",
+ "android: AndroidQF found no browser history it could collect": "android: AndroidQF tidak menemui sebarang sejarah pelayar yang dapat dikumpulkannya",
+ "android: browser history was not collected: AndroidQF can copy it only from a phone with root access": "android: sejarah pelayar tidak dikumpul: AndroidQF hanya boleh menyalinnya daripada telefon yang mempunyai akses root",
+ "more browser histories were collected than this check reads; the rest were not searched": "lebih banyak sejarah pelayar dikumpul daripada yang dibaca oleh semakan ini; selebihnya tidak dicari",
+ "the Magisk module list is not in a supported form": "senarai modul Magisk tidak dalam bentuk yang disokong",
+ "the fingerprint comparison stopped: {}": "perbandingan cap jari terhenti: {}",
+ "the history has no table of visited addresses": "sejarah itu tiada jadual alamat yang dilawati",
+ "the list of collected browser histories is not in a supported form": "senarai sejarah pelayar yang dikumpul tidak dalam bentuk yang disokong",
+ "{} history could not be read: {}": "sejarah {} tidak dapat dibaca: {}",
+ "{}: the history file's place in the collection is not usable": "{}: lokasi fail sejarah dalam pengumpulan tidak boleh digunakan"
 }

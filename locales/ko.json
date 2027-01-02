@@ -4385,5 +4385,18 @@
  "time limit reached; the remaining files were not compared with their recorded fingerprints": "시간 제한에 도달했습니다. 나머지 파일은 기록된 지문과 비교하지 않았습니다",
  "{} entry(ies) of the fingerprint list could not be compared": "지문 목록의 항목 {}개를 비교할 수 없었습니다",
  "{} file(s) AndroidQF listed are missing from the collection: {}": "AndroidQF가 나열한 파일 {}개가 수집에 없습니다: {}",
- "{} file(s) differ from the fingerprints AndroidQF recorded when it made the collection, so they were changed or damaged afterwards: {}": "파일 {}개가 AndroidQF가 수집 당시 기록한 지문과 다르므로, 그 이후에 변경되었거나 손상되었습니다: {}"
+ "{} file(s) differ from the fingerprints AndroidQF recorded when it made the collection, so they were changed or damaged afterwards: {}": "파일 {}개가 AndroidQF가 수집 당시 기록한 지문과 다르므로, 그 이후에 변경되었거나 손상되었습니다: {}",
+ " - switched off": " - 꺼짐",
+ "Magisk modules installed (add-ons that change the phone's system with root access): ": "설치된 Magisk 모듈(root 권한으로 휴대폰 시스템을 변경하는 추가 기능): ",
+ "address in the browser history: ": "브라우저 기록의 주소: ",
+ "an entry in the list of collected browser histories is not usable": "수집된 브라우저 기록 목록의 항목 하나를 사용할 수 없습니다",
+ "android: AndroidQF found no browser history it could collect": "android: AndroidQF가 수집할 수 있는 브라우저 기록을 찾지 못했습니다",
+ "android: browser history was not collected: AndroidQF can copy it only from a phone with root access": "android: 브라우저 기록이 수집되지 않았습니다: AndroidQF는 root 권한이 있는 휴대폰에서만 이를 복사할 수 있습니다",
+ "more browser histories were collected than this check reads; the rest were not searched": "이 점검이 읽는 것보다 많은 브라우저 기록이 수집되었습니다. 나머지는 검색되지 않았습니다",
+ "the Magisk module list is not in a supported form": "Magisk 모듈 목록이 지원되는 형식이 아닙니다",
+ "the fingerprint comparison stopped: {}": "지문 비교가 중단되었습니다: {}",
+ "the history has no table of visited addresses": "기록에 방문한 주소 테이블이 없습니다",
+ "the list of collected browser histories is not in a supported form": "수집된 브라우저 기록 목록이 지원되는 형식이 아닙니다",
+ "{} history could not be read: {}": "{} 기록을 읽을 수 없습니다: {}",
+ "{}: the history file's place in the collection is not usable": "{}: 수집 내 기록 파일의 위치를 사용할 수 없습니다"
 }

@@ -4385,5 +4385,18 @@
  "time limit reached; the remaining files were not compared with their recorded fingerprints": "limita de timp a fost atinsă; fișierele rămase nu au fost comparate cu amprentele lor înregistrate",
  "{} entry(ies) of the fingerprint list could not be compared": "{} intrare/intrări din lista de amprente nu au putut fi comparate",
  "{} file(s) AndroidQF listed are missing from the collection: {}": "{} fișier(e) listate de AndroidQF lipsesc din colectare: {}",
- "{} file(s) differ from the fingerprints AndroidQF recorded when it made the collection, so they were changed or damaged afterwards: {}": "{} fișier(e) diferă de amprentele înregistrate de AndroidQF când a făcut colectarea, așa că au fost modificate sau deteriorate ulterior: {}"
+ "{} file(s) differ from the fingerprints AndroidQF recorded when it made the collection, so they were changed or damaged afterwards: {}": "{} fișier(e) diferă de amprentele înregistrate de AndroidQF când a făcut colectarea, așa că au fost modificate sau deteriorate ulterior: {}",
+ " - switched off": " - dezactivat",
+ "Magisk modules installed (add-ons that change the phone's system with root access): ": "Module Magisk instalate (suplimente care modifică sistemul telefonului cu acces root): ",
+ "address in the browser history: ": "adresă în istoricul browserului: ",
+ "an entry in the list of collected browser histories is not usable": "o intrare din lista istoricelor de browser colectate nu poate fi folosită",
+ "android: AndroidQF found no browser history it could collect": "android: AndroidQF nu a găsit niciun istoric de browser pe care să-l poată colecta",
+ "android: browser history was not collected: AndroidQF can copy it only from a phone with root access": "android: istoricul browserului nu a fost colectat: AndroidQF îl poate copia doar de pe un telefon cu acces root",
+ "more browser histories were collected than this check reads; the rest were not searched": "au fost colectate mai multe istorice de browser decât citește această verificare; restul nu au fost căutate",
+ "the Magisk module list is not in a supported form": "lista modulelor Magisk nu este într-o formă acceptată",
+ "the fingerprint comparison stopped: {}": "compararea amprentelor s-a oprit: {}",
+ "the history has no table of visited addresses": "istoricul nu are un tabel al adreselor vizitate",
+ "the list of collected browser histories is not in a supported form": "lista istoricelor de browser colectate nu este într-o formă acceptată",
+ "{} history could not be read: {}": "istoricul {} nu a putut fi citit: {}",
+ "{}: the history file's place in the collection is not usable": "{}: locul fișierului de istoric în colectare nu poate fi folosit"
 }

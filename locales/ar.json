@@ -4385,5 +4385,18 @@
  "time limit reached; the remaining files were not compared with their recorded fingerprints": "بلغ الحد الزمني؛ لم تتم مقارنة الملفات المتبقية ببصماتها المسجّلة",
  "{} entry(ies) of the fingerprint list could not be compared": "تعذّرت مقارنة {} من إدخالات قائمة البصمات",
  "{} file(s) AndroidQF listed are missing from the collection: {}": "{} من الملفات التي أدرجها AndroidQF مفقودة من عملية الجمع: {}",
- "{} file(s) differ from the fingerprints AndroidQF recorded when it made the collection, so they were changed or damaged afterwards: {}": "{} من الملفات تختلف عن البصمات التي سجّلها AndroidQF عند إنشاء عملية الجمع، لذا فقد غُيّرت أو تلفت بعد ذلك: {}"
+ "{} file(s) differ from the fingerprints AndroidQF recorded when it made the collection, so they were changed or damaged afterwards: {}": "{} من الملفات تختلف عن البصمات التي سجّلها AndroidQF عند إنشاء عملية الجمع، لذا فقد غُيّرت أو تلفت بعد ذلك: {}",
+ " - switched off": " - مُعطّل",
+ "Magisk modules installed (add-ons that change the phone's system with root access): ": "وحدات Magisk المثبّتة (إضافات تغيّر نظام الهاتف بصلاحيات root): ",
+ "address in the browser history: ": "عنوان في سجل المتصفح: ",
+ "an entry in the list of collected browser histories is not usable": "أحد الإدخالات في قائمة سجلات المتصفح التي تم جمعها غير قابل للاستخدام",
+ "android: AndroidQF found no browser history it could collect": "android: لم يجد AndroidQF أي سجل متصفح يمكنه جمعه",
+ "android: browser history was not collected: AndroidQF can copy it only from a phone with root access": "android: لم يتم جمع سجل المتصفح: لا يستطيع AndroidQF نسخه إلا من هاتف يملك صلاحيات root",
+ "more browser histories were collected than this check reads; the rest were not searched": "تم جمع سجلات متصفح أكثر مما يقرؤه هذا الفحص؛ ولم يُبحث في الباقي",
+ "the Magisk module list is not in a supported form": "قائمة وحدات Magisk ليست بصيغة مدعومة",
+ "the fingerprint comparison stopped: {}": "توقفت مقارنة البصمات: {}",
+ "the history has no table of visited addresses": "لا يحتوي السجل على جدول للعناوين التي تمت زيارتها",
+ "the list of collected browser histories is not in a supported form": "قائمة سجلات المتصفح التي تم جمعها ليست بصيغة مدعومة",
+ "{} history could not be read: {}": "تعذّرت قراءة سجل {}: {}",
+ "{}: the history file's place in the collection is not usable": "{}: موضع ملف السجل في عملية الجمع غير قابل للاستخدام"
 }

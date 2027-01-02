@@ -4385,5 +4385,18 @@
  "time limit reached; the remaining files were not compared with their recorded fingerprints": "достигнут лимит времени; остальные файлы не сравнивались с их записанными отпечатками",
  "{} entry(ies) of the fingerprint list could not be compared": "{} записей списка отпечатков не удалось сравнить",
  "{} file(s) AndroidQF listed are missing from the collection: {}": "{} файлов, перечисленных AndroidQF, отсутствуют в коллекции: {}",
- "{} file(s) differ from the fingerprints AndroidQF recorded when it made the collection, so they were changed or damaged afterwards: {}": "{} файлов отличаются от отпечатков, записанных AndroidQF при создании коллекции, значит, их изменили или повредили позже: {}"
+ "{} file(s) differ from the fingerprints AndroidQF recorded when it made the collection, so they were changed or damaged afterwards: {}": "{} файлов отличаются от отпечатков, записанных AndroidQF при создании коллекции, значит, их изменили или повредили позже: {}",
+ " - switched off": " - отключён",
+ "Magisk modules installed (add-ons that change the phone's system with root access): ": "Установленные модули Magisk (дополнения, которые изменяют систему телефона с правами root): ",
+ "address in the browser history: ": "адрес в истории браузера: ",
+ "an entry in the list of collected browser histories is not usable": "одна из записей в списке собранных историй браузеров непригодна для использования",
+ "android: AndroidQF found no browser history it could collect": "android: AndroidQF не нашёл истории браузера, которую мог бы собрать",
+ "android: browser history was not collected: AndroidQF can copy it only from a phone with root access": "android: история браузера не собрана: AndroidQF может скопировать её только с телефона с правами root",
+ "more browser histories were collected than this check reads; the rest were not searched": "собрано больше историй браузеров, чем читает эта проверка; остальные не проверялись",
+ "the Magisk module list is not in a supported form": "список модулей Magisk имеет неподдерживаемый формат",
+ "the fingerprint comparison stopped: {}": "сравнение отпечатков прервано: {}",
+ "the history has no table of visited addresses": "в истории нет таблицы посещённых адресов",
+ "the list of collected browser histories is not in a supported form": "список собранных историй браузеров имеет неподдерживаемый формат",
+ "{} history could not be read: {}": "историю {} не удалось прочитать: {}",
+ "{}: the history file's place in the collection is not usable": "{}: расположение файла истории в сборе непригодно для использования"
 }

@@ -4385,5 +4385,18 @@
  "time limit reached; the remaining files were not compared with their recorded fingerprints": "Zeitlimit erreicht; die übrigen Dateien wurden nicht mit ihren aufgezeichneten Fingerabdrücken verglichen",
  "{} entry(ies) of the fingerprint list could not be compared": "{} Eintrag/Einträge der Fingerabdruckliste konnten nicht verglichen werden",
  "{} file(s) AndroidQF listed are missing from the collection: {}": "{} von AndroidQF aufgelistete Datei(en) fehlen in der Erfassung: {}",
- "{} file(s) differ from the fingerprints AndroidQF recorded when it made the collection, so they were changed or damaged afterwards: {}": "{} Datei(en) weichen von den Fingerabdrücken ab, die AndroidQF beim Erstellen der Erfassung aufgezeichnet hat, wurden also danach geändert oder beschädigt: {}"
+ "{} file(s) differ from the fingerprints AndroidQF recorded when it made the collection, so they were changed or damaged afterwards: {}": "{} Datei(en) weichen von den Fingerabdrücken ab, die AndroidQF beim Erstellen der Erfassung aufgezeichnet hat, wurden also danach geändert oder beschädigt: {}",
+ " - switched off": " - ausgeschaltet",
+ "Magisk modules installed (add-ons that change the phone's system with root access): ": "Installierte Magisk-Module (Erweiterungen, die das System des Telefons mit Root-Zugriff verändern): ",
+ "address in the browser history: ": "Adresse im Browserverlauf: ",
+ "an entry in the list of collected browser histories is not usable": "ein Eintrag in der Liste der erfassten Browserverläufe ist nicht verwendbar",
+ "android: AndroidQF found no browser history it could collect": "android: AndroidQF hat keinen Browserverlauf gefunden, den es erfassen konnte",
+ "android: browser history was not collected: AndroidQF can copy it only from a phone with root access": "android: Browserverlauf wurde nicht erfasst: AndroidQF kann ihn nur von einem Telefon mit Root-Zugriff kopieren",
+ "more browser histories were collected than this check reads; the rest were not searched": "es wurden mehr Browserverläufe erfasst, als diese Prüfung liest; die übrigen wurden nicht durchsucht",
+ "the Magisk module list is not in a supported form": "die Liste der Magisk-Module liegt nicht in einer unterstützten Form vor",
+ "the fingerprint comparison stopped: {}": "der Fingerabdruck-Vergleich wurde abgebrochen: {}",
+ "the history has no table of visited addresses": "der Verlauf hat keine Tabelle der besuchten Adressen",
+ "the list of collected browser histories is not in a supported form": "die Liste der erfassten Browserverläufe liegt nicht in einer unterstützten Form vor",
+ "{} history could not be read: {}": "Verlauf von {} konnte nicht gelesen werden: {}",
+ "{}: the history file's place in the collection is not usable": "{}: der Ort der Verlaufsdatei in der Erfassung ist nicht verwendbar"
 }

@@ -4385,5 +4385,18 @@
  "time limit reached; the remaining files were not compared with their recorded fingerprints": "kikomo cha muda kimefikiwa; faili zilizobaki hazikulinganishwa na alama zao za vidole zilizorekodiwa",
  "{} entry(ies) of the fingerprint list could not be compared": "maingizo {} ya orodha ya alama za vidole hayakuweza kulinganishwa",
  "{} file(s) AndroidQF listed are missing from the collection: {}": "faili {} ambazo AndroidQF iliorodhesha hazipo kwenye ukusanyaji: {}",
- "{} file(s) differ from the fingerprints AndroidQF recorded when it made the collection, so they were changed or damaged afterwards: {}": "faili {} zinatofautiana na alama za vidole ambazo AndroidQF ilirekodi ilipofanya ukusanyaji, kwa hivyo zilibadilishwa au kuharibika baadaye: {}"
+ "{} file(s) differ from the fingerprints AndroidQF recorded when it made the collection, so they were changed or damaged afterwards: {}": "faili {} zinatofautiana na alama za vidole ambazo AndroidQF ilirekodi ilipofanya ukusanyaji, kwa hivyo zilibadilishwa au kuharibika baadaye: {}",
+ " - switched off": " - imezimwa",
+ "Magisk modules installed (add-ons that change the phone's system with root access): ": "Moduli za Magisk zilizosakinishwa (nyongeza zinazobadilisha mfumo wa simu kwa ruhusa ya root): ",
+ "address in the browser history: ": "anwani katika historia ya kivinjari: ",
+ "an entry in the list of collected browser histories is not usable": "ingizo moja katika orodha ya historia za kivinjari zilizokusanywa haliwezi kutumika",
+ "android: AndroidQF found no browser history it could collect": "android: AndroidQF haikupata historia yoyote ya kivinjari ambayo ingeweza kukusanya",
+ "android: browser history was not collected: AndroidQF can copy it only from a phone with root access": "android: historia ya kivinjari haikukusanywa: AndroidQF inaweza kuinakili tu kutoka kwa simu yenye ruhusa ya root",
+ "more browser histories were collected than this check reads; the rest were not searched": "historia nyingi zaidi za kivinjari zilikusanywa kuliko ukaguzi huu unavyosoma; zilizobaki hazikutafutwa",
+ "the Magisk module list is not in a supported form": "orodha ya moduli za Magisk haiko katika muundo unaotumika",
+ "the fingerprint comparison stopped: {}": "ulinganisho wa alama za vidole ulisimama: {}",
+ "the history has no table of visited addresses": "historia haina jedwali la anwani zilizotembelewa",
+ "the list of collected browser histories is not in a supported form": "orodha ya historia za kivinjari zilizokusanywa haiko katika muundo unaotumika",
+ "{} history could not be read: {}": "historia ya {} haikuweza kusomwa: {}",
+ "{}: the history file's place in the collection is not usable": "{}: mahali pa faili ya historia katika mkusanyiko hapawezi kutumika"
 }

@@ -4385,5 +4385,18 @@
  "time limit reached; the remaining files were not compared with their recorded fingerprints": "limite de temps atteinte ; les fichiers restants n'ont pas été comparés à leurs empreintes enregistrées",
  "{} entry(ies) of the fingerprint list could not be compared": "{} entrée(s) de la liste d'empreintes n'ont pas pu être comparée(s)",
  "{} file(s) AndroidQF listed are missing from the collection: {}": "{} fichier(s) listé(s) par AndroidQF manquent dans la collecte : {}",
- "{} file(s) differ from the fingerprints AndroidQF recorded when it made the collection, so they were changed or damaged afterwards: {}": "{} fichier(s) diffèrent des empreintes enregistrées par AndroidQF lors de la collecte, ils ont donc été modifiés ou endommagés par la suite : {}"
+ "{} file(s) differ from the fingerprints AndroidQF recorded when it made the collection, so they were changed or damaged afterwards: {}": "{} fichier(s) diffèrent des empreintes enregistrées par AndroidQF lors de la collecte, ils ont donc été modifiés ou endommagés par la suite : {}",
+ " - switched off": " - désactivé",
+ "Magisk modules installed (add-ons that change the phone's system with root access): ": "Modules Magisk installés (extensions qui modifient le système du téléphone avec un accès root) : ",
+ "address in the browser history: ": "adresse dans l'historique du navigateur : ",
+ "an entry in the list of collected browser histories is not usable": "une entrée de la liste des historiques de navigateur collectés est inutilisable",
+ "android: AndroidQF found no browser history it could collect": "android : AndroidQF n'a trouvé aucun historique de navigateur qu'il pouvait collecter",
+ "android: browser history was not collected: AndroidQF can copy it only from a phone with root access": "android : l'historique du navigateur n'a pas été collecté : AndroidQF ne peut le copier que depuis un téléphone avec un accès root",
+ "more browser histories were collected than this check reads; the rest were not searched": "plus d'historiques de navigateur ont été collectés que cette vérification n'en lit ; les autres n'ont pas été analysés",
+ "the Magisk module list is not in a supported form": "la liste des modules Magisk n'est pas dans un format pris en charge",
+ "the fingerprint comparison stopped: {}": "la comparaison des empreintes s'est arrêtée : {}",
+ "the history has no table of visited addresses": "l'historique n'a pas de table des adresses visitées",
+ "the list of collected browser histories is not in a supported form": "la liste des historiques de navigateur collectés n'est pas dans un format pris en charge",
+ "{} history could not be read: {}": "l'historique de {} n'a pas pu être lu : {}",
+ "{}: the history file's place in the collection is not usable": "{} : l'emplacement du fichier d'historique dans la collecte est inutilisable"
 }

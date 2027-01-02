@@ -4385,5 +4385,18 @@
  "time limit reached; the remaining files were not compared with their recorded fingerprints": "ਸਮਾਂ ਸੀਮਾ ਪੂਰੀ ਹੋ ਗਈ; ਬਾਕੀ ਫ਼ਾਈਲਾਂ ਦੀ ਤੁਲਨਾ ਉਹਨਾਂ ਦੇ ਦਰਜ ਫਿੰਗਰਪ੍ਰਿੰਟਾਂ ਨਾਲ ਨਹੀਂ ਕੀਤੀ ਗਈ",
  "{} entry(ies) of the fingerprint list could not be compared": "ਫਿੰਗਰਪ੍ਰਿੰਟ ਸੂਚੀ ਦੀਆਂ {} ਐਂਟਰੀ(ਆਂ) ਦੀ ਤੁਲਨਾ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕੀ",
  "{} file(s) AndroidQF listed are missing from the collection: {}": "AndroidQF ਵੱਲੋਂ ਸੂਚੀਬੱਧ {} ਫ਼ਾਈਲ(ਆਂ) ਸੰਗ੍ਰਹਿ ਵਿੱਚੋਂ ਗੁੰਮ ਹਨ: {}",
- "{} file(s) differ from the fingerprints AndroidQF recorded when it made the collection, so they were changed or damaged afterwards: {}": "{} ਫ਼ਾਈਲ(ਆਂ) ਉਹਨਾਂ ਫਿੰਗਰਪ੍ਰਿੰਟਾਂ ਤੋਂ ਵੱਖਰੀਆਂ ਹਨ ਜੋ AndroidQF ਨੇ ਸੰਗ੍ਰਹਿ ਬਣਾਉਂਦੇ ਸਮੇਂ ਦਰਜ ਕੀਤੇ ਸਨ, ਇਸ ਲਈ ਉਹ ਬਾਅਦ ਵਿੱਚ ਬਦਲੀਆਂ ਗਈਆਂ ਜਾਂ ਖਰਾਬ ਹੋਈਆਂ: {}"
+ "{} file(s) differ from the fingerprints AndroidQF recorded when it made the collection, so they were changed or damaged afterwards: {}": "{} ਫ਼ਾਈਲ(ਆਂ) ਉਹਨਾਂ ਫਿੰਗਰਪ੍ਰਿੰਟਾਂ ਤੋਂ ਵੱਖਰੀਆਂ ਹਨ ਜੋ AndroidQF ਨੇ ਸੰਗ੍ਰਹਿ ਬਣਾਉਂਦੇ ਸਮੇਂ ਦਰਜ ਕੀਤੇ ਸਨ, ਇਸ ਲਈ ਉਹ ਬਾਅਦ ਵਿੱਚ ਬਦਲੀਆਂ ਗਈਆਂ ਜਾਂ ਖਰਾਬ ਹੋਈਆਂ: {}",
+ " - switched off": " - ਬੰਦ ਕੀਤਾ ਗਿਆ",
+ "Magisk modules installed (add-ons that change the phone's system with root access): ": "ਇੰਸਟਾਲ ਕੀਤੇ Magisk ਮੌਡਿਊਲ (ਐਡ-ਆਨ ਜੋ root ਪਹੁੰਚ ਨਾਲ ਫ਼ੋਨ ਦੇ ਸਿਸਟਮ ਨੂੰ ਬਦਲਦੇ ਹਨ): ",
+ "address in the browser history: ": "ਬ੍ਰਾਊਜ਼ਰ ਇਤਿਹਾਸ ਵਿੱਚ ਪਤਾ: ",
+ "an entry in the list of collected browser histories is not usable": "ਇਕੱਠੇ ਕੀਤੇ ਬ੍ਰਾਊਜ਼ਰ ਇਤਿਹਾਸਾਂ ਦੀ ਸੂਚੀ ਵਿੱਚ ਇੱਕ ਐਂਟਰੀ ਵਰਤੋਂਯੋਗ ਨਹੀਂ ਹੈ",
+ "android: AndroidQF found no browser history it could collect": "android: AndroidQF ਨੂੰ ਕੋਈ ਬ੍ਰਾਊਜ਼ਰ ਇਤਿਹਾਸ ਨਹੀਂ ਮਿਲਿਆ ਜਿਸਨੂੰ ਉਹ ਇਕੱਠਾ ਕਰ ਸਕੇ",
+ "android: browser history was not collected: AndroidQF can copy it only from a phone with root access": "android: ਬ੍ਰਾਊਜ਼ਰ ਇਤਿਹਾਸ ਇਕੱਠਾ ਨਹੀਂ ਕੀਤਾ ਗਿਆ: AndroidQF ਇਸਨੂੰ ਸਿਰਫ਼ root ਪਹੁੰਚ ਵਾਲੇ ਫ਼ੋਨ ਤੋਂ ਹੀ ਕਾਪੀ ਕਰ ਸਕਦਾ ਹੈ",
+ "more browser histories were collected than this check reads; the rest were not searched": "ਜਿੰਨੇ ਬ੍ਰਾਊਜ਼ਰ ਇਤਿਹਾਸ ਇਹ ਜਾਂਚ ਪੜ੍ਹਦੀ ਹੈ, ਉਸ ਤੋਂ ਵੱਧ ਇਕੱਠੇ ਕੀਤੇ ਗਏ; ਬਾਕੀ ਖੋਜੇ ਨਹੀਂ ਗਏ",
+ "the Magisk module list is not in a supported form": "Magisk ਮੌਡਿਊਲਾਂ ਦੀ ਸੂਚੀ ਸਮਰਥਿਤ ਰੂਪ ਵਿੱਚ ਨਹੀਂ ਹੈ",
+ "the fingerprint comparison stopped: {}": "ਫਿੰਗਰਪ੍ਰਿੰਟਾਂ ਦੀ ਤੁਲਨਾ ਰੁਕ ਗਈ: {}",
+ "the history has no table of visited addresses": "ਇਤਿਹਾਸ ਵਿੱਚ ਵੇਖੇ ਗਏ ਪਤਿਆਂ ਦੀ ਕੋਈ ਟੇਬਲ ਨਹੀਂ ਹੈ",
+ "the list of collected browser histories is not in a supported form": "ਇਕੱਠੇ ਕੀਤੇ ਬ੍ਰਾਊਜ਼ਰ ਇਤਿਹਾਸਾਂ ਦੀ ਸੂਚੀ ਸਮਰਥਿਤ ਰੂਪ ਵਿੱਚ ਨਹੀਂ ਹੈ",
+ "{} history could not be read: {}": "{} ਦਾ ਇਤਿਹਾਸ ਪੜ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ: {}",
+ "{}: the history file's place in the collection is not usable": "{}: ਸੰਗ੍ਰਹਿ ਵਿੱਚ ਇਤਿਹਾਸ ਫ਼ਾਈਲ ਦੀ ਥਾਂ ਵਰਤੋਂਯੋਗ ਨਹੀਂ ਹੈ"
 }

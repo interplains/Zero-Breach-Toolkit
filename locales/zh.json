@@ -4385,5 +4385,18 @@
  "time limit reached; the remaining files were not compared with their recorded fingerprints": "已达到时间限制；其余文件未与其记录的指纹进行比较",
  "{} entry(ies) of the fingerprint list could not be compared": "指纹列表中有 {} 个条目无法比较",
  "{} file(s) AndroidQF listed are missing from the collection: {}": "AndroidQF 列出的 {} 个文件在收集中缺失：{}",
- "{} file(s) differ from the fingerprints AndroidQF recorded when it made the collection, so they were changed or damaged afterwards: {}": "{} 个文件与 AndroidQF 在收集时记录的指纹不同，因此它们在之后被更改或损坏：{}"
+ "{} file(s) differ from the fingerprints AndroidQF recorded when it made the collection, so they were changed or damaged afterwards: {}": "{} 个文件与 AndroidQF 在收集时记录的指纹不同，因此它们在之后被更改或损坏：{}",
+ " - switched off": " - 已关闭",
+ "Magisk modules installed (add-ons that change the phone's system with root access): ": "已安装的 Magisk 模块（以 root 权限更改手机系统的附加组件）：",
+ "address in the browser history: ": "浏览器历史记录中的地址：",
+ "an entry in the list of collected browser histories is not usable": "已收集的浏览器历史记录列表中有一项无法使用",
+ "android: AndroidQF found no browser history it could collect": "android：AndroidQF 未找到可收集的浏览器历史记录",
+ "android: browser history was not collected: AndroidQF can copy it only from a phone with root access": "android：未收集浏览器历史记录：AndroidQF 只能从具有 root 权限的手机复制它",
+ "more browser histories were collected than this check reads; the rest were not searched": "收集到的浏览器历史记录多于此检查可读取的数量；其余部分未搜索",
+ "the Magisk module list is not in a supported form": "Magisk 模块列表的格式不受支持",
+ "the fingerprint comparison stopped: {}": "指纹比对已停止：{}",
+ "the history has no table of visited addresses": "该历史记录中没有已访问地址的表",
+ "the list of collected browser histories is not in a supported form": "已收集的浏览器历史记录列表的格式不受支持",
+ "{} history could not be read: {}": "无法读取 {} 历史记录：{}",
+ "{}: the history file's place in the collection is not usable": "{}：历史记录文件在收集中的位置无法使用"
 }

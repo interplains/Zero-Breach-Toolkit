@@ -4385,5 +4385,18 @@
  "time limit reached; the remaining files were not compared with their recorded fingerprints": "محدودیت زمانی فرا رسید؛ فایل‌های باقی‌مانده با اثر انگشت‌های ثبت‌شده‌شان مقایسه نشدند",
  "{} entry(ies) of the fingerprint list could not be compared": "{} مدخل از فهرست اثر انگشت‌ها قابل مقایسه نبود",
  "{} file(s) AndroidQF listed are missing from the collection: {}": "{} فایل فهرست‌شده توسط AndroidQF در جمع‌آوری وجود ندارند: {}",
- "{} file(s) differ from the fingerprints AndroidQF recorded when it made the collection, so they were changed or damaged afterwards: {}": "{} فایل با اثر انگشت‌هایی که AndroidQF هنگام ساختن جمع‌آوری ثبت کرده بود تفاوت دارند، پس بعد از آن تغییر کرده‌اند یا آسیب دیده‌اند: {}"
+ "{} file(s) differ from the fingerprints AndroidQF recorded when it made the collection, so they were changed or damaged afterwards: {}": "{} فایل با اثر انگشت‌هایی که AndroidQF هنگام ساختن جمع‌آوری ثبت کرده بود تفاوت دارند، پس بعد از آن تغییر کرده‌اند یا آسیب دیده‌اند: {}",
+ " - switched off": " - خاموش شده",
+ "Magisk modules installed (add-ons that change the phone's system with root access): ": "ماژول‌های Magisk نصب‌شده (افزونه‌هایی که سیستم گوشی را با دسترسی root تغییر می‌دهند): ",
+ "address in the browser history: ": "نشانی در تاریخچهٔ مرورگر: ",
+ "an entry in the list of collected browser histories is not usable": "یکی از ورودی‌های فهرست تاریخچه‌های مرورگر جمع‌آوری‌شده قابل استفاده نیست",
+ "android: AndroidQF found no browser history it could collect": "android: AndroidQF هیچ تاریخچهٔ مرورگری پیدا نکرد که بتواند جمع‌آوری کند",
+ "android: browser history was not collected: AndroidQF can copy it only from a phone with root access": "android: تاریخچهٔ مرورگر جمع‌آوری نشد: AndroidQF فقط از گوشی‌ای با دسترسی root می‌تواند آن را کپی کند",
+ "more browser histories were collected than this check reads; the rest were not searched": "تاریخچه‌های مرورگر بیشتری از آنچه این بررسی می‌خواند جمع‌آوری شد؛ بقیه جست‌وجو نشدند",
+ "the Magisk module list is not in a supported form": "فهرست ماژول‌های Magisk در قالب پشتیبانی‌شده‌ای نیست",
+ "the fingerprint comparison stopped: {}": "مقایسهٔ اثر انگشت‌ها متوقف شد: {}",
+ "the history has no table of visited addresses": "تاریخچه جدولی از نشانی‌های بازدیدشده ندارد",
+ "the list of collected browser histories is not in a supported form": "فهرست تاریخچه‌های مرورگر جمع‌آوری‌شده در قالب پشتیبانی‌شده‌ای نیست",
+ "{} history could not be read: {}": "تاریخچهٔ {} خوانده نشد: {}",
+ "{}: the history file's place in the collection is not usable": "{}: جای فایل تاریخچه در جمع‌آوری قابل استفاده نیست"
 }

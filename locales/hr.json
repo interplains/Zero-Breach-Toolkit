@@ -4385,5 +4385,18 @@
  "time limit reached; the remaining files were not compared with their recorded fingerprints": "dosegnuto vremensko ograničenje; preostale datoteke nisu uspoređene sa svojim zabilježenim otiscima",
  "{} entry(ies) of the fingerprint list could not be compared": "{} unosa s popisa otisaka nije bilo moguće usporediti",
  "{} file(s) AndroidQF listed are missing from the collection: {}": "{} datoteka koje je AndroidQF naveo nedostaje u prikupljenim podacima: {}",
- "{} file(s) differ from the fingerprints AndroidQF recorded when it made the collection, so they were changed or damaged afterwards: {}": "{} datoteka razlikuje se od otisaka koje je AndroidQF zabilježio pri prikupljanju, pa su naknadno promijenjene ili oštećene: {}"
+ "{} file(s) differ from the fingerprints AndroidQF recorded when it made the collection, so they were changed or damaged afterwards: {}": "{} datoteka razlikuje se od otisaka koje je AndroidQF zabilježio pri prikupljanju, pa su naknadno promijenjene ili oštećene: {}",
+ " - switched off": " - isključeno",
+ "Magisk modules installed (add-ons that change the phone's system with root access): ": "Instalirani Magisk moduli (dodaci koji mijenjaju sustav telefona uz root pristup): ",
+ "address in the browser history: ": "adresa u povijesti preglednika: ",
+ "an entry in the list of collected browser histories is not usable": "jedan unos na popisu prikupljenih povijesti preglednika nije upotrebljiv",
+ "android: AndroidQF found no browser history it could collect": "android: AndroidQF nije pronašao povijest preglednika koju bi mogao prikupiti",
+ "android: browser history was not collected: AndroidQF can copy it only from a phone with root access": "android: povijest preglednika nije prikupljena: AndroidQF je može kopirati samo s telefona s root pristupom",
+ "more browser histories were collected than this check reads; the rest were not searched": "prikupljeno je više povijesti preglednika nego što ova provjera čita; ostale nisu pretražene",
+ "the Magisk module list is not in a supported form": "popis Magisk modula nije u podržanom obliku",
+ "the fingerprint comparison stopped: {}": "usporedba otisaka je zaustavljena: {}",
+ "the history has no table of visited addresses": "povijest nema tablicu posjećenih adresa",
+ "the list of collected browser histories is not in a supported form": "popis prikupljenih povijesti preglednika nije u podržanom obliku",
+ "{} history could not be read: {}": "povijest preglednika {} nije bilo moguće pročitati: {}",
+ "{}: the history file's place in the collection is not usable": "{}: mjesto datoteke povijesti u prikupljanju nije upotrebljivo"
 }

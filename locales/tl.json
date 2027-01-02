@@ -4385,5 +4385,18 @@
  "time limit reached; the remaining files were not compared with their recorded fingerprints": "naabot ang time limit; hindi inihambing ang natitirang mga file sa kanilang naitalang fingerprint",
  "{} entry(ies) of the fingerprint list could not be compared": "hindi maihambing ang {} (mga) entry ng listahan ng fingerprint",
  "{} file(s) AndroidQF listed are missing from the collection: {}": "{} (mga) file na inilista ng AndroidQF ang wala sa koleksyon: {}",
- "{} file(s) differ from the fingerprints AndroidQF recorded when it made the collection, so they were changed or damaged afterwards: {}": "{} (mga) file ang iba sa mga fingerprint na itinala ng AndroidQF nang gawin nito ang koleksyon, kaya binago o nasira ang mga ito pagkatapos: {}"
+ "{} file(s) differ from the fingerprints AndroidQF recorded when it made the collection, so they were changed or damaged afterwards: {}": "{} (mga) file ang iba sa mga fingerprint na itinala ng AndroidQF nang gawin nito ang koleksyon, kaya binago o nasira ang mga ito pagkatapos: {}",
+ " - switched off": " - naka-off",
+ "Magisk modules installed (add-ons that change the phone's system with root access): ": "Mga naka-install na Magisk module (mga add-on na nagbabago sa system ng telepono gamit ang root access): ",
+ "address in the browser history: ": "address sa kasaysayan ng browser: ",
+ "an entry in the list of collected browser histories is not usable": "hindi magagamit ang isang entry sa listahan ng mga nakolektang kasaysayan ng browser",
+ "android: AndroidQF found no browser history it could collect": "android: walang nahanap ang AndroidQF na kasaysayan ng browser na makokolekta nito",
+ "android: browser history was not collected: AndroidQF can copy it only from a phone with root access": "android: hindi nakolekta ang kasaysayan ng browser: makokopya lang ito ng AndroidQF mula sa teleponong may root access",
+ "more browser histories were collected than this check reads; the rest were not searched": "mas maraming kasaysayan ng browser ang nakolekta kaysa sa binabasa ng pagsusuring ito; hindi hinanap ang iba",
+ "the Magisk module list is not in a supported form": "ang listahan ng Magisk module ay wala sa suportadong anyo",
+ "the fingerprint comparison stopped: {}": "huminto ang paghahambing ng fingerprint: {}",
+ "the history has no table of visited addresses": "walang talahanayan ng mga binisitang address ang kasaysayan",
+ "the list of collected browser histories is not in a supported form": "ang listahan ng mga nakolektang kasaysayan ng browser ay wala sa suportadong anyo",
+ "{} history could not be read: {}": "hindi mabasa ang kasaysayan ng {}: {}",
+ "{}: the history file's place in the collection is not usable": "{}: hindi magagamit ang lokasyon ng file ng kasaysayan sa koleksyon"
 }

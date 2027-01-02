@@ -4385,5 +4385,18 @@
  "time limit reached; the remaining files were not compared with their recorded fingerprints": "sînorê demê hate gihîştin; pelên mayî bi şopên tiliyan ên xwe yên tomarkirî re nehatin berawirdkirin",
  "{} entry(ies) of the fingerprint list could not be compared": "{} tomarên lîsteya şopên tiliyan nikaribûn bên berawirdkirin",
  "{} file(s) AndroidQF listed are missing from the collection: {}": "{} pelên ku AndroidQF rêz kirine di berhevkirinê de tune ne: {}",
- "{} file(s) differ from the fingerprints AndroidQF recorded when it made the collection, so they were changed or damaged afterwards: {}": "{} pel ji şopên tiliyan ên ku AndroidQF dema çêkirina berhevkirinê tomar kirine cuda ne, ji ber vê yekê ew paşê hatin guhertin an zirar dîtin: {}"
+ "{} file(s) differ from the fingerprints AndroidQF recorded when it made the collection, so they were changed or damaged afterwards: {}": "{} pel ji şopên tiliyan ên ku AndroidQF dema çêkirina berhevkirinê tomar kirine cuda ne, ji ber vê yekê ew paşê hatin guhertin an zirar dîtin: {}",
+ " - switched off": " - girtî",
+ "Magisk modules installed (add-ons that change the phone's system with root access): ": "Modûlên Magisk ên sazkirî (pêvekên ku bi destûra root pergala telefonê diguherînin): ",
+ "address in the browser history: ": "navnîşan di dîroka gerokê de: ",
+ "an entry in the list of collected browser histories is not usable": "têketinek di lîsteya dîrokên gerokê yên berhevkirî de nayê bikaranîn",
+ "android: AndroidQF found no browser history it could collect": "android: AndroidQF tu dîroka gerokê ku karibe berhev bike nedît",
+ "android: browser history was not collected: AndroidQF can copy it only from a phone with root access": "android: dîroka gerokê nehat berhevkirin: AndroidQF tenê dikare wê ji telefonek bi destûra root kopî bike",
+ "more browser histories were collected than this check reads; the rest were not searched": "ji ya ku ev kontrol dixwîne bêtir dîrokên gerokê hatin berhevkirin; yên mayî nehatin lêgerîn",
+ "the Magisk module list is not in a supported form": "lîsteya modûlên Magisk ne di formeke piştgirîkirî de ye",
+ "the fingerprint comparison stopped: {}": "berhevdana şopên tiliyan rawestiya: {}",
+ "the history has no table of visited addresses": "di dîrokê de tabloyek navnîşanên serdankirî tune",
+ "the list of collected browser histories is not in a supported form": "lîsteya dîrokên gerokê yên berhevkirî ne di formeke piştgirîkirî de ye",
+ "{} history could not be read: {}": "dîroka {} nehat xwendin: {}",
+ "{}: the history file's place in the collection is not usable": "{}: cihê pela dîrokê di berhevokê de nayê bikaranîn"
 }

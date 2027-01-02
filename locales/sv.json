@@ -4385,5 +4385,18 @@
  "time limit reached; the remaining files were not compared with their recorded fingerprints": "tidsgränsen nåddes; de återstående filerna jämfördes inte med sina registrerade fingeravtryck",
  "{} entry(ies) of the fingerprint list could not be compared": "{} post(er) i fingeravtryckslistan kunde inte jämföras",
  "{} file(s) AndroidQF listed are missing from the collection: {}": "{} fil(er) som AndroidQF listade saknas i insamlingen: {}",
- "{} file(s) differ from the fingerprints AndroidQF recorded when it made the collection, so they were changed or damaged afterwards: {}": "{} fil(er) skiljer sig från de fingeravtryck som AndroidQF registrerade när insamlingen gjordes, så de har ändrats eller skadats efteråt: {}"
+ "{} file(s) differ from the fingerprints AndroidQF recorded when it made the collection, so they were changed or damaged afterwards: {}": "{} fil(er) skiljer sig från de fingeravtryck som AndroidQF registrerade när insamlingen gjordes, så de har ändrats eller skadats efteråt: {}",
+ " - switched off": " - avstängd",
+ "Magisk modules installed (add-ons that change the phone's system with root access): ": "Installerade Magisk-moduler (tillägg som ändrar telefonens system med root-åtkomst): ",
+ "address in the browser history: ": "adress i webbläsarhistoriken: ",
+ "an entry in the list of collected browser histories is not usable": "en post i listan över insamlade webbläsarhistoriker kan inte användas",
+ "android: AndroidQF found no browser history it could collect": "android: AndroidQF hittade ingen webbläsarhistorik som den kunde samla in",
+ "android: browser history was not collected: AndroidQF can copy it only from a phone with root access": "android: webbläsarhistoriken samlades inte in: AndroidQF kan bara kopiera den från en telefon med root-åtkomst",
+ "more browser histories were collected than this check reads; the rest were not searched": "fler webbläsarhistoriker samlades in än den här kontrollen läser; resten söktes inte igenom",
+ "the Magisk module list is not in a supported form": "listan över Magisk-moduler är inte i en form som stöds",
+ "the fingerprint comparison stopped: {}": "jämförelsen av fingeravtryck avbröts: {}",
+ "the history has no table of visited addresses": "historiken har ingen tabell över besökta adresser",
+ "the list of collected browser histories is not in a supported form": "listan över insamlade webbläsarhistoriker är inte i en form som stöds",
+ "{} history could not be read: {}": "historiken för {} kunde inte läsas: {}",
+ "{}: the history file's place in the collection is not usable": "{}: historikfilens plats i insamlingen kan inte användas"
 }

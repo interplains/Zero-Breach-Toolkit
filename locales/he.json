@@ -4385,5 +4385,18 @@
  "time limit reached; the remaining files were not compared with their recorded fingerprints": "הגעתי למגבלת הזמן; שאר הקבצים לא הושוו לטביעות האצבע שתועדו עבורם",
  "{} entry(ies) of the fingerprint list could not be compared": "לא ניתן היה להשוות {} רשומות מרשימת טביעות האצבע",
  "{} file(s) AndroidQF listed are missing from the collection: {}": "{} קובץ/קבצים ש-AndroidQF רשם חסרים באיסוף: {}",
- "{} file(s) differ from the fingerprints AndroidQF recorded when it made the collection, so they were changed or damaged afterwards: {}": "{} קובץ/קבצים שונים מטביעות האצבע ש-AndroidQF תיעד בעת יצירת האיסוף, ולכן הם שונו או ניזוקו לאחר מכן: {}"
+ "{} file(s) differ from the fingerprints AndroidQF recorded when it made the collection, so they were changed or damaged afterwards: {}": "{} קובץ/קבצים שונים מטביעות האצבע ש-AndroidQF תיעד בעת יצירת האיסוף, ולכן הם שונו או ניזוקו לאחר מכן: {}",
+ " - switched off": " - כבוי",
+ "Magisk modules installed (add-ons that change the phone's system with root access): ": "מודולי Magisk מותקנים (תוספים שמשנים את מערכת הטלפון עם הרשאות root): ",
+ "address in the browser history: ": "כתובת בהיסטוריית הדפדפן: ",
+ "an entry in the list of collected browser histories is not usable": "רשומה ברשימת היסטוריות הדפדפן שנאספו אינה שמישה",
+ "android: AndroidQF found no browser history it could collect": "android: AndroidQF לא מצא היסטוריית דפדפן שהוא יכול לאסוף",
+ "android: browser history was not collected: AndroidQF can copy it only from a phone with root access": "android: היסטוריית הדפדפן לא נאספה: AndroidQF יכול להעתיק אותה רק מטלפון עם הרשאות root",
+ "more browser histories were collected than this check reads; the rest were not searched": "נאספו יותר היסטוריות דפדפן ממה שהבדיקה הזו קוראת; השאר לא נבדקו",
+ "the Magisk module list is not in a supported form": "רשימת מודולי Magisk אינה בפורמט נתמך",
+ "the fingerprint comparison stopped: {}": "השוואת טביעות האצבע נעצרה: {}",
+ "the history has no table of visited addresses": "בהיסטוריה אין טבלה של הכתובות שבהן ביקרו",
+ "the list of collected browser histories is not in a supported form": "רשימת היסטוריות הדפדפן שנאספו אינה בפורמט נתמך",
+ "{} history could not be read: {}": "לא ניתן היה לקרוא את ההיסטוריה של {}: {}",
+ "{}: the history file's place in the collection is not usable": "{}: המיקום של קובץ ההיסטוריה באיסוף אינו שמיש"
 }

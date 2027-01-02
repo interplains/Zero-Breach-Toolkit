@@ -4385,5 +4385,18 @@
  "time limit reached; the remaining files were not compared with their recorded fingerprints": "制限時間に達しました。残りのファイルは記録されたフィンガープリントと比較されていません",
  "{} entry(ies) of the fingerprint list could not be compared": "フィンガープリント一覧の {} 件のエントリを比較できませんでした",
  "{} file(s) AndroidQF listed are missing from the collection: {}": "AndroidQF が一覧にした {} 件のファイルが収集にありません: {}",
- "{} file(s) differ from the fingerprints AndroidQF recorded when it made the collection, so they were changed or damaged afterwards: {}": "{} 件のファイルが、AndroidQF が収集時に記録したフィンガープリントと異なります。そのため、その後に変更または破損しています: {}"
+ "{} file(s) differ from the fingerprints AndroidQF recorded when it made the collection, so they were changed or damaged afterwards: {}": "{} 件のファイルが、AndroidQF が収集時に記録したフィンガープリントと異なります。そのため、その後に変更または破損しています: {}",
+ " - switched off": " - オフになっています",
+ "Magisk modules installed (add-ons that change the phone's system with root access): ": "インストールされている Magisk モジュール（root 権限でスマートフォンのシステムを変更するアドオン）: ",
+ "address in the browser history: ": "ブラウザ履歴にあるアドレス: ",
+ "an entry in the list of collected browser histories is not usable": "収集されたブラウザ履歴の一覧に使用できない項目があります",
+ "android: AndroidQF found no browser history it could collect": "android: AndroidQF は収集できるブラウザ履歴を見つけられませんでした",
+ "android: browser history was not collected: AndroidQF can copy it only from a phone with root access": "android: ブラウザ履歴は収集されませんでした: AndroidQF がブラウザ履歴をコピーできるのは root 権限のあるスマートフォンからだけです",
+ "more browser histories were collected than this check reads; the rest were not searched": "このチェックが読み取る数より多くのブラウザ履歴が収集されました。残りは検索されていません",
+ "the Magisk module list is not in a supported form": "Magisk モジュールの一覧が対応していない形式です",
+ "the fingerprint comparison stopped: {}": "フィンガープリントの照合が中断されました: {}",
+ "the history has no table of visited addresses": "履歴に訪問したアドレスのテーブルがありません",
+ "the list of collected browser histories is not in a supported form": "収集されたブラウザ履歴の一覧が対応していない形式です",
+ "{} history could not be read: {}": "{} の履歴を読み取れませんでした: {}",
+ "{}: the history file's place in the collection is not usable": "{}: 収集内での履歴ファイルの場所が使用できません"
 }

@@ -4385,5 +4385,18 @@
  "time limit reached; the remaining files were not compared with their recorded fingerprints": "limite di tempo raggiunto; i file rimanenti non sono stati confrontati con le impronte registrate",
  "{} entry(ies) of the fingerprint list could not be compared": "non è stato possibile confrontare {} voci dell'elenco delle impronte",
  "{} file(s) AndroidQF listed are missing from the collection: {}": "{} file elencati da AndroidQF mancano dalla raccolta: {}",
- "{} file(s) differ from the fingerprints AndroidQF recorded when it made the collection, so they were changed or damaged afterwards: {}": "{} file sono diversi dalle impronte che AndroidQF ha registrato quando ha creato la raccolta, quindi sono stati modificati o danneggiati in seguito: {}"
+ "{} file(s) differ from the fingerprints AndroidQF recorded when it made the collection, so they were changed or damaged afterwards: {}": "{} file sono diversi dalle impronte che AndroidQF ha registrato quando ha creato la raccolta, quindi sono stati modificati o danneggiati in seguito: {}",
+ " - switched off": " - disattivato",
+ "Magisk modules installed (add-ons that change the phone's system with root access): ": "Moduli Magisk installati (componenti aggiuntivi che modificano il sistema del telefono con accesso root): ",
+ "address in the browser history: ": "indirizzo nella cronologia del browser: ",
+ "an entry in the list of collected browser histories is not usable": "una voce dell'elenco delle cronologie del browser raccolte non è utilizzabile",
+ "android: AndroidQF found no browser history it could collect": "android: AndroidQF non ha trovato alcuna cronologia del browser da raccogliere",
+ "android: browser history was not collected: AndroidQF can copy it only from a phone with root access": "android: la cronologia del browser non è stata raccolta: AndroidQF può copiarla solo da un telefono con accesso root",
+ "more browser histories were collected than this check reads; the rest were not searched": "sono state raccolte più cronologie del browser di quante questo controllo ne legga; le altre non sono state cercate",
+ "the Magisk module list is not in a supported form": "l'elenco dei moduli Magisk non è in un formato supportato",
+ "the fingerprint comparison stopped: {}": "il confronto delle impronte si è interrotto: {}",
+ "the history has no table of visited addresses": "la cronologia non ha una tabella degli indirizzi visitati",
+ "the list of collected browser histories is not in a supported form": "l'elenco delle cronologie del browser raccolte non è in un formato supportato",
+ "{} history could not be read: {}": "non è stato possibile leggere la cronologia di {}: {}",
+ "{}: the history file's place in the collection is not usable": "{}: la posizione del file di cronologia nella raccolta non è utilizzabile"
 }
