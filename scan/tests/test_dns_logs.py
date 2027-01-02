@@ -127,3 +127,58 @@ def test_blocked_line_is_attributed_to_the_device_that_asked(tmp_path):
     r = run(tmp_path, "pihole.log", log)
     blocked = [h for h in r.hits if h.evidence == "attempted"]
     assert len(blocked) == 1 and "192.168.1.44" in blocked[0].detail
+
+
+def _ftl(path, queries_view):
+    con = sqlite3.connect(path)
+    con.execute("CREATE TABLE query_storage(id INTEGER PRIMARY KEY, timestamp INTEGER, type INTEGER, status INTEGER, "
+                "domain INTEGER, client INTEGER)")
+    con.execute("CREATE TABLE domain_by_id(id INTEGER PRIMARY KEY, domain TEXT)")
+    con.execute("CREATE TABLE client_by_id(id INTEGER PRIMARY KEY, ip TEXT)")
+    con.executemany("INSERT INTO domain_by_id VALUES(?,?)", [(1, "spy-c2.test"), (2, "example.org")])
+    con.executemany("INSERT INTO client_by_id VALUES(?,?)", [(1, "192.168.1.31"), (2, "192.168.1.20")])
+    con.executemany("INSERT INTO query_storage(timestamp, type, status, domain, client) VALUES(?,?,?,?,?)",
+                    [(1762596001, 1, 2, 1, 1), (1762596003, 1, 3, 2, 2)])
+    con.execute(queries_view)
+    con.commit()
+    con.close()
+
+
+def test_pihole_v6_database_reads_through_its_own_view(tmp_path):
+    # Since Pi-hole v5, "queries" is a view that looks domains and clients up by id.
+    db = tmp_path / "pihole-FTL.db"
+    _ftl(db, "CREATE VIEW queries AS SELECT id, timestamp, type, status, "
+             "(SELECT domain FROM domain_by_id d WHERE d.id = q.domain) AS domain, "
+             "(SELECT ip FROM client_by_id c WHERE c.id = q.client) AS client FROM query_storage q")
+    r = dnslogs.run(ctx([db]))
+    assert graded(r) == [(DOMAIN, "dns-record")]
+    assert any(c.ran and c.name == "dns-log:pihole-FTL.db" for c in r.checks)
+
+
+def test_pihole_database_with_a_recursive_view_is_a_gap_not_a_hang(tmp_path):
+    db = tmp_path / "pihole-FTL.db"
+    _ftl(db, "CREATE VIEW queries AS WITH RECURSIVE n(x) AS (SELECT 1 UNION ALL SELECT x + 1 FROM n) "
+             "SELECT x AS timestamp, 'spy-c2.test' AS domain, '1.2.3.4' AS client, 2 AS status FROM n")
+    r = dnslogs.run(ctx([db]))
+    assert not r.hits
+    assert any(not c.ran and c.name == "dns-log:pihole-FTL.db" for c in r.checks)
+
+
+def test_pihole_database_slow_view_stops_at_the_time_limit(tmp_path, monkeypatch):
+    # One row that takes a very long time to compute: only the time limit inside SQLite can stop it.
+    db = tmp_path / "pihole-FTL.db"
+    _ftl(db, "CREATE VIEW queries AS SELECT 1 AS timestamp, "
+             "(SELECT count(*) FROM query_storage a, domain_by_id b, big c, big d, big e) AS domain, "
+             "'1.2.3.4' AS client, 2 AS status")
+    con = sqlite3.connect(db)
+    con.execute("CREATE TABLE big(x)")
+    con.executemany("INSERT INTO big VALUES(?)", [(i,) for i in range(2000)])
+    con.commit()
+    con.close()
+    monkeypatch.setattr(dnslogs, "_DL_DEADLINE", 1.0)
+    import time
+    started = time.monotonic()
+    r = dnslogs.run(ctx([db]))
+    assert time.monotonic() - started < 30
+    gaps = [c for c in r.checks if not c.ran and c.name == "dns-log:pihole-FTL.db"]
+    assert gaps and "time limit" in gaps[0].reason

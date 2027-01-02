@@ -349,6 +349,33 @@ def open_evidence_db(path):
     return con
 
 
+def guard_evidence_db(con, seconds, views=False):
+    """Bound every later query on an evidence database opened by open_evidence_db.
+
+    A database can be planted or handed over to be checked, and its schema runs
+    when it is read: a view can hold a recursive query that never ends on a 4 KiB
+    file, or join tables into billions of rows. Recursive queries are refused
+    outright (no program that writes these databases uses them), reads through a
+    view are refused unless the reader expects the format's own views (views=True,
+    e.g. Pi-hole's "queries"), and after `seconds` every query is interrupted.
+    Callers report an interrupted or refused read as not checked, never as clean.
+    Returns the deadline (time.monotonic())."""
+    import sqlite3
+    recursive = getattr(sqlite3, "SQLITE_RECURSIVE", 33)
+    deadline = time.monotonic() + seconds
+
+    def authorizer(action, arg1, arg2, dbname, source):
+        # `source` names the view or trigger a read goes through; direct reads of
+        # a real table have none.
+        if action == recursive or (source is not None and not views):
+            return sqlite3.SQLITE_DENY
+        return sqlite3.SQLITE_OK
+
+    con.set_authorizer(authorizer)
+    con.set_progress_handler(lambda: int(time.monotonic() > deadline), 1000)
+    return deadline
+
+
 def is_packaged():
     """True when running as the packaged program (Windows .exe, Mac app, Linux
     program); False when run as a Python script."""

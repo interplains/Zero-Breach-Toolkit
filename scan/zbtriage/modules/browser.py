@@ -45,8 +45,8 @@ import tempfile
 import time
 from urllib.parse import urlsplit
 from ..ios_sources import _is_wal_prefix
-from ..localpaths import (is_packaged, WALK_LINK_REFUSED, WALK_SPECIAL_REFUSED, local_temp_dir, open_evidence_db,
-                          path_problem, path_problem_cached, walk_local)
+from ..localpaths import (is_packaged, WALK_LINK_REFUSED, WALK_SPECIAL_REFUSED, guard_evidence_db, local_temp_dir,
+                          open_evidence_db, path_problem, path_problem_cached, walk_local)
 
 from ..result import (Hit, Lead, ModuleResult, EV_ON_DISK, EV_PERSISTENCE,
                       EV_CONTACTED, EV_ATTEMPTED, EV_CONFIGURED, EV_REFERENCED)
@@ -924,21 +924,10 @@ _DOWNLOAD_CHAIN_SQL = ("SELECT c.id,c.chain_index,c.url,d.done,d.got "
 # The time limit is the backstop for anything else slow. Either way the result
 # is a gap, never a clean read.
 _DB_SECONDS = 180
-_SQLITE_RECURSIVE = getattr(sqlite3, "SQLITE_RECURSIVE", 33)
-
-
-def _db_authorizer(action, arg1, arg2, dbname, source):
-    # `source` names the view or trigger a read goes through; direct reads of a
-    # real table have none.
-    if action == _SQLITE_RECURSIVE or source is not None:
-        return sqlite3.SQLITE_DENY
-    return sqlite3.SQLITE_OK
 
 
 def _guard_db(con):
-    deadline = time.monotonic() + _DB_SECONDS
-    con.set_authorizer(_db_authorizer)
-    con.set_progress_handler(lambda: int(time.monotonic() > deadline), 1000)
+    guard_evidence_db(con, _DB_SECONDS)
 
 
 _WHY_SYNCED = (

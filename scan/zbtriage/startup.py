@@ -490,8 +490,9 @@ def su_tcc(paths=None) -> Tuple[List[dict], List[str]]:
             for suffix in ("-wal", "-shm"):
                 if os.path.exists(path + suffix):
                     shutil.copyfile(path + suffix, copy + suffix)
-            from .localpaths import open_evidence_db
+            from .localpaths import guard_evidence_db, open_evidence_db
             con = open_evidence_db(copy)
+            guard_evidence_db(con, 60)  # Apple's access list is a plain table: no views, no recursion
             cols = {row[1] for row in con.execute("PRAGMA table_info(access)")}
             allowed = "auth_value = 2" if "auth_value" in cols else "allowed = 1"
             for service, client in con.execute("SELECT service, client FROM access WHERE " + allowed):

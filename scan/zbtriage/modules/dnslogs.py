@@ -29,7 +29,7 @@ import sqlite3
 import tempfile
 import time
 
-from ..localpaths import local_temp_dir, open_evidence_db, path_problem
+from ..localpaths import guard_evidence_db, local_temp_dir, open_evidence_db, path_problem
 from ..result import EV_ATTEMPTED, EV_DNS, Hit, ModuleResult
 
 NAME = "dns-logs"
@@ -254,8 +254,11 @@ class _DnsLogReader:
                 if os.path.isfile(path + side):
                     shutil.copyfile(path + side, copy + side)
             con = open_evidence_db(copy)
+            # Pi-hole's own "queries" is a view (over query_storage), so views are allowed here; a recursive query is
+            # not, and the check's time limit also stops a single slow row inside SQLite.
+            guard_evidence_db(con, max(0.0, self.deadline - time.monotonic()), views=True)
+            matched = 0
             try:
-                matched = 0
                 for n, (stamp, domain, client, status) in enumerate(con.execute(
                         "SELECT timestamp, domain, client, status FROM queries")):
                     when = None
@@ -270,6 +273,12 @@ class _DnsLogReader:
                     if n % 50000 == 0 and time.monotonic() > self.deadline:
                         self.r.could_not_run("dns-log:" + label, "time limit reached; the rest was not checked")
                         break
+                return matched
+            except sqlite3.Error:
+                if time.monotonic() <= self.deadline:
+                    raise
+                # Interrupted by the time limit: what was read so far stays counted.
+                self.r.could_not_run("dns-log:" + label, "time limit reached; the rest was not checked")
                 return matched
             finally:
                 con.close()
