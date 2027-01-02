@@ -151,9 +151,9 @@ def test_options_are_exclusive(tmp_path):
 
 
 def test_router_is_found_on_a_real_adapter_never_a_tunnel():
-    routes = [("wg0", "10.2.0.1"), ("tun0", "10.8.0.1"), ("docker0", "172.17.0.1"), ("eth0", "8.8.8.8"),
-              ("wlan0", "192.168.100.1"), ("eth1", "192.168.1.1")]
-    assert homenet.hn_pick_gateway(routes) == "192.168.100.1"
+    routes = [("wg0", "10.66.0.1"), ("tun0", "10.8.0.1"), ("docker0", "172.17.0.1"), ("eth0", "8.8.8.8"),
+              ("wlan0", "192.168.77.1"), ("eth1", "192.168.1.1")]
+    assert homenet.hn_pick_gateway(routes) == "192.168.77.1"
     assert homenet.hn_pick_gateway([("utun3", "10.0.0.1"), ("ppp0", "192.168.9.1")]) is None
 
 
@@ -164,17 +164,17 @@ def test_no_router_means_no_check(monkeypatch):
 
 
 def test_vpn_on_checks_the_home_network_not_the_tunnel(monkeypatch):
-    monkeypatch.setattr(homenet, "hn_gateway", lambda: "192.168.100.1")
+    monkeypatch.setattr(homenet, "hn_gateway", lambda: "192.168.77.1")
     monkeypatch.setattr(homenet, "hn_local_address",
-                        lambda towards="192.0.2.1": "192.168.100.4" if towards == "192.168.100.1" else "10.2.0.2")
+                        lambda towards="192.0.2.1": "192.168.77.4" if towards == "192.168.77.1" else "10.66.0.2")
     local, subnet, gateway, note = homenet.hn_target()
-    assert (local, str(subnet), gateway) == ("192.168.100.4", "192.168.100.0/24", "192.168.100.1")
+    assert (local, str(subnet), gateway) == ("192.168.77.4", "192.168.77.0/24", "192.168.77.1")
     assert "VPN" in note
 
 
 def test_router_on_another_network_is_refused(monkeypatch):
     monkeypatch.setattr(homenet, "hn_gateway", lambda: "192.168.5.1")
-    monkeypatch.setattr(homenet, "hn_local_address", lambda towards="192.0.2.1": "192.168.100.4")
+    monkeypatch.setattr(homenet, "hn_local_address", lambda towards="192.0.2.1": "192.168.77.4")
     with pytest.raises(homenet.HomeNetError, match="not on the same local network"):
         homenet.hn_target()
 
