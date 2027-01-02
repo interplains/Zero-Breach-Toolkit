@@ -88,7 +88,7 @@ def _src(sid, name, owner_repo_branch, path, fmt, cite, category="mercenary",
 # file at that commit. Bumped in a release after the upstream changes are read.
 FEED_PINS = {
     "AmnestyTech/investigations": "3d8f248a0d015f183724ae7d096a5c46a8bb5fc7",
-    "AssoEchap/stalkerware-indicators": "426156175adc84af7fbdd41486c046f9ecb40436",
+    "AssoEchap/stalkerware-indicators": "6734cdbd3b3b5e929646b78ad56bd6181f240e73",
     "MISP/misp-warninglists": "bef9bd812251ef20246b3550b52aa9aa35299a0a",
     "citizenlab/malware-indicators": "7a7ae9278fa2c0252e9e40faed9b498d6a8d5248",
     "mvt-project/mvt-indicators": "3dac5fbdf7b2a501b47291fd1acea064f72080ec",
@@ -117,7 +117,7 @@ FEED_FILE_SHA256 = {
     "citizenlab-nso-insider-2017": "87cd4cb85b4a3808ff231f6c22e79f387328ba1b36ab576b61b455562f8afbc2",
     "citizenlab-nso-mexico-exploit-2017": "b260da1f4e1dd15cfc804be734431c602bb6abee00bf8c5cc4c4e41d3638280a",
     "citizenlab-nso-mexico-redux-2017": "62d614e4f11a1652ef8020676269b9cfc85b6b0db36e45b43a4d397776387c5d",
-    "echap-stalkerware": "60307b49256d726a55e5b29e5243113021b26f2c91b492da4bcd2eb579739a98",
+    "echap-stalkerware": "65715256233237e04838242cd539bed1808d923c5901a205ac0cf380a164319e",
     "kg-apple-domains": "f0088ec9d9c60b6d5f3d9dc397e662d7cb9cb79b209a88f18ad7d2817261e01b",
     "kg-captive-portals": "2caec46db1b853d2b087fb78c2e782029c3f514d5a974510edbbfed6d831e7ab",
     "kg-common-ioc-false-positive": "e6cd190993ebdea443cdac71adfd99a88bdfac53c41af6e228c0c601e3155e73",
