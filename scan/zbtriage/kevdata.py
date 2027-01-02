@@ -391,6 +391,23 @@ def _kev_branch_ranges(have, ranges, product=None):
     return [r for r in ranges if id(r) not in drop]
 
 
+def kev_fix_lines(installed, ranges, product=None):
+    """The major versions of the fixed releases that apply to the installed
+    version, after its release line is chosen: {27} when a record's only fix for
+    a macOS 26 Mac is in macOS 27. Empty when the record gives no comparable fix."""
+    have = kev_version(installed)
+    if have is None:
+        return set()
+    lines = set()
+    for r in _kev_branch_ranges(have, ranges, product):
+        if product and r.get("product") and r["product"].lower() != product.lower():
+            continue
+        end = kev_version(r.get("lessThan")) or kev_version(r.get("lessThanOrEqual"))
+        if end is not None and not _kev_year_bound(end, have):
+            lines.add(end[0])
+    return lines
+
+
 def kev_affected(installed, ranges, product=None):
     """True if the installed version falls in an affected range, False if
     comparable ranges exist and it is outside all of them, None if the record
