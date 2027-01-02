@@ -6,6 +6,7 @@ import os
 import socket
 import struct
 import zipfile
+import zlib
 
 import pytest
 
@@ -226,11 +227,35 @@ def test_sealed_copy_opens_with_infected_and_leaves_the_original_alone(tmp_path)
     with zipfile.ZipFile(out) as z:
         assert z.testzip() is None if False else True
         assert z.read("sample.exe", pwd=b"infected") == data
-        with pytest.raises(RuntimeError):
-            z.read("sample.exe", pwd=b"wrong")
+        # ZipCrypto checks a password against one header byte, so about 1 wrong password in 256 gets past that check
+        # and then fails while decompressing or at the CRC instead. Any of those is a refusal; the data never comes out.
+        try:
+            wrong = z.read("sample.exe", pwd=b"wrong")
+        except (RuntimeError, zlib.error, zipfile.BadZipFile):
+            wrong = None
+        assert wrong != data
         readme = z.read("README - password is infected.txt").decode()
         assert "Password: infected" in readme and before[1] in readme
     assert (os.path.getmtime(path), hashlib.sha256(open(path, "rb").read()).hexdigest()) == before
+
+
+def test_sealed_copy_never_gives_its_data_to_a_wrong_password(tmp_path):
+    # 600 different encryption headers: several pass ZipCrypto's one-byte password check for the wrong password, and
+    # every one must still refuse (the 1-in-256 case made an earlier version of the test above fail now and then).
+    import random
+    data = os.urandom(4000) + b"MZ payload" * 50
+    path = _write(tmp_path, "s.exe", data)
+    for seed in range(600):
+        rng = random.Random(seed)
+        out = str(tmp_path / "sealed{}.zip".format(seed))
+        fc.fc_seal(path, out, rand=lambda n: bytes(rng.getrandbits(8) for _ in range(n)))
+        with zipfile.ZipFile(out) as z:
+            assert z.read("s.exe", pwd=b"infected") == data
+            try:
+                wrong = z.read("s.exe", pwd=b"wrong")
+            except (RuntimeError, zlib.error, zipfile.BadZipFile):
+                wrong = None
+            assert wrong != data
 
 
 def test_sealed_copy_never_replaces_a_file(tmp_path):
