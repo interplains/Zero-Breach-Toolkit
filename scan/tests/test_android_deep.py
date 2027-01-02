@@ -26,7 +26,7 @@ import zlib
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from test_android import check, collection  # noqa: E402
-from zbtriage.result import EV_DEVICE_LOG, EV_ON_DEVICE, EV_RECEIVED  # noqa: E402
+from zbtriage.result import EV_DEVICE_LOG, EV_ON_DEVICE, EV_RECEIVED, EV_REFERENCED  # noqa: E402
 
 SPY = "com.spy.app"
 
@@ -98,6 +98,38 @@ class TestDeepFindings(unittest.TestCase):
         self.assertEqual((len(hit), hit[0].evidence, hit[0].observed),
                          (1, EV_DEVICE_LOG, "2026-09-20T12:33:31"))
         self.assertEqual(r.submetrics["android_crash_records"], 2)
+
+    def test_one_damaged_crash_record_costs_only_itself(self):
+        d = collection(spy=False)
+        path = os.path.join(d, "bugreport.zip")
+        damaged = b"Timestamp: 2026-09-19 08:00:00.0+0300\nCmdline: /system/bin/other\n" * 40
+        with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+            z.writestr("FS/data/tombstones/tombstone_02", damaged)
+            z.writestr("FS/data/tombstones/tombstone_03",
+                       "Timestamp: 2026-09-20 12:33:31.7+0300\nCmdline: {}\npid: 1\n".format(SPY))
+        # Break tombstone_02's compressed data in place (the file list stays valid).
+        with zipfile.ZipFile(path) as z:
+            info = z.getinfo("FS/data/tombstones/tombstone_02")
+        blob = bytearray(open(path, "rb").read())
+        start = info.header_offset + 30 + len(info.filename.encode()) + len(info.extra)
+        for i in range(start, start + min(info.compress_size, 40)):
+            blob[i] = 0xFF
+        open(path, "wb").write(bytes(blob))
+        r = check(d)
+        self.assertEqual([h.indicator for h in r.hits if h.indicator == SPY], [SPY])
+        self.assertEqual(r.submetrics["android_crash_records"], 2)
+        gaps = [c for c in r.checks if c.name == "android:crashes" and not c.ran]
+        self.assertTrue(gaps and "1 of 2 crash record" in gaps[0].reason)
+
+    def test_server_in_a_crashed_process_arguments_is_worth_a_look(self):
+        d = collection(spy=False)
+        with zipfile.ZipFile(os.path.join(d, "bugreport.zip"), "w") as z:
+            z.writestr("FS/data/tombstones/tombstone_05",
+                       "Timestamp: 2026-09-22 09:00:00.0+0300\n"
+                       "Cmdline: /data/local/tmp/helper --c2 https://api.spy-c2.example:8443/x\n")
+        r = check(d)
+        hits = [h for h in r.hits if h.indicator == "spy-c2.example" and "crash record" in h.location]
+        self.assertEqual([(h.evidence, h.observed) for h in hits], [(EV_REFERENCED, "2026-09-22T09:00:00")])
 
 
 class TestSideloadPowersAndFootprint(unittest.TestCase):

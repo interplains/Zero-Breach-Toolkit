@@ -48,7 +48,7 @@ import tarfile
 import zipfile
 import zlib
 
-from ..iocs import (TYPE_ANDROID_PROP, TYPE_APP_CERT, TYPE_APP_ID, TYPE_DOMAIN,
+from ..iocs import (TYPE_ANDROID_PROP, TYPE_APP_CERT, TYPE_APP_ID, TYPE_DOMAIN, TYPE_IP,
                     TYPE_FILE_NAME, TYPE_FILE_PATH, TYPE_PROCESS, TYPE_SHA1, TYPE_SHA256, Indicator,
                     IocSet, ioc_exact_identity, ioc_path_mentioned, ios_only, watchware)
 from ..devicetraces import (DT_CELLEBRITE_USB, dt_android_path_indicators,
@@ -553,9 +553,18 @@ def _an_tombstones(folder):
                 m = re.search(r"tombstones/(tombstone_\d+)(\.pb)?$", name)
                 if not m:
                     continue
-                raw = z.open(name).read(8192)
                 try:
-                    if m.group(2):
+                    # One damaged member (a bad CRC, broken compressed data, an unsupported method) costs only
+                    # that record: it is counted as unreadable, and the other crash records are still read.
+                    with z.open(name) as member:
+                        raw = member.read(8192)
+                except (OSError, EOFError, zipfile.BadZipFile, zlib.error, RuntimeError, NotImplementedError,
+                        ValueError):
+                    raw = None
+                try:
+                    if raw is None:
+                        ts, identity = "", ""
+                    elif m.group(2):
                         ts, identity = _an_pb_tombstone(raw)
                     else:
                         ts, identity = _an_text_tombstone(raw.decode("utf-8", "replace"))
@@ -1340,6 +1349,15 @@ def _an_crashes(r, ctx, folder):
             _an_hit(r, ind, "crash record " + name.rsplit("/", 1)[-1],
                     "a crash record names it: " + cmdline[:200], evidence=EV_DEVICE_LOG,
                     observed=when)
+            continue
+        # The process's arguments can name a server (a --c2 option, a URL it was started with). That is a mention
+        # in the command line, not proof of contact, so it is graded as a reference - worth a look.
+        args = cmdline.split(" ", 1)[1] if " " in cmdline else ""
+        for found in ctx.iocs.search(args.lower()) if args else ():
+            if found.type in (TYPE_DOMAIN, TYPE_IP):
+                _an_hit(r, found, "crash record " + name.rsplit("/", 1)[-1],
+                        "a crashed process was started with it in its command line: " + cmdline[:200],
+                        evidence=EV_REFERENCED, observed=when)
     r.submetrics["android_crash_records"] = len(tombs)
     _an_count_read(r, len(tombs) - unreadable)
     if unreadable:
