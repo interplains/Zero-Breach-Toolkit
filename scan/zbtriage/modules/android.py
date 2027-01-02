@@ -261,14 +261,18 @@ def _an_integrity(r, folder):
     check = "android:collection-integrity"
     try:
         text = _an_read(path, 64 * 1024 * 1024).decode("utf-8", "strict")
-        rows = list(csv.reader(io.StringIO(text)))
+        # A NUL in a line makes Python 3.8-3.10's csv reader give up on the whole file (3.11 reads it): such lines
+        # are set aside first and counted as unusable entries, the same on every Python.
+        lines = text.splitlines(True)
+        nul_lines = sum(1 for line in lines if "\x00" in line)
+        rows = list(csv.reader(io.StringIO("".join(line for line in lines if "\x00" not in line))))
     except (OSError, ValueError, csv.Error) as exc:
         r.could_not_run(check, "the collection's own list of file fingerprints (hashes.csv) could not be read: "
                         "{}".format(_an_why(exc)))
         return
     root = os.path.abspath(folder)
     deadline = time.monotonic() + _AN_HASHLIST_SECONDS
-    matched, changed, missing, odd = 0, [], [], 0
+    matched, changed, missing, odd = 0, [], [], nul_lines
     # Current AndroidQF lists each file by its name inside the collection ("dumpsys.txt"); AndroidQF 1.6 and
     # older wrote the full path it walked ("/home/x/androidqf/<id>/dumpsys.txt" or a Windows path). The
     # folder part every row shares is dropped, so both read as names inside this collection.
