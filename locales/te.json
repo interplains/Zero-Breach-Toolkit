@@ -4405,5 +4405,10 @@
  "an init.d script is larger than this check reads; the rest of it was not searched: {}": "ఒక init.d స్క్రిప్ట్ ఈ తనిఖీ చదివే పరిమాణం కంటే పెద్దది; దానిలో మిగిలిన భాగం శోధించబడలేదు: {}",
  "init.d script ": "init.d స్క్రిప్ట్ ",
  "startup scripts in /system/etc/init.d: ": "/system/etc/init.d లోని ప్రారంభ స్క్రిప్ట్‌లు: ",
- "{} init.d script(s) were not read": "{} init.d స్క్రిప్ట్(లు) చదవబడలేదు"
+ "{} init.d script(s) were not read": "{} init.d స్క్రిప్ట్(లు) చదవబడలేదు",
+ "android: apps were listed for {} users on this phone (a second user or a work profile): {}": "android: ఈ ఫోన్‌లో {} వినియోగదారుల కోసం యాప్‌లు జాబితా చేయబడ్డాయి (రెండవ వినియోగదారు లేదా వర్క్ ప్రొఫైల్): {}",
+ "the app list of user {} could not be collected, so its apps were not compared": "వినియోగదారు {} యొక్క యాప్ జాబితాను సేకరించలేకపోయాము, కాబట్టి ఆ వినియోగదారు యాప్‌లు పోల్చబడలేదు",
+ "the app list of user {} was only partly collected, so some of its apps were not compared": "వినియోగదారు {} యొక్క యాప్ జాబితా పాక్షికంగా మాత్రమే సేకరించబడింది, కాబట్టి ఆ వినియోగదారు యొక్క కొన్ని యాప్‌లు పోల్చబడలేదు",
+ "the list of the phone's users is not in a supported form, so apps of other users or a work profile may not all have been compared": "ఫోన్ వినియోగదారుల జాబితా మద్దతు ఉన్న రూపంలో లేదు, కాబట్టి ఇతర వినియోగదారులు లేదా వర్క్ ప్రొఫైల్ యొక్క అన్ని యాప్‌లు పోల్చబడి ఉండకపోవచ్చు",
+ "the phone's users could not all be listed, so apps of other users or a work profile may not have been compared": "ఫోన్ వినియోగదారులందరినీ జాబితా చేయలేకపోయాము, కాబట్టి ఇతర వినియోగదారులు లేదా వర్క్ ప్రొఫైల్ యాప్‌లు పోల్చబడి ఉండకపోవచ్చు"
 }

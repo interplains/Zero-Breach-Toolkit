@@ -4405,5 +4405,10 @@
  "an init.d script is larger than this check reads; the rest of it was not searched: {}": "skrip init.d lebih besar daripada yang dibaca oleh semakan ini; selebihnya tidak dicari: {}",
  "init.d script ": "skrip init.d ",
  "startup scripts in /system/etc/init.d: ": "skrip permulaan dalam /system/etc/init.d: ",
- "{} init.d script(s) were not read": "{} skrip init.d tidak dibaca"
+ "{} init.d script(s) were not read": "{} skrip init.d tidak dibaca",
+ "android: apps were listed for {} users on this phone (a second user or a work profile): {}": "android: aplikasi disenaraikan untuk {} pengguna pada telefon ini (pengguna kedua atau profil kerja): {}",
+ "the app list of user {} could not be collected, so its apps were not compared": "senarai aplikasi pengguna {} tidak dapat dikumpul, jadi aplikasinya tidak dibandingkan",
+ "the app list of user {} was only partly collected, so some of its apps were not compared": "senarai aplikasi pengguna {} hanya dikumpul sebahagian, jadi sesetengah aplikasinya tidak dibandingkan",
+ "the list of the phone's users is not in a supported form, so apps of other users or a work profile may not all have been compared": "senarai pengguna telefon tidak dalam bentuk yang disokong, jadi mungkin tidak semua aplikasi pengguna lain atau profil kerja telah dibandingkan",
+ "the phone's users could not all be listed, so apps of other users or a work profile may not have been compared": "tidak semua pengguna telefon dapat disenaraikan, jadi aplikasi pengguna lain atau profil kerja mungkin tidak dibandingkan"
 }

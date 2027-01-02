@@ -4405,5 +4405,10 @@
  "an init.d script is larger than this check reads; the rest of it was not searched: {}": "bir init.d betiği bu denetimin okuduğundan büyük; geri kalanı taranmadı: {}",
  "init.d script ": "init.d betiği ",
  "startup scripts in /system/etc/init.d: ": "/system/etc/init.d içindeki başlangıç betikleri: ",
- "{} init.d script(s) were not read": "{} init.d betiği okunmadı"
+ "{} init.d script(s) were not read": "{} init.d betiği okunmadı",
+ "android: apps were listed for {} users on this phone (a second user or a work profile): {}": "android: bu telefondaki {} kullanıcı için uygulamalar listelendi (ikinci bir kullanıcı veya iş profili): {}",
+ "the app list of user {} could not be collected, so its apps were not compared": "kullanıcı {} için uygulama listesi toplanamadı, bu yüzden bu kullanıcının uygulamaları karşılaştırılmadı",
+ "the app list of user {} was only partly collected, so some of its apps were not compared": "kullanıcı {} için uygulama listesi yalnızca kısmen toplandı, bu yüzden bu kullanıcının bazı uygulamaları karşılaştırılmadı",
+ "the list of the phone's users is not in a supported form, so apps of other users or a work profile may not all have been compared": "telefonun kullanıcı listesi desteklenen bir biçimde değil, bu yüzden diğer kullanıcıların veya iş profilinin uygulamalarının tümü karşılaştırılmamış olabilir",
+ "the phone's users could not all be listed, so apps of other users or a work profile may not have been compared": "telefonun kullanıcılarının tümü listelenemedi, bu yüzden diğer kullanıcıların veya iş profilinin uygulamaları karşılaştırılmamış olabilir"
 }

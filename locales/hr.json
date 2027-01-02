@@ -4405,5 +4405,10 @@
  "an init.d script is larger than this check reads; the rest of it was not searched: {}": "skripta init.d veća je od onoga što ova provjera čita; ostatak nije pretražen: {}",
  "init.d script ": "skripta init.d ",
  "startup scripts in /system/etc/init.d: ": "početne skripte u /system/etc/init.d: ",
- "{} init.d script(s) were not read": "{} skripti init.d nije pročitano"
+ "{} init.d script(s) were not read": "{} skripti init.d nije pročitano",
+ "android: apps were listed for {} users on this phone (a second user or a work profile): {}": "android: aplikacije su popisane za {} korisnika na ovom telefonu (drugi korisnik ili radni profil): {}",
+ "the app list of user {} could not be collected, so its apps were not compared": "popis aplikacija korisnika {} nije se mogao prikupiti, pa njegove aplikacije nisu uspoređene",
+ "the app list of user {} was only partly collected, so some of its apps were not compared": "popis aplikacija korisnika {} prikupljen je samo djelomično, pa neke njegove aplikacije nisu uspoređene",
+ "the list of the phone's users is not in a supported form, so apps of other users or a work profile may not all have been compared": "popis korisnika telefona nije u podržanom obliku, pa možda nisu uspoređene sve aplikacije drugih korisnika ili radnog profila",
+ "the phone's users could not all be listed, so apps of other users or a work profile may not have been compared": "nisu se mogli popisati svi korisnici telefona, pa aplikacije drugih korisnika ili radnog profila možda nisu uspoređene"
 }

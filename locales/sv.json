@@ -4405,5 +4405,10 @@
  "an init.d script is larger than this check reads; the rest of it was not searched: {}": "ett init.d-skript är större än vad den här kontrollen läser; resten av det genomsöktes inte: {}",
  "init.d script ": "init.d-skript ",
  "startup scripts in /system/etc/init.d: ": "startskript i /system/etc/init.d: ",
- "{} init.d script(s) were not read": "{} init.d-skript lästes inte"
+ "{} init.d script(s) were not read": "{} init.d-skript lästes inte",
+ "android: apps were listed for {} users on this phone (a second user or a work profile): {}": "android: appar listades för {} användare på den här telefonen (en andra användare eller en arbetsprofil): {}",
+ "the app list of user {} could not be collected, so its apps were not compared": "applistan för användare {} kunde inte samlas in, så användarens appar jämfördes inte",
+ "the app list of user {} was only partly collected, so some of its apps were not compared": "applistan för användare {} samlades bara delvis in, så några av användarens appar jämfördes inte",
+ "the list of the phone's users is not in a supported form, so apps of other users or a work profile may not all have been compared": "listan över telefonens användare har inte ett format som stöds, så alla appar för andra användare eller en arbetsprofil kanske inte jämfördes",
+ "the phone's users could not all be listed, so apps of other users or a work profile may not have been compared": "alla telefonens användare kunde inte listas, så appar för andra användare eller en arbetsprofil kanske inte jämfördes"
 }

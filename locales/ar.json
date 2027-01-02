@@ -4405,5 +4405,10 @@
  "an init.d script is larger than this check reads; the rest of it was not searched: {}": "أحد نصوص init.d البرمجية أكبر مما يقرؤه هذا الفحص؛ ولم يُبحث في بقيته: {}",
  "init.d script ": "نص init.d البرمجي ",
  "startup scripts in /system/etc/init.d: ": "نصوص بدء التشغيل البرمجية في /system/etc/init.d: ",
- "{} init.d script(s) were not read": "لم تُقرأ {} من نصوص init.d البرمجية"
+ "{} init.d script(s) were not read": "لم تُقرأ {} من نصوص init.d البرمجية",
+ "android: apps were listed for {} users on this phone (a second user or a work profile): {}": "android: أُدرجت التطبيقات لعدد {} من المستخدمين على هذا الهاتف (مستخدم ثانٍ أو ملف عمل): {}",
+ "the app list of user {} could not be collected, so its apps were not compared": "تعذّر جمع قائمة التطبيقات للمستخدم {}، لذا لم تُقارن تطبيقاته",
+ "the app list of user {} was only partly collected, so some of its apps were not compared": "جُمعت قائمة التطبيقات للمستخدم {} جزئيًا فقط، لذا لم تُقارن بعض تطبيقاته",
+ "the list of the phone's users is not in a supported form, so apps of other users or a work profile may not all have been compared": "قائمة مستخدمي الهاتف ليست بصيغة مدعومة، لذا ربما لم تُقارن كل تطبيقات المستخدمين الآخرين أو ملف العمل",
+ "the phone's users could not all be listed, so apps of other users or a work profile may not have been compared": "تعذّر سرد جميع مستخدمي الهاتف، لذا ربما لم تُقارن تطبيقات المستخدمين الآخرين أو ملف العمل"
 }

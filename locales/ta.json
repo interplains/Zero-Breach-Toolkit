@@ -4404,5 +4404,10 @@
  "an init.d script is larger than this check reads; the rest of it was not searched: {}": "ஒரு init.d ஸ்கிரிப்ட் இந்தச் சரிபார்ப்பு படிக்கும் அளவை விடப் பெரியது; அதன் மீதமுள்ள பகுதி தேடப்படவில்லை: {}",
  "init.d script ": "init.d ஸ்கிரிப்ட் ",
  "startup scripts in /system/etc/init.d: ": "/system/etc/init.d-இல் உள்ள தொடக்க ஸ்கிரிப்ட்கள்: ",
- "{} init.d script(s) were not read": "{} init.d ஸ்கிரிப்ட்(கள்) படிக்கப்படவில்லை"
+ "{} init.d script(s) were not read": "{} init.d ஸ்கிரிப்ட்(கள்) படிக்கப்படவில்லை",
+ "android: apps were listed for {} users on this phone (a second user or a work profile): {}": "android: இந்த மொபைலில் {} பயனர்களுக்கு செயலிகள் பட்டியலிடப்பட்டன (இரண்டாவது பயனர் அல்லது பணிச்சுயவிவரம்): {}",
+ "the app list of user {} could not be collected, so its apps were not compared": "பயனர் {} இன் செயலி பட்டியலைச் சேகரிக்க முடியவில்லை, எனவே அந்தப் பயனரின் செயலிகள் ஒப்பிடப்படவில்லை",
+ "the app list of user {} was only partly collected, so some of its apps were not compared": "பயனர் {} இன் செயலி பட்டியல் ஓரளவு மட்டுமே சேகரிக்கப்பட்டது, எனவே அந்தப் பயனரின் சில செயலிகள் ஒப்பிடப்படவில்லை",
+ "the list of the phone's users is not in a supported form, so apps of other users or a work profile may not all have been compared": "மொபைலின் பயனர்கள் பட்டியல் ஆதரிக்கப்படும் வடிவத்தில் இல்லை, எனவே பிற பயனர்கள் அல்லது பணிச்சுயவிவரத்தின் செயலிகள் அனைத்தும் ஒப்பிடப்படாமல் இருக்கலாம்",
+ "the phone's users could not all be listed, so apps of other users or a work profile may not have been compared": "மொபைலின் பயனர்கள் அனைவரையும் பட்டியலிட முடியவில்லை, எனவே பிற பயனர்கள் அல்லது பணிச்சுயவிவரத்தின் செயலிகள் ஒப்பிடப்படாமல் இருக்கலாம்"
 }

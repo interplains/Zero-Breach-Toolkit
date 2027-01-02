@@ -4405,5 +4405,10 @@
  "an init.d script is larger than this check reads; the rest of it was not searched: {}": "скрипт init.d більший, ніж читає ця перевірка; решту не перевірено: {}",
  "init.d script ": "скрипт init.d ",
  "startup scripts in /system/etc/init.d: ": "скрипти автозапуску в /system/etc/init.d: ",
- "{} init.d script(s) were not read": "Не прочитано скриптів init.d: {}"
+ "{} init.d script(s) were not read": "Не прочитано скриптів init.d: {}",
+ "android: apps were listed for {} users on this phone (a second user or a work profile): {}": "android: застосунки перелічено для {} користувачів цього телефона (другий користувач або робочий профіль): {}",
+ "the app list of user {} could not be collected, so its apps were not compared": "список застосунків користувача {} не вдалося зібрати, тому його застосунки не порівнювалися",
+ "the app list of user {} was only partly collected, so some of its apps were not compared": "список застосунків користувача {} зібрано лише частково, тому деякі його застосунки не порівнювалися",
+ "the list of the phone's users is not in a supported form, so apps of other users or a work profile may not all have been compared": "список користувачів телефона має непідтримуваний формат, тому застосунки інших користувачів або робочого профілю могли порівнюватися не всі",
+ "the phone's users could not all be listed, so apps of other users or a work profile may not have been compared": "не вдалося перелічити всіх користувачів телефона, тому застосунки інших користувачів або робочого профілю могли не порівнюватися"
 }

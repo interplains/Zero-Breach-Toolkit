@@ -4405,5 +4405,10 @@
  "an init.d script is larger than this check reads; the rest of it was not searched: {}": "skrîpteke init.d ji tiştê ku ev kontrol dixwîne mezintir e; beşa mayî ya wê nehat lêgerîn: {}",
  "init.d script ": "skrîpta init.d ",
  "startup scripts in /system/etc/init.d: ": "skrîptên destpêkê di /system/etc/init.d de: ",
- "{} init.d script(s) were not read": "{} skrîpt(ên) init.d nehatin xwendin"
+ "{} init.d script(s) were not read": "{} skrîpt(ên) init.d nehatin xwendin",
+ "android: apps were listed for {} users on this phone (a second user or a work profile): {}": "android: sepan ji bo {} bikarhênerên vê telefonê hatin rêzkirin (bikarhênerek duyem an profîlek kar): {}",
+ "the app list of user {} could not be collected, so its apps were not compared": "lîsteya sepanan a bikarhêner {} nehat berhevkirin, ji ber vê yekê sepanên vî bikarhênerî nehatin berawirdkirin",
+ "the app list of user {} was only partly collected, so some of its apps were not compared": "lîsteya sepanan a bikarhêner {} tenê beşek hat berhevkirin, ji ber vê yekê hin sepanên vî bikarhênerî nehatin berawirdkirin",
+ "the list of the phone's users is not in a supported form, so apps of other users or a work profile may not all have been compared": "lîsteya bikarhênerên telefonê ne di formeke piştgirîkirî de ye, ji ber vê yekê dibe ku hemû sepanên bikarhênerên din an profîla kar nehatibin berawirdkirin",
+ "the phone's users could not all be listed, so apps of other users or a work profile may not have been compared": "hemû bikarhênerên telefonê nehatin rêzkirin, ji ber vê yekê dibe ku sepanên bikarhênerên din an profîla kar nehatibin berawirdkirin"
 }

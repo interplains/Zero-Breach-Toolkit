@@ -4405,5 +4405,10 @@
  "an init.d script is larger than this check reads; the rest of it was not searched: {}": "skripti ya init.d ni kubwa kuliko kiasi ambacho ukaguzi huu unasoma; sehemu iliyobaki haikutafutwa: {}",
  "init.d script ": "skripti ya init.d ",
  "startup scripts in /system/etc/init.d: ": "skripti za kuanza katika /system/etc/init.d: ",
- "{} init.d script(s) were not read": "Skripti {} za init.d hazikusomwa"
+ "{} init.d script(s) were not read": "Skripti {} za init.d hazikusomwa",
+ "android: apps were listed for {} users on this phone (a second user or a work profile): {}": "android: programu ziliorodheshwa kwa watumiaji {} kwenye simu hii (mtumiaji wa pili au wasifu wa kazi): {}",
+ "the app list of user {} could not be collected, so its apps were not compared": "orodha ya programu ya mtumiaji {} haikuweza kukusanywa, kwa hivyo programu zake hazikulinganishwa",
+ "the app list of user {} was only partly collected, so some of its apps were not compared": "orodha ya programu ya mtumiaji {} ilikusanywa kwa sehemu tu, kwa hivyo baadhi ya programu zake hazikulinganishwa",
+ "the list of the phone's users is not in a supported form, so apps of other users or a work profile may not all have been compared": "orodha ya watumiaji wa simu haiko katika muundo unaotumika, kwa hivyo huenda si programu zote za watumiaji wengine au za wasifu wa kazi zililinganishwa",
+ "the phone's users could not all be listed, so apps of other users or a work profile may not have been compared": "watumiaji wote wa simu hawakuweza kuorodheshwa, kwa hivyo huenda programu za watumiaji wengine au za wasifu wa kazi hazikulinganishwa"
 }

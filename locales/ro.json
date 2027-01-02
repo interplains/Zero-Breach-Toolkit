@@ -4405,5 +4405,10 @@
  "an init.d script is larger than this check reads; the rest of it was not searched: {}": "un script init.d este mai mare decât citește această verificare; restul nu a fost căutat: {}",
  "init.d script ": "script init.d ",
  "startup scripts in /system/etc/init.d: ": "scripturi de pornire în /system/etc/init.d: ",
- "{} init.d script(s) were not read": "{} script/scripturi init.d nu au fost citite"
+ "{} init.d script(s) were not read": "{} script/scripturi init.d nu au fost citite",
+ "android: apps were listed for {} users on this phone (a second user or a work profile): {}": "android: aplicațiile au fost listate pentru {} utilizatori de pe acest telefon (un al doilea utilizator sau un profil de lucru): {}",
+ "the app list of user {} could not be collected, so its apps were not compared": "lista de aplicații a utilizatorului {} nu a putut fi colectată, așa că aplicațiile sale nu au fost comparate",
+ "the app list of user {} was only partly collected, so some of its apps were not compared": "lista de aplicații a utilizatorului {} a fost colectată doar parțial, așa că unele dintre aplicațiile sale nu au fost comparate",
+ "the list of the phone's users is not in a supported form, so apps of other users or a work profile may not all have been compared": "lista utilizatorilor telefonului nu este într-o formă acceptată, așa că este posibil ca nu toate aplicațiile altor utilizatori sau ale unui profil de lucru să fi fost comparate",
+ "the phone's users could not all be listed, so apps of other users or a work profile may not have been compared": "nu au putut fi listați toți utilizatorii telefonului, așa că este posibil ca aplicațiile altor utilizatori sau ale unui profil de lucru să nu fi fost comparate"
 }

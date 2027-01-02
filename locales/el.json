@@ -4405,5 +4405,10 @@
  "an init.d script is larger than this check reads; the rest of it was not searched: {}": "ένα σενάριο init.d είναι μεγαλύτερο από όσο διαβάζει αυτός ο έλεγχος· το υπόλοιπο δεν ελέγχθηκε: {}",
  "init.d script ": "σενάριο init.d ",
  "startup scripts in /system/etc/init.d: ": "σενάρια εκκίνησης στο /system/etc/init.d: ",
- "{} init.d script(s) were not read": "{} σενάριο(-α) init.d δεν διαβάστηκαν"
+ "{} init.d script(s) were not read": "{} σενάριο(-α) init.d δεν διαβάστηκαν",
+ "android: apps were listed for {} users on this phone (a second user or a work profile): {}": "android: οι εφαρμογές καταγράφηκαν για {} χρήστες σε αυτό το τηλέφωνο (δεύτερος χρήστης ή προφίλ εργασίας): {}",
+ "the app list of user {} could not be collected, so its apps were not compared": "η λίστα εφαρμογών του χρήστη {} δεν ήταν δυνατό να συλλεχθεί, οπότε οι εφαρμογές του δεν συγκρίθηκαν",
+ "the app list of user {} was only partly collected, so some of its apps were not compared": "η λίστα εφαρμογών του χρήστη {} συλλέχθηκε μόνο εν μέρει, οπότε ορισμένες από τις εφαρμογές του δεν συγκρίθηκαν",
+ "the list of the phone's users is not in a supported form, so apps of other users or a work profile may not all have been compared": "η λίστα των χρηστών του τηλεφώνου δεν είναι σε υποστηριζόμενη μορφή, οπότε οι εφαρμογές άλλων χρηστών ή ενός προφίλ εργασίας μπορεί να μην συγκρίθηκαν όλες",
+ "the phone's users could not all be listed, so apps of other users or a work profile may not have been compared": "δεν ήταν δυνατή η καταγραφή όλων των χρηστών του τηλεφώνου, οπότε οι εφαρμογές άλλων χρηστών ή ενός προφίλ εργασίας μπορεί να μην συγκρίθηκαν"
 }

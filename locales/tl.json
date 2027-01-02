@@ -4405,5 +4405,10 @@
  "an init.d script is larger than this check reads; the rest of it was not searched: {}": "mas malaki ang isang init.d script kaysa sa binabasa ng pagsusuring ito; hindi na hinanap ang natitira rito: {}",
  "init.d script ": "init.d script ",
  "startup scripts in /system/etc/init.d: ": "mga startup script sa /system/etc/init.d: ",
- "{} init.d script(s) were not read": "{} init.d script ang hindi nabasa"
+ "{} init.d script(s) were not read": "{} init.d script ang hindi nabasa",
+ "android: apps were listed for {} users on this phone (a second user or a work profile): {}": "android: inilista ang mga app para sa {} na user sa teleponong ito (pangalawang user o work profile): {}",
+ "the app list of user {} could not be collected, so its apps were not compared": "hindi makolekta ang listahan ng app ng user {}, kaya hindi inihambing ang mga app nito",
+ "the app list of user {} was only partly collected, so some of its apps were not compared": "bahagya lang nakolekta ang listahan ng app ng user {}, kaya hindi inihambing ang ilan sa mga app nito",
+ "the list of the phone's users is not in a supported form, so apps of other users or a work profile may not all have been compared": "wala sa sinusuportahang anyo ang listahan ng mga user ng telepono, kaya maaaring hindi lahat ng app ng ibang user o ng work profile ay naihambing",
+ "the phone's users could not all be listed, so apps of other users or a work profile may not have been compared": "hindi mailista ang lahat ng user ng telepono, kaya maaaring hindi naihambing ang mga app ng ibang user o ng work profile"
 }
