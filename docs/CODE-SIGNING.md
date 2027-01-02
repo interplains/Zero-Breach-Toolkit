@@ -8,7 +8,9 @@ Free code signing provided by [SignPath.io](https://about.signpath.io), certific
 Only the Windows program, `zero-breach-toolkit-windows-x64.exe`. It is built by GitHub Actions
 from the tagged source in this repository (`.github/workflows/programs.yml`), sent to SignPath
 for signing, checked again after signing, and only then attached to the release with a public
-build attestation. Nothing built anywhere else is signed. A maintainer approves every release
+build attestation. The steps that hold the signing token and create the attestations run
+none of the repository's code: they only receive the finished files. Nothing built anywhere
+else is signed. A maintainer approves every release
 before it is published.
 
 The certificate is issued to the SignPath Foundation, not to a person, so the signature tells

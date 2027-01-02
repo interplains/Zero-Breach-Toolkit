@@ -4,15 +4,25 @@ name: programs
 # Linux) on GitHub's machines from the tagged source, checks each one against
 # the single-file build with a harmless fixture, and records a public build
 # attestation for every file (verify with `gh attestation verify`). On a
-# published release the files are attached to it; a manual run only builds
-# them, for testing. Actions are pinned by commit; build tools by hash.
+# published release the files are attached to it; a manual run builds a
+# release tag for testing. Actions are pinned by commit; build tools by hash.
+#
+# Code from the repository never runs where a signing token or the
+# attestation identity is available:
+#   build   builds, packages and checks each program (read-only rights only)
+#   sign    Windows: the SignPath Foundation signs the program (holds the
+#           signing token; runs no repository code)
+#   verify  runs the signed Windows program through the same checks and
+#           Microsoft Defender (no secrets)
+#   attest  records the attestations for the final files (attestation
+#           identity; runs no repository code, it only fingerprints files)
 on:
   release:
     types: [published]
   workflow_dispatch:
     inputs:
-      ref:
-        description: "tag or commit to build, for example v2.0.0"
+      tag:
+        description: "release tag to build, for example v3.0.7 (only a v... tag whose commit is on main)"
         required: true
 
 permissions:
@@ -33,22 +43,33 @@ jobs:
     timeout-minutes: 40
     permissions:
       contents: read
-      actions: read          # SignPath downloads the unsigned artifact
-      id-token: write
-      attestations: write
     env:
       PYTHONNOUSERSITE: "1"
       PYTHONDONTWRITEBYTECODE: "1"
       PYTHONIOENCODING: "utf-8"
-      REF: ${{ github.event.release.tag_name || inputs.ref }}
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
     defaults:
       run:
         shell: bash
     steps:
+      # A manual run builds only a release tag: the name is checked here (it reaches no shell unchecked), the
+      # tag itself is checked out below (a branch of the same name cannot stand in), and its commit must be on main.
+      - name: Only a release tag
+        run: |
+          if ! printf '%s' "$TAG" | grep -Eqx 'v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?'; then
+            echo "::error::not a release tag: $TAG"; exit 1
+          fi
+
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
-          ref: ${{ github.event.release.tag_name || inputs.ref }}
+          ref: refs/tags/${{ env.TAG }}
+          fetch-depth: 0
           persist-credentials: false
+
+      - name: The tag's commit is on main
+        run: |
+          git fetch --no-tags --quiet origin main
+          git merge-base --is-ancestor HEAD FETCH_HEAD || { echo "::error::$TAG is not on main"; exit 1; }
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
@@ -121,23 +142,46 @@ jobs:
               python tools/program_smoke.py "$dir/$name/zero-breach-toolkit" ;;
           esac
 
-      # Windows: signed through the SignPath Foundation before it is attested and
-      # attached. The unsigned file goes to SignPath as a build artifact, and the
-      # signed file comes back and replaces it in out/. Until the production
-      # certificate is in place, only manual runs are signed (with the test
-      # certificate); releases are signed once the repository variable
-      # SIGNPATH_SIGNING_POLICY is set to release-signing. Only this repository
-      # holds the signing token, so a copy of it builds unsigned.
-      - id: unsigned
-        if: ${{ startsWith(matrix.label, 'windows-') && github.repository == 'interplains/Zero-Breach-Toolkit' && (github.event_name == 'workflow_dispatch' || vars.SIGNPATH_SIGNING_POLICY == 'release-signing') }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+      # The Windows file is scanned with Microsoft Defender's current definitions, so a false positive stops the
+      # build here instead of reaching people; a signed copy is scanned again in the verify job.
+      - name: Antivirus check (Microsoft Defender)
+        if: ${{ startsWith(matrix.label, 'windows-') }}
+        shell: pwsh
+        run: ./tools/defender_scan.ps1 "out/zero-breach-toolkit-${{ matrix.label }}.exe"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
-          name: unsigned-${{ matrix.label }}
-          path: out/zero-breach-toolkit-${{ matrix.label }}.exe
+          name: build-${{ matrix.label }}
+          path: out/*
           if-no-files-found: error
 
-      - if: ${{ steps.unsigned.outcome == 'success' }}
-        uses: signpath/github-action-submit-signing-request@c92b958760219087e01f8d67a1669ed57afe2627  # v2
+  # Windows: signed through the SignPath Foundation. Until the production certificate is in place only manual runs
+  # are signed (with the test certificate); releases are signed once the repository variable SIGNPATH_SIGNING_POLICY
+  # is set to release-signing. Only this repository holds the signing token, so a copy of it builds unsigned. Nothing
+  # from the repository is checked out or run here.
+  sign:
+    name: sign windows-x64
+    needs: build
+    if: ${{ github.repository == 'interplains/Zero-Breach-Toolkit' && (github.event_name == 'workflow_dispatch' || vars.SIGNPATH_SIGNING_POLICY == 'release-signing') }}
+    runs-on: windows-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read          # SignPath downloads the unsigned artifact
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        with:
+          name: build-windows-x64
+          path: unsigned
+
+      - id: unsigned
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: unsigned-windows-x64
+          path: unsigned/zero-breach-toolkit-windows-x64.exe
+          if-no-files-found: error
+
+      - uses: signpath/github-action-submit-signing-request@c92b958760219087e01f8d67a1669ed57afe2627  # v2
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
           organization-id: 66f2ae9b-23b3-4e08-a7f9-29b32a8396b9
@@ -148,28 +192,93 @@ jobs:
           wait-for-completion: true
           output-artifact-directory: signed
 
-      - name: Use the signed program
-        if: ${{ steps.unsigned.outcome == 'success' }}
+      - name: The program came back signed
         shell: pwsh
         run: |
-          $f = "signed/zero-breach-toolkit-${{ matrix.label }}.exe"
-          $sig = Get-AuthenticodeSignature $f
+          $sig = Get-AuthenticodeSignature "signed/zero-breach-toolkit-windows-x64.exe"
           if (-not $sig.SignerCertificate) { throw "SignPath returned an unsigned program" }
           "Signed by: " + $sig.SignerCertificate.Subject + " (status " + $sig.Status + ")"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: signed-windows-x64
+          path: signed/zero-breach-toolkit-windows-x64.exe
+          if-no-files-found: error
+
+  # The signed program is run through the same checks as the unsigned one, and scanned again, without secrets.
+  verify:
+    name: verify signed windows-x64
+    needs: sign
+    runs-on: windows-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    env:
+      PYTHONNOUSERSITE: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONIOENCODING: "utf-8"
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: refs/tags/${{ env.TAG }}
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.11"
+
+      - name: Build tools (pinned by hash)
+        shell: bash
+        run: python -m pip install --require-hashes -r build/requirements-build.txt
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        with:
+          name: signed-windows-x64
+          path: signed
+
+      - name: Check the signed program
+        shell: pwsh
+        run: |
+          python build/bundle.py . dist/zero-breach-toolkit.py
+          if ($LASTEXITCODE -ne 0) { throw "the single-file build failed" }
+          $f = "signed/zero-breach-toolkit-windows-x64.exe"
           & $f --version
           if ($LASTEXITCODE -ne 0) { throw "the signed program does not start" }
           python tools/program_smoke.py $f
           if ($LASTEXITCODE -ne 0) { throw "the signed program failed the fixture check" }
-          Copy-Item $f out/ -Force
+          ./tools/defender_scan.ps1 $f
 
-      # The file that will be attached (signed when signing ran) is scanned with Microsoft Defender's current
-      # definitions, so a false positive stops the build here instead of reaching people.
-      - name: Antivirus check (Microsoft Defender)
-        if: ${{ startsWith(matrix.label, 'windows-') }}
-        shell: pwsh
-        run: ./tools/defender_scan.ps1 "out/zero-breach-toolkit-${{ matrix.label }}.exe"
+  # Attestations for exactly the files that will be published: the built files, with the signed Windows program
+  # in place of the unsigned one when it was signed. Nothing from the repository is checked out or run here.
+  # Build attestations are not available to private repositories owned by a user, so a private test copy of this
+  # repository skips them; the public repository always attests.
+  attest:
+    name: attest
+    needs: [build, sign, verify]
+    if: ${{ always() && needs.build.result == 'success' && needs.sign.result != 'failure' && needs.sign.result != 'cancelled' && needs.verify.result != 'failure' && needs.verify.result != 'cancelled' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        with:
+          pattern: build-*
+          merge-multiple: true
+          path: out
 
-      # Build attestations are not available to private repositories owned by a user, so a private test copy of this repository skips them; the public repository always attests.
+      - if: ${{ needs.sign.result == 'success' }}
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        with:
+          name: signed-windows-x64
+          path: out
+
+      - name: The files to attest
+        run: ls -l out && sha256sum out/*
+
       - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8  # v4.2.2
         if: ${{ !github.event.repository.private }}
         with:
@@ -177,14 +286,14 @@ jobs:
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
-          name: program-${{ matrix.label }}
+          name: programs
           path: out/*
           if-no-files-found: error
 
   attach:
     name: attach to release
     if: github.event_name == 'release'
-    needs: build
+    needs: attest
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -195,8 +304,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
         with:
-          pattern: program-*
-          merge-multiple: true
+          name: programs
           path: out
       - name: Upload the programs to the release
         run: |
